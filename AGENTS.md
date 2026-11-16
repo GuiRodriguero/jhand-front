@@ -112,6 +112,8 @@ src/
 │   ├── queryKeys.ts        # Central query keys (shared so features can invalidate each other); every
 │   │                       #   sessions key starts with 'sessions', so invalidating `sessions.all` covers them
 │   ├── position.ts         # Position ('BTN' | 'SB' | 'BB' | 'CO' | 'MP' | 'UTG'), shared by Hands and Sessions
+│   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
+│   │                       #   handReplayPath (/hand-result/:handId, the replay of one hand)
 │   └── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
 │
 ├── layouts/
@@ -130,8 +132,11 @@ src/
 │   │                       #   theme CSS variables (`var(--color-info)`)
 │   ├── hand-matrix/        # HandMatrix (13x13 grid, click/drag paint, frequency gradients)
 │   │                       #   + matrixHands (labels/combos) + rangeNotation (parseRange "22+, ATs+")
-│   ├── playing-card/       # PlayingCard + parseCards/toCardCode + card.constants (RANKS, SUITS)
-│   │                       #   + card.types (Rank, Suit, ParsedCard) + cardStyles (SUIT_SYMBOL/COLOR)
+│   ├── playing-card/       # PlayingCard + PlayingCardBack (face down) + parseCards/toCardCode + card.constants
+│   │                       #   (RANKS, SUITS) + card.types (Rank, Suit, ParsedCard) + cardStyles (SUIT_SYMBOL/COLOR,
+│   │                       #   CARD_SIZE_STYLES shared by both cards)
+│   ├── poker-chips/        # PokerChips: decorative blue chip stacks (variant bet = 2 small stacks, pot = more chips);
+│   │                       #   purely visual, never derived from the amount
 │   ├── pagination/         # JHandPagination (previous/next + "page / total", hidden when 1 page)
 │   ├── segmented-control/  # JHandSegmentedControl (generic tabs: role="tablist", options with icon)
 │   ├── sidebar/            # Sidebar + SidebarLink
@@ -143,7 +148,9 @@ src/
 │
 ├── features/               # One package per business domain
 │   ├── dashboard/
-│   ├── hands/
+│   ├── hands/              # Hands list (/hand-result); a row opens HandReplayView (/hand-result/:handId): the
+│   │                       #   visual replay of one hand (oval table, step controls + arrow keys, actions by street,
+│   │                       #   result). The frames are built by utils/handReplayUtils (pure, tested)
 │   ├── pre-flop-chart/
 │   ├── sessions/           # Sessions list (one imported file = one session), filtered by session type;
 │   │                       #   a row opens SessionDetailView (/sessions/:sessionId): summary tiles, chart,
@@ -238,6 +245,9 @@ features/<feature>/
   - Primary action: `bg-primary`, `hover:bg-primary-hover`, `text-primary-content`, `ring-primary-ring`.
   - States: `success` / `error` / `info` (+ `-content` variants for text and `-shadow`).
   - Playing cards: `bg-card-face`, `text-card-red`, `text-card-black`.
+  - Poker table felt (hand replay): `bg-felt` and `--color-felt-center` for the center of the radial gradient — a
+    subtle dark blue that keeps the dark theme (the rim stays `border-border`).
+  - Poker chips (hand replay): `fill-chip`, `fill-chip-edge`, `fill-chip-stripe` (blue).
   - Tournament outcome: `text-trophy-gold` (+ `fill-trophy-gold`) for a win, `text-trophy-silver` for ITM.
   - A token `--color-x` becomes the class `bg-x` / `text-x` (**not** `bg-color-x`).
 - The theme is **dark** by default.
@@ -315,8 +325,16 @@ features/<feature>/
     `bestHand`/`worstHand` (by BB), `byPosition[]`. Its amounts are in the **hands'** unit (tournament: chips).
     The chart plots the cumulative result for cash and the **stack** for tournaments (`chartValues`): the cumulative
     BB result is not a stack once the blinds grow.
+  - `GET /v1/hands/{handId}/replay` — `HandReplay`: `seats[]` (seat, position, starting stack, cards, `hero`,
+    `dealtIn`), `streets[]` (`newCards`, cumulative `board`, `potAtStart`, `actions[]` with `potAfter`/`stackAfter`),
+    `results[]` (collected, net profit, cards). Amounts in the hand's unit. `buildReplayFrames` turns it into the steps
+    the user walks through: one START frame with antes/blinds already posted, one frame per street, one per visible
+    action (fold/check/call/bet/raise; posts and uncalled bets are applied to the frame before them) and a RESULT
+    frame. The bets in front of a seat are derived from the stacks (`stackBefore − stackAfter`, antes excluded), so
+    the client never re-implements raise/uncalled rules. Villain cards are face down until RESULT.
   - Session ids are file names (spaces, `$`, `'`): always `encodeURIComponent` them in API paths and routes
-    (`sessionsApi`, `sessionDetailPath`). Links to the Hands view use its `handId` / `sessionId` filters (`handsPath`).
+    (`sessionsApi`, `sessionDetailPath`). Links to the Hands view of a session use `sessionHandsPath`; a hand (best/worst
+    hand, chart point, hands row) opens its replay with `handReplayPath` (both in `@/lib/routes`).
 - **Session type**: Hands and Sessions always show **one** type (Cash or Tournament, tab in the header,
   `?type=` in the URL, default Cash). Never mix them. Units:
   - cash hands and cash sessions are **dollars**;

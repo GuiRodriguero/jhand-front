@@ -6,7 +6,6 @@ import {
   formatDuration,
   formatHandAmount,
   formatPercentage,
-  handsPath,
   handsPerHour,
   sessionDetailPath,
   sessionsListPath,
@@ -34,11 +33,6 @@ describe('session paths', () => {
 
   it('keeps the session type on the way back to the list', () => {
     expect(sessionsListPath('TOURNAMENT')).toBe('/sessions?type=TOURNAMENT');
-  });
-
-  it('filters the Hands view by session or by hand', () => {
-    expect(handsPath('CASH_GAME', { sessionId: 'HH $0.01' })).toBe('/hand-result?type=CASH_GAME&sessionId=HH+%240.01');
-    expect(handsPath('TOURNAMENT', { handId: '42' })).toBe('/hand-result?type=TOURNAMENT&handId=42');
   });
 });
 

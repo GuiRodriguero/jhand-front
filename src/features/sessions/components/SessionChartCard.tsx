@@ -4,15 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandLineChart } from '@/components/ui/line-chart/JHandLineChart';
 import { JHandSegmentedControl } from '@/components/ui/segmented-control/JHandSegmentedControl';
+import { handReplayPath } from '@/lib/routes';
 import type { SessionType } from '@/lib/sessionType';
 import type { SessionChartPoint } from '../types/sessionHandStats.types';
-import {
-  chartValues,
-  formatBigBlinds,
-  formatHandAmount,
-  handsPath,
-  type SessionChartUnit,
-} from '../utils/sessionDetailUtils';
+import { chartValues, formatBigBlinds, formatHandAmount, type SessionChartUnit } from '../utils/sessionDetailUtils';
 
 interface SessionChartCardProps {
   readonly type: SessionType;
@@ -59,7 +54,7 @@ export function SessionChartCard({ type, points }: SessionChartCardProps) {
         ariaLabel={t('sessions.detail.chart.ariaLabel', { title, count: points.length })}
         formatValue={formatValue}
         describePoint={describePoint}
-        onPointClick={(index) => void navigate(handsPath(type, { handId: points[index].handId }))}
+        onPointClick={(index) => void navigate(handReplayPath(points[index].handId))}
       />
     </JHandCard>
   );

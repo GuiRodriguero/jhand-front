@@ -17,10 +17,6 @@ export function sessionsListPath(type: SessionType) {
   return `/sessions?${SESSION_TYPE_PARAM}=${type}`;
 }
 
-export function handsPath(type: SessionType, filter: { readonly handId: string } | { readonly sessionId: string }) {
-  return `/hand-result?${new URLSearchParams({ [SESSION_TYPE_PARAM]: type, ...filter }).toString()}`;
-}
-
 export function chartValues(points: readonly SessionChartPoint[], type: SessionType, unit: SessionChartUnit) {
   if (type === 'TOURNAMENT') {
     return points.map((point) => (unit === 'AMOUNT' ? point.startingStack : point.stackInBb));

@@ -1,8 +1,6 @@
 import { cn } from '@/lib/cn';
 import type { Rank, Suit } from './card.types';
-import { SUIT_COLOR, SUIT_SYMBOL } from './cardStyles';
-
-export type PlayingCardSize = 'sm' | 'md' | 'lg';
+import { CARD_SIZE_STYLES, SUIT_COLOR, SUIT_SYMBOL, type PlayingCardSize } from './cardStyles';
 
 interface PlayingCardProps {
   readonly rank: Rank;
@@ -11,23 +9,8 @@ interface PlayingCardProps {
   readonly className?: string;
 }
 
-const SIZE_STYLES: Readonly<Record<PlayingCardSize, { container: string; text: string }>> = {
-  sm: {
-    container: 'w-7 h-10 rounded-md',
-    text: 'text-sm',
-  },
-  md: {
-    container: 'w-10 h-14 rounded-md',
-    text: 'text-lg',
-  },
-  lg: {
-    container: 'w-16 h-24 rounded-lg',
-    text: 'text-2xl',
-  },
-};
-
 export function PlayingCard({ rank, suit, size = 'sm', className }: PlayingCardProps) {
-  const sizeStyle = SIZE_STYLES[size];
+  const sizeStyle = CARD_SIZE_STYLES[size];
 
   return (
     <div

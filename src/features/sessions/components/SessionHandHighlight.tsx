@@ -5,9 +5,10 @@ import { JHandCard } from '@/components/ui/card/JHandCard';
 import { PlayingCard } from '@/components/ui/playing-card/PlayingCard';
 import { parseCards } from '@/components/ui/playing-card/parseCards';
 import { cn } from '@/lib/cn';
+import { handReplayPath } from '@/lib/routes';
 import type { SessionType } from '@/lib/sessionType';
 import type { SessionHighlightHand } from '../types/sessionHandStats.types';
-import { formatBigBlinds, formatHandAmount, handsPath } from '../utils/sessionDetailUtils';
+import { formatBigBlinds, formatHandAmount } from '../utils/sessionDetailUtils';
 
 interface SessionHandHighlightProps {
   readonly title: string;
@@ -45,7 +46,7 @@ export function SessionHandHighlight({ title, hand, type }: SessionHandHighlight
           </span>
         </div>
         <Link
-          to={handsPath(type, { handId: hand.handId })}
+          to={handReplayPath(hand.handId)}
           className={cn(
             'ml-auto inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm text-primary-content',
             'hover:bg-surface-light/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',

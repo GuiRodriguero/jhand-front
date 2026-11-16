@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
 import { DashboardView } from '@/features/dashboard/views/DashboardView';
 import { EquityCalculatorView } from '@/features/equity-calculator/views/EquityCalculatorView';
+import { HandReplayView } from '@/features/hands/views/HandReplayView';
 import { HandResultView } from '@/features/hands/views/HandResultView';
 import { PreFlopChartView } from '@/features/pre-flop-chart/views/PreFlopChartView';
 import { SessionsView } from '@/features/sessions/views/SessionsView';
@@ -22,6 +23,7 @@ function App() {
         <Route path="/settings" element={<SettingsView />} />
         <Route path="/pre-flop-chart" element={<PreFlopChartView />} />
         <Route path="/hand-result" element={<HandResultView />} />
+        <Route path="/hand-result/:handId" element={<HandReplayView />} />
         <Route path="/sessions" element={<SessionsView />} />
         <Route
           path="/sessions/:sessionId"
