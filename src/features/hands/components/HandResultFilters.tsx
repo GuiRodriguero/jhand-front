@@ -3,7 +3,9 @@ import { Filter } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { JHandButton } from '@/components/ui/button/JHandButton';
 import { JHandCard } from '@/components/ui/card/JHandCard';
+import { JHandSelect } from '@/components/ui/select/JHandSelect';
 import { JHandInput } from '@/components/ui/text-input/JHandInput';
+import { isPosition, POSITIONS } from '@/lib/position';
 import type { HandResultFiltersValue } from '../types/handResult.types';
 import { HeroCardsFilter } from './HeroCardsFilter';
 
@@ -17,6 +19,10 @@ interface HandResultFiltersProps {
 export function HandResultFilters({ value, onChange, onApply, onClear }: HandResultFiltersProps) {
   const { t } = useTranslation();
   const titleId = useId();
+  const positionOptions = [
+    { value: '', label: t('handResult.filters.allPositions') },
+    ...POSITIONS.map((position) => ({ value: position, label: position })),
+  ];
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,6 +62,14 @@ export function HandResultFilters({ value, onChange, onApply, onClear }: HandRes
               type="text"
               value={value.handRank}
               onChange={(e) => onChange({ handRank: e.target.value })}
+            />
+          </div>
+          <div className="flex-1">
+            <JHandSelect
+              label={t('handResult.filters.position')}
+              value={value.position}
+              options={positionOptions}
+              onChange={(e) => onChange({ position: isPosition(e.target.value) ? e.target.value : '' })}
             />
           </div>
           <HeroCardsFilter value={value.heroCards} onChange={(heroCards) => onChange({ heroCards })} />

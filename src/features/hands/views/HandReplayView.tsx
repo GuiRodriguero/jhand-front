@@ -103,46 +103,48 @@ export function HandReplayView() {
   })();
 
   function displayHeader() {
-    return <header className="flex flex-col gap-3">
-      <Link to={sessionHandsPath(replay.sessionType, replay.sessionId)} className={LINK_CLASS_NAME}>
-        <ArrowLeft size={16} aria-hidden="true" />
-        {t('handReplay.back')}
-      </Link>
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-foreground-strong">
-          {t('handReplay.title', { handId: replay.handId })}
-        </h1>
-        <span className="rounded-md border border-border bg-surface-dark px-2 py-1 text-xs font-medium">
+    return (
+      <header className="flex flex-col gap-3">
+        <Link to={sessionHandsPath(replay.sessionType, replay.sessionId)} className={LINK_CLASS_NAME}>
+          <ArrowLeft size={16} aria-hidden="true" />
+          {t('handReplay.back')}
+        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-2xl font-bold text-foreground-strong">
+            {t('handReplay.title', { handId: replay.handId })}
+          </h1>
+          <span className="rounded-md border border-border bg-surface-dark px-2 py-1 text-xs font-medium">
             {t(`sessionType.${replay.sessionType}`)}
           </span>
-        <div className="flex gap-1">
-          {parseCards(hero?.cards).map((card) => (
-            <PlayingCard key={`${card.rank}${card.suit}`} rank={card.rank} suit={card.suit} size="sm" />
-          ))}
-        </div>
-        {heroResult && (
-          <span
-            className={cn(
-              'text-lg font-bold tabular-nums',
-              heroResult.netProfit > 0 && 'text-success-content',
-              heroResult.netProfit < 0 && 'text-error-content',
-            )}
-          >
+          <div className="flex gap-1">
+            {parseCards(hero?.cards).map((card) => (
+              <PlayingCard key={`${card.rank}${card.suit}`} rank={card.rank} suit={card.suit} size="sm" />
+            ))}
+          </div>
+          {heroResult && (
+            <span
+              className={cn(
+                'text-lg font-bold tabular-nums',
+                heroResult.netProfit > 0 && 'text-success-content',
+                heroResult.netProfit < 0 && 'text-error-content',
+              )}
+            >
               {formatAmount(heroResult.netProfit, true)}
             </span>
-        )}
-        <JHandSegmentedControl
-          className="ml-auto"
-          options={unitOptions}
-          value={unit}
-          onChange={setUnit}
-          ariaLabel={t('handReplay.unitLabel')}
-        />
-      </div>
-      <p className="text-sm text-foreground-muted break-all">
-        {new Date(replay.time).toLocaleString()} · {replay.sessionId}
-      </p>
-    </header>;
+          )}
+          <JHandSegmentedControl
+            className="ml-auto"
+            options={unitOptions}
+            value={unit}
+            onChange={setUnit}
+            ariaLabel={t('handReplay.unitLabel')}
+          />
+        </div>
+        <p className="text-sm text-foreground-muted break-all">
+          {new Date(replay.time).toLocaleString()} · {replay.sessionId}
+        </p>
+      </header>
+    );
   }
 
   return (

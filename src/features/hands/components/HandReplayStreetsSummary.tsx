@@ -36,7 +36,13 @@ function PositionBadge({ position }: { readonly position: string | null }) {
   );
 }
 
-export function HandReplayStreetsSummary({ replay, frames, frameIndex, onSelectFrame, formatAmount }: HandReplayStreetsProps) {
+export function HandReplayStreetsSummary({
+  replay,
+  frames,
+  frameIndex,
+  onSelectFrame,
+  formatAmount,
+}: HandReplayStreetsProps) {
   const { t } = useTranslation();
   const resultFrameIndex = frames.length - 1;
 

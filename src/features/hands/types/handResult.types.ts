@@ -18,6 +18,7 @@ export interface HandResultFiltersValue {
   readonly sessionId: string;
   readonly heroCards: string;
   readonly handRank: string;
+  readonly position: Position | '';
 }
 
 export const EMPTY_HAND_RESULT_FILTERS: HandResultFiltersValue = {
@@ -25,4 +26,5 @@ export const EMPTY_HAND_RESULT_FILTERS: HandResultFiltersValue = {
   sessionId: '',
   heroCards: '',
   handRank: '',
+  position: '',
 };

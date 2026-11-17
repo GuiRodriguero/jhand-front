@@ -111,7 +111,8 @@ src/
 │   ├── queryClient.ts      # TanStack QueryClient (defaults)
 │   ├── queryKeys.ts        # Central query keys (shared so features can invalidate each other); every
 │   │                       #   sessions key starts with 'sessions', so invalidating `sessions.all` covers them
-│   ├── position.ts         # Position ('BTN' | 'SB' | 'BB' | 'CO' | 'MP' | 'UTG'), shared by Hands and Sessions
+│   ├── position.ts         # POSITIONS / Position ('BTN' | 'SB' | 'BB' | 'CO' | 'MP' | 'UTG') + isPosition,
+│   │                       #   shared by Hands and Sessions
 │   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
 │   │                       #   handReplayPath (/hand-result/:handId, the replay of one hand)
 │   └── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
@@ -143,7 +144,7 @@ src/
 │   ├── status/             # JHandLoading (spinner + default.loading), JHandErrorMessage (alert + message)
 │   ├── table/              # JHandTable (table shell: header slot + loading / error / empty states)
 │   ├── text-input/         # JHandInput (input with forwardRef)
-│   ├── select/             # (reserved)
+│   ├── select/             # JHandSelect (native select styled like JHandInput, label + options)
 │   └── toast/              # ToastContext.ts + ToastProvider.tsx + useToast.ts (one export kind per file)
 │
 ├── features/               # One package per business domain
@@ -309,7 +310,8 @@ features/<feature>/
   (hence the `Page<T>` type).
 - Known endpoints:
   - `GET /v1/hands` — paginated list of hands (params: `page`, `size`, `sessionType`, `handId?`,
-    `sessionId?`, `heroCards?`, `handRank?`).
+    `sessionId?`, `heroCards?`, `handRank?`, `position?` — a `Position`; an unknown value in the URL is dropped
+    by `filtersFromSearchParams`, since the backend answers 400).
   - `GET /v1/sessions` — paginated list of sessions (params: `page`, `size`, `type`). Returns
     `{ sessionId, type, handCount, startTime, endTime, netProfit }` plus the type's own fields, sorted by `startTime`
     desc (`endTime` = start of the last hand). `PokerSession` is a union discriminated by `type`: `CashSession` adds

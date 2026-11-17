@@ -12,7 +12,7 @@ export function HandReplayActionText({ action, formatAmount }: HandReplayActionT
   return (
     <>
       {t(`handReplay.actions.${action.type}`)}
-      {action.amount && ` ${formatAmount(action.amount)}`}
+      {action.amount != null && action.amount > 0 && ` ${formatAmount(action.amount)}`}
       {action.allIn && ` · ${t('handReplay.actions.allIn')}`}
     </>
   );

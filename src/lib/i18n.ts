@@ -102,6 +102,8 @@ export const resources = {
           heroCardsRank: 'Valor',
           heroCardsSuit: 'Naipe',
           handRank: 'Mão',
+          position: 'Posição',
+          allPositions: 'Todas',
           button: {
             clear: 'Limpar',
             apply: 'Aplicar filtros',
@@ -335,6 +337,8 @@ export const resources = {
           heroCardsRank: 'Rank',
           heroCardsSuit: 'Suit',
           handRank: 'Hand Rank',
+          position: 'Position',
+          allPositions: 'All',
           button: {
             clear: 'Clear',
             apply: 'Apply filters',
