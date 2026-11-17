@@ -25,6 +25,18 @@ export const resources = {
         CASH_GAME: 'Cash',
         TOURNAMENT: 'Torneio',
       },
+      handRank: {
+        HIGH_CARD: 'Carta alta',
+        PAIR: 'Par',
+        TWO_PAIR: 'Dois pares',
+        THREE_OF_A_KIND: 'Trinca',
+        STRAIGHT: 'Sequência',
+        FLUSH: 'Flush',
+        FULL_HOUSE: 'Full house',
+        FOUR_OF_A_KIND: 'Quadra',
+        STRAIGHT_FLUSH: 'Straight flush',
+        ROYAL_FLUSH: 'Royal flush',
+      },
       sidebar: {
         navigation: 'Navegação principal',
         hands: 'Mãos',
@@ -104,6 +116,7 @@ export const resources = {
           handRank: 'Mão',
           position: 'Posição',
           allPositions: 'Todas',
+          allHandRanks: 'Todas',
           button: {
             clear: 'Limpar',
             apply: 'Aplicar filtros',
@@ -261,6 +274,18 @@ export const resources = {
         CASH_GAME: 'Cash',
         TOURNAMENT: 'Tournament',
       },
+      handRank: {
+        HIGH_CARD: 'High card',
+        PAIR: 'Pair',
+        TWO_PAIR: 'Two pair',
+        THREE_OF_A_KIND: 'Three of a kind',
+        STRAIGHT: 'Straight',
+        FLUSH: 'Flush',
+        FULL_HOUSE: 'Full house',
+        FOUR_OF_A_KIND: 'Four of a kind',
+        STRAIGHT_FLUSH: 'Straight flush',
+        ROYAL_FLUSH: 'Royal flush',
+      },
       sidebar: {
         navigation: 'Main navigation',
         hands: 'Hands',
@@ -339,6 +364,7 @@ export const resources = {
           handRank: 'Hand Rank',
           position: 'Position',
           allPositions: 'All',
+          allHandRanks: 'All',
           button: {
             clear: 'Clear',
             apply: 'Apply filters',

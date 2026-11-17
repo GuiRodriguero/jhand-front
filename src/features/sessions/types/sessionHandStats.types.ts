@@ -1,3 +1,4 @@
+import type { HandRank } from '@/lib/handRank';
 import type { Position } from '@/lib/position';
 
 export interface SessionChartPoint {
@@ -16,7 +17,7 @@ export interface SessionHighlightHand {
   readonly time: string;
   readonly heroCards: string;
   readonly position: Position;
-  readonly handRank: string;
+  readonly handRank: HandRank;
   readonly netProfit: number;
   readonly netProfitInBb: number;
 }

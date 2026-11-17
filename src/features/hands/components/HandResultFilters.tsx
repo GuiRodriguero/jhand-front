@@ -5,6 +5,7 @@ import { JHandButton } from '@/components/ui/button/JHandButton';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandSelect } from '@/components/ui/select/JHandSelect';
 import { JHandInput } from '@/components/ui/text-input/JHandInput';
+import { HAND_RANKS, isHandRank } from '@/lib/handRank';
 import { isPosition, POSITIONS } from '@/lib/position';
 import type { HandResultFiltersValue } from '../types/handResult.types';
 import { HeroCardsFilter } from './HeroCardsFilter';
@@ -22,6 +23,10 @@ export function HandResultFilters({ value, onChange, onApply, onClear }: HandRes
   const positionOptions = [
     { value: '', label: t('handResult.filters.allPositions') },
     ...POSITIONS.map((position) => ({ value: position, label: position })),
+  ];
+  const handRankOptions = [
+    { value: '', label: t('handResult.filters.allHandRanks') },
+    ...HAND_RANKS.map((handRank) => ({ value: handRank, label: t(`handRank.${handRank}`) })),
   ];
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
@@ -57,11 +62,11 @@ export function HandResultFilters({ value, onChange, onApply, onClear }: HandRes
             />
           </div>
           <div className="flex-1">
-            <JHandInput
+            <JHandSelect
               label={t('handResult.filters.handRank')}
-              type="text"
               value={value.handRank}
-              onChange={(e) => onChange({ handRank: e.target.value })}
+              options={handRankOptions}
+              onChange={(e) => onChange({ handRank: isHandRank(e.target.value) ? e.target.value : '' })}
             />
           </div>
           <div className="flex-1">

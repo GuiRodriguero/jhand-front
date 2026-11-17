@@ -113,6 +113,8 @@ src/
 │   │                       #   sessions key starts with 'sessions', so invalidating `sessions.all` covers them
 │   ├── position.ts         # POSITIONS / Position ('BTN' | 'SB' | 'BB' | 'CO' | 'MP' | 'UTG') + isPosition,
 │   │                       #   shared by Hands and Sessions
+│   ├── handRank.ts         # HAND_RANKS / HandRank (backend enum names, 'HIGH_CARD'..'ROYAL_FLUSH') + isHandRank;
+│   │                       #   never shown raw: the label is t(`handRank.${rank}`)
 │   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
 │   │                       #   handReplayPath (/hand-result/:handId, the replay of one hand)
 │   └── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
@@ -310,7 +312,7 @@ features/<feature>/
   (hence the `Page<T>` type).
 - Known endpoints:
   - `GET /v1/hands` — paginated list of hands (params: `page`, `size`, `sessionType`, `handId?`,
-    `sessionId?`, `heroCards?`, `handRank?`, `position?` — a `Position`; an unknown value in the URL is dropped
+    `sessionId?`, `heroCards?`, `handRank?` — a `HandRank`, `position?` — a `Position`; an unknown value of either in the URL is dropped
     by `filtersFromSearchParams`, since the backend answers 400).
   - `GET /v1/sessions` — paginated list of sessions (params: `page`, `size`, `type`). Returns
     `{ sessionId, type, handCount, startTime, endTime, netProfit }` plus the type's own fields, sorted by `startTime`

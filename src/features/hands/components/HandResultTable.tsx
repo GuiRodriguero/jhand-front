@@ -92,7 +92,7 @@ export function HandResultTable({ hands, isLoading, isRefreshing = false, isErro
                 <td className="p-4 font-medium">{hand.position ?? '-'}</td>
                 <td className="p-4">{renderCards(hand.heroCards)}</td>
                 <td className="p-4">{renderCards(hand.board)}</td>
-                <td className="p-4">{hand.handRank || '-'}</td>
+                <td className="p-4">{hand.handRank ? t(`handRank.${hand.handRank}`) : '-'}</td>
                 <td className="p-4 text-right">{hand.totalPot == null ? '-' : hand.totalPot.toFixed(2)}</td>
                 <td
                   className={cn(

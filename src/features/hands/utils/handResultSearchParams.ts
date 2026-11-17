@@ -1,3 +1,4 @@
+import { isHandRank } from '@/lib/handRank';
 import { isPosition } from '@/lib/position';
 import { SESSION_TYPE_PARAM, type SessionType } from '@/lib/sessionType';
 import { EMPTY_HAND_RESULT_FILTERS, type HandResultFiltersValue } from '../types/handResult.types';
@@ -11,7 +12,11 @@ export function filtersFromSearchParams(searchParams: URLSearchParams): HandResu
   for (const key of FILTER_KEYS) {
     filters[key] = searchParams.get(key) ?? '';
   }
-  return { ...filters, position: isPosition(filters.position) ? filters.position : '' };
+  return {
+    ...filters,
+    handRank: isHandRank(filters.handRank) ? filters.handRank : '',
+    position: isPosition(filters.position) ? filters.position : '',
+  };
 }
 
 export function pageFromSearchParams(searchParams: URLSearchParams): number {

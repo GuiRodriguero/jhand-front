@@ -30,7 +30,7 @@ export function SessionHandHighlight({ title, hand, type }: SessionHandHighlight
         </div>
         <div className="flex flex-col gap-1 min-w-0">
           <span className="text-sm text-foreground">
-            {hand.position} · {hand.handRank}
+            {hand.position} · {t(`handRank.${hand.handRank}`)}
           </span>
           <span
             className={cn(

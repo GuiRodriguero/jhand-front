@@ -15,8 +15,10 @@ describe('filtersFromSearchParams', () => {
     expect(filters).toEqual({ ...EMPTY_HAND_RESULT_FILTERS, heroCards: 'As Kh', sessionId: '42' });
   });
 
-  it('ignores an unknown position', () => {
-    expect(filtersFromSearchParams(new URLSearchParams('position=XYZ'))).toEqual(EMPTY_HAND_RESULT_FILTERS);
+  it('ignores an unknown position or hand rank', () => {
+    expect(filtersFromSearchParams(new URLSearchParams('position=XYZ&handRank=Flush'))).toEqual(
+      EMPTY_HAND_RESULT_FILTERS,
+    );
   });
 });
 
@@ -50,7 +52,7 @@ describe('toSearchParams', () => {
       handId: '1',
       sessionId: '2',
       heroCards: 'As Kh',
-      handRank: 'Flush',
+      handRank: 'FLUSH',
       position: 'BTN',
     };
     const params = toSearchParams(filters, 7, 'TOURNAMENT');
