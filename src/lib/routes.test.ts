@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { handReplayPath, sessionHandsPath } from './routes';
+import { handReplayPath, sessionDetailPath, sessionHandsPath } from './routes';
+
+describe('session routes', () => {
+  it('encodes the session id of the detail path', () => {
+    expect(sessionDetailPath("HH Piccolo - $0.01-$0.02 Hold'em")).toBe(
+      "/sessions/HH%20Piccolo%20-%20%240.01-%240.02%20Hold'em",
+    );
+  });
+});
 
 describe('hand routes', () => {
   it('filters the Hands view by session', () => {

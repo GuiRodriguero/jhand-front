@@ -14,6 +14,9 @@ import { MainLayout } from '@/layouts/MainLayout';
 const SessionDetailView = lazy(() =>
   import('@/features/sessions/views/SessionDetailView').then((module) => ({ default: module.SessionDetailView })),
 );
+const ResultsView = lazy(() =>
+  import('@/features/results/views/ResultsView').then((module) => ({ default: module.ResultsView })),
+);
 
 function App() {
   return (
@@ -30,6 +33,14 @@ function App() {
           element={
             <Suspense fallback={<JHandLoading />}>
               <SessionDetailView />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/results"
+          element={
+            <Suspense fallback={<JHandLoading />}>
+              <ResultsView />
             </Suspense>
           }
         />

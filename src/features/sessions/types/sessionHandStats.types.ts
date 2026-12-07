@@ -37,6 +37,13 @@ export interface SessionHandStats {
   readonly points: readonly SessionChartPoint[];
   readonly vpipPercentage: number;
   readonly pfrPercentage: number;
+  readonly threeBetPercentage: number | null;
+  readonly foldToThreeBetPercentage: number | null;
+  readonly stealPercentage: number | null;
+  readonly foldToStealPercentage: number | null;
+  readonly wentToShowdownPercentage: number | null;
+  readonly wonAtShowdownPercentage: number | null;
+  readonly wonWhenSawFlopPercentage: number | null;
   readonly bbPer100: number;
   readonly bestHand: SessionHighlightHand;
   readonly worstHand: SessionHighlightHand;

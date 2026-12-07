@@ -1,0 +1,77 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { JHandCard } from '@/components/ui/card/JHandCard';
+import { JHandSegmentedControl } from '@/components/ui/segmented-control/JHandSegmentedControl';
+import { JHandErrorMessage } from '@/components/ui/status/JHandErrorMessage';
+import { JHandLoading } from '@/components/ui/status/JHandLoading';
+import type { ResultsReport } from '../types/results.types';
+import type { TournamentResults } from '../types/tournamentResults.types';
+import { formatMonth } from '../utils/resultsFormat';
+import { BuyInResultsTable } from './BuyInResultsTable';
+import { ResultsBreakdownTable, type ResultsBreakdownRow } from './ResultsBreakdownTable';
+
+type BreakdownTab = 'POSITION' | 'POT_TYPE' | 'MONTH' | 'BUY_IN';
+
+interface ResultsBreakdownCardProps {
+  readonly report: ResultsReport;
+  readonly tournamentResults?: TournamentResults;
+  readonly isTournamentResultsError: boolean;
+  readonly showBuyIn: boolean;
+}
+
+export function ResultsBreakdownCard({
+  report,
+  tournamentResults,
+  isTournamentResultsError,
+  showBuyIn,
+}: ResultsBreakdownCardProps) {
+  const { t, i18n } = useTranslation();
+  const [tab, setTab] = useState<BreakdownTab>('POSITION');
+  const activeTab = tab === 'BUY_IN' && !showBuyIn ? 'POSITION' : tab;
+
+  const tabOptions = [
+    { value: 'POSITION', label: t('results.breakdown.tabs.POSITION') },
+    { value: 'POT_TYPE', label: t('results.breakdown.tabs.POT_TYPE') },
+    { value: 'MONTH', label: t('results.breakdown.tabs.MONTH') },
+    ...(showBuyIn ? [{ value: 'BUY_IN', label: t('results.breakdown.tabs.BUY_IN') } as const] : []),
+  ] as const;
+
+  const breakdownRows: Record<Exclude<BreakdownTab, 'BUY_IN'>, readonly ResultsBreakdownRow[]> = {
+    POSITION: report.byPosition.map((row) => ({ ...row, key: row.position, label: row.position })),
+    POT_TYPE: report.byPotType.map((row) => ({
+      ...row,
+      key: row.potType,
+      label: t(`results.potType.${row.potType}`),
+    })),
+    MONTH: report.byMonth.map((row) => ({ ...row, key: row.month, label: formatMonth(row.month, i18n.language) })),
+  };
+
+  const renderBuyIn = () => {
+    if (isTournamentResultsError) return <JHandErrorMessage message={t('default.errorResult')} />;
+    if (!tournamentResults) return <JHandLoading />;
+    return <BuyInResultsTable rows={tournamentResults.byBuyIn} />;
+  };
+
+  return (
+    <JHandCard className="min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold text-foreground-strong">{t('results.breakdown.title')}</h2>
+        <JHandSegmentedControl
+          ariaLabel={t('results.breakdown.title')}
+          options={tabOptions}
+          value={activeTab}
+          onChange={setTab}
+        />
+      </div>
+      {activeTab === 'BUY_IN' ? (
+        renderBuyIn()
+      ) : (
+        <ResultsBreakdownTable
+          keyHeader={t(`results.breakdown.tabs.${activeTab}`)}
+          rows={breakdownRows[activeTab]}
+          total={report}
+        />
+      )}
+    </JHandCard>
+  );
+}

@@ -116,7 +116,7 @@ src/
 │   ├── handRank.ts         # HAND_RANKS / HandRank (backend enum names, 'HIGH_CARD'..'ROYAL_FLUSH') + isHandRank;
 │   │                       #   never shown raw: the label is t(`handRank.${rank}`)
 │   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
-│   │                       #   handReplayPath (/hand-result/:handId, the replay of one hand)
+│   │                       #   sessionDetailPath (/sessions/:sessionId), handReplayPath (/hand-result/:handId)
 │   └── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
 │
 ├── layouts/
@@ -132,7 +132,8 @@ src/
 │   ├── line-chart/         # JHandLineChart: single-series line on recharts (point-number X axis, nice Y
 │   │                       #   ticks incl. zero via lineChartScale.niceDomain, tooltip, arrow keys, click a
 │   │                       #   point). Features use JHandLineChart, never recharts directly; colors are the
-│   │                       #   theme CSS variables (`var(--color-info)`)
+│   │                       #   theme CSS variables (`var(--color-info)`). JHandMultiLineChart: several series
+│   │                       #   (`{key, label, color, values}`) on given X values, tooltip with every series
 │   ├── hand-matrix/        # HandMatrix (13x13 grid, click/drag paint, frequency gradients)
 │   │                       #   + matrixHands (labels/combos) + rangeNotation (parseRange "22+, ATs+")
 │   ├── playing-card/       # PlayingCard + PlayingCardBack (face down) + parseCards/toCardCode + card.constants
@@ -143,6 +144,7 @@ src/
 │   ├── pagination/         # JHandPagination (previous/next + "page / total", hidden when 1 page)
 │   ├── segmented-control/  # JHandSegmentedControl (generic tabs: role="tablist", options with icon)
 │   ├── sidebar/            # Sidebar + SidebarLink
+│   ├── stat-tile/          # JHandStatTile (label + big value, green/red by `signedValue`, optional icon)
 │   ├── status/             # JHandLoading (spinner + default.loading), JHandErrorMessage (alert + message)
 │   ├── table/              # JHandTable (table shell: header slot + loading / error / empty states)
 │   ├── text-input/         # JHandInput (input with forwardRef)
@@ -155,6 +157,10 @@ src/
 │   │                       #   visual replay of one hand (oval table, step controls + arrow keys, actions by street,
 │   │                       #   result). The frames are built by utils/handReplayUtils (pure, tested)
 │   ├── pre-flop-chart/
+│   ├── results/            # Results view (/results, GTO Wizard-like): every session of one type, filtered by
+│   │                       #   position and date range (URL); BB chart (win/loss, all-in EV, with/without SD),
+│   │                       #   breakdown (position / pot type / month / buy-in), 13x13 heatmap; tournaments also
+│   │                       #   show the tournament results card (ROI, ITM; real money only)
 │   ├── sessions/           # Sessions list (one imported file = one session), filtered by session type;
 │   │                       #   a row opens SessionDetailView (/sessions/:sessionId): summary tiles, chart,
 │   │                       #   best/worst hand, result by position, link to the session's hands
@@ -252,6 +258,8 @@ features/<feature>/
     subtle dark blue that keeps the dark theme (the rim stays `border-border`).
   - Poker chips (hand replay): `fill-chip`, `fill-chip-edge`, `fill-chip-stripe` (blue).
   - Tournament outcome: `text-trophy-gold` (+ `fill-trophy-gold`) for a win, `text-trophy-silver` for ITM.
+  - Results chart lines: `--color-chart-win-loss`, `--color-chart-all-in-ev`, `--color-chart-showdown`,
+    `--color-chart-non-showdown`. The heatmap mixes `--color-success` / `--color-error` into `--color-surface-dark`.
   - A token `--color-x` becomes the class `bg-x` / `text-x` (**not** `bg-color-x`).
 - The theme is **dark** by default.
 - For scrollable lists, reuse the `.custom-scrollbar` utility (defined in `index.css`).
@@ -325,8 +333,10 @@ features/<feature>/
     `prize`/`finishPosition` are `null` and `netProfit` is the buy-in lost (−buy-in).
   - `GET /v1/sessions/{sessionId}` — one session, same body as a list item; unknown id → 404 (`isNotFoundError`).
   - `GET /v1/sessions/{sessionId}/hand-stats` — `SessionHandStats`: `points[]` (one per hand, by time:
-    `cumulativeNetProfit(InBb)`, `startingStack`, `stackInBb`), `vpipPercentage`, `pfrPercentage`, `bbPer100`,
-    `bestHand`/`worstHand` (by BB), `byPosition[]`. Its amounts are in the **hands'** unit (tournament: chips).
+    `cumulativeNetProfit(InBb)`, `startingStack`, `stackInBb`), `vpipPercentage`, `pfrPercentage`,
+    `threeBetPercentage`, `foldToThreeBetPercentage`, `stealPercentage`, `foldToStealPercentage`,
+    `wentToShowdownPercentage`, `wonAtShowdownPercentage`, `wonWhenSawFlopPercentage` (all but VPIP/PFR are `null`
+    without opportunity → shown as `-`), `bbPer100`, `bestHand`/`worstHand` (by BB), `byPosition[]`. Its amounts are in the **hands'** unit (tournament: chips).
     The chart plots the cumulative result for cash and the **stack** for tournaments (`chartValues`): the cumulative
     BB result is not a stack once the blinds grow.
   - `GET /v1/hands/{handId}/replay` — `HandReplay`: `seats[]` (seat, position, starting stack, cards, `hero`,
@@ -336,6 +346,17 @@ features/<feature>/
     action (fold/check/call/bet/raise; posts and uncalled bets are applied to the frame before them) and a RESULT
     frame. The bets in front of a seat are derived from the stacks (`stackBefore − stackAfter`, antes excluded), so
     the client never re-implements raise/uncalled rules. Villain cards are face down until RESULT.
+  - `GET /v1/results` — `ResultsReport` across sessions, **only in BB** (params: `sessionType`, `position?`, `from?`/`to?`
+    ISO instants — `to` exclusive, `zone` IANA id for the months). The URL keeps days (`?from=2026-11-01&to=2026-11-30`);
+    `reportRequestParams` turns them into the local start of `from` and the local start of the day **after** `to`.
+    Totals + `points[]` (sampled to ≤ 1000, X axis = `handNumber`), `byPosition` / `byPotType` (`PotType`: `WALK`,
+    `LIMPED`, `SINGLE_RAISED`, `THREE_BET`, `FOUR_BET_PLUS`) / `byMonth` (`"2026-11"`) and `heatmap` (always the 169
+    starting hands, 13×13 row-major). Every row/cell has `hands, winLossInBb, allInEvInBb, bbPer100, evBbPer100`
+    (`bbPer100`/`evBbPer100` `null` without hands).
+  - `GET /v1/tournament-results` — `TournamentResults` (params: `realMoney` — always `true` for now: play money is hidden —,
+    `from?`/`to?` on the tournament start): totals (tournaments, buy-ins, prizes, net, `roi`, `itmPercentage`, wins,
+    average), `points[]` (cumulative per tournament) and `byBuyIn[]`, in the buy-in currency. Spin & Go wins come with
+    prize 0 (the history has no amount).
   - Session ids are file names (spaces, `$`, `'`): always `encodeURIComponent` them in API paths and routes
     (`sessionsApi`, `sessionDetailPath`). Links to the Hands view of a session use `sessionHandsPath`; a hand (best/worst
     hand, chart point, hands row) opens its replay with `handReplayPath` (both in `@/lib/routes`).

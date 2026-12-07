@@ -1,7 +1,7 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/cn';
-import { sessionDetailPath } from '../utils/sessionDetailUtils';
+import { sessionDetailPath } from '@/lib/routes';
 
 interface SessionTableRowProps {
   readonly sessionId: string;

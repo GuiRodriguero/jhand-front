@@ -7,7 +7,6 @@ import {
   formatHandAmount,
   formatPercentage,
   handsPerHour,
-  sessionDetailPath,
   sessionsListPath,
 } from './sessionDetailUtils';
 
@@ -24,13 +23,7 @@ const POINT: SessionChartPoint = {
 
 const START = '2026-03-22T01:58:42Z';
 
-describe('session paths', () => {
-  it('encodes the session id of the detail path', () => {
-    expect(sessionDetailPath("HH Piccolo - $0.01-$0.02 Hold'em")).toBe(
-      "/sessions/HH%20Piccolo%20-%20%240.01-%240.02%20Hold'em",
-    );
-  });
-
+describe('sessionsListPath', () => {
   it('keeps the session type on the way back to the list', () => {
     expect(sessionsListPath('TOURNAMENT')).toBe('/sessions?type=TOURNAMENT');
   });
@@ -74,6 +67,10 @@ describe('formatBigBlinds', () => {
 describe('formatPercentage', () => {
   it('keeps one decimal', () => {
     expect(formatPercentage(33.9)).toBe('33.9%');
+  });
+
+  it('returns a dash when the session had no opportunity', () => {
+    expect(formatPercentage(null)).toBe('-');
   });
 });
 
