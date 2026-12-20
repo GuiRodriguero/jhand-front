@@ -9,16 +9,8 @@ function signOf(value: number) {
   return value > 0 ? '+' : value < 0 ? '-' : '';
 }
 
-export function sessionDetailPath(sessionId: string) {
-  return `/sessions/${encodeURIComponent(sessionId)}`;
-}
-
 export function sessionsListPath(type: SessionType) {
   return `/sessions?${SESSION_TYPE_PARAM}=${type}`;
-}
-
-export function handsPath(type: SessionType, filter: { readonly handId: string } | { readonly sessionId: string }) {
-  return `/hand-result?${new URLSearchParams({ [SESSION_TYPE_PARAM]: type, ...filter }).toString()}`;
 }
 
 export function chartValues(points: readonly SessionChartPoint[], type: SessionType, unit: SessionChartUnit) {
@@ -40,7 +32,8 @@ export function formatBigBlinds(value: number, signed: boolean) {
   return `${sign}${Math.abs(value).toFixed(2)} BB`;
 }
 
-export function formatPercentage(value: number) {
+export function formatPercentage(value: number | null) {
+  if (value == null) return '-';
   return `${value.toFixed(1)}%`;
 }
 

@@ -5,13 +5,14 @@ import { JHandErrorMessage } from '@/components/ui/status/JHandErrorMessage';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
 import { isNotFoundError } from '@/lib/axios';
 import { cn } from '@/lib/cn';
+import { sessionHandsPath } from '@/lib/routes';
 import { SessionChartCard } from '../components/SessionChartCard';
 import { SessionHandHighlight } from '../components/SessionHandHighlight';
 import { SessionPositionTable } from '../components/SessionPositionTable';
 import { SessionSummary } from '../components/SessionSummary';
 import { useSessionHandStatsQuery } from '../hooks/useSessionHandStatsQuery';
 import { useSessionQuery } from '../hooks/useSessionQuery';
-import { formatDuration, handsPath, handsPerHour, sessionsListPath } from '../utils/sessionDetailUtils';
+import { formatDuration, handsPerHour, sessionsListPath } from '../utils/sessionDetailUtils';
 
 const LINK_CLASS_NAME = cn(
   'inline-flex items-center gap-2 rounded-lg text-sm text-foreground-muted transition-colors',
@@ -52,7 +53,7 @@ export function SessionDetailView() {
             <ArrowLeft size={16} aria-hidden="true" />
             {t('sessions.detail.back')}
           </Link>
-          <Link to={handsPath(session.type, { sessionId: session.sessionId })} className={LINK_CLASS_NAME}>
+          <Link to={sessionHandsPath(session.type, session.sessionId)} className={LINK_CLASS_NAME}>
             <List size={16} aria-hidden="true" />
             {t('sessions.detail.viewHands')}
           </Link>

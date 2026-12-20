@@ -1,6 +1,7 @@
 import { api } from '@/lib/axios';
 import type { Page } from '@/lib/page.types';
 import type { SessionType } from '@/lib/sessionType';
+import type { HandReplay } from '../types/handReplay.types';
 import type { HandResult, HandResultFiltersValue } from '../types/handResult.types';
 
 export interface FindAllHandsParams {
@@ -22,6 +23,11 @@ export const handsApi = {
     }
 
     const { data } = await api.get<Page<HandResult>>('/v1/hands', { params, signal });
+    return data;
+  },
+
+  findReplay: async (handId: string, signal?: AbortSignal): Promise<HandReplay> => {
+    const { data } = await api.get<HandReplay>(`/v1/hands/${encodeURIComponent(handId)}/replay`, { signal });
     return data;
   },
 };

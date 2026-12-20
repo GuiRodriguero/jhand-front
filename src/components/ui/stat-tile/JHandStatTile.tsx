@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-interface SessionStatTileProps {
+interface JHandStatTileProps {
   readonly label: string;
   readonly value: string;
   readonly signedValue?: number | null;
   readonly icon?: ReactNode;
 }
 
-export function SessionStatTile({ label, value, signedValue, icon }: SessionStatTileProps) {
+export function JHandStatTile({ label, value, signedValue, icon }: JHandStatTileProps) {
   return (
     <div className="bg-surface border border-border rounded-xl px-5 py-4 flex flex-col gap-1">
       <span className="text-xs uppercase tracking-wider text-foreground-muted">{label}</span>

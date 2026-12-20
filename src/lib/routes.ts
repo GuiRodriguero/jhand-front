@@ -1,0 +1,13 @@
+import { SESSION_TYPE_PARAM, type SessionType } from './sessionType';
+
+export function sessionHandsPath(type: SessionType, sessionId: string) {
+  return `/hand-result?${new URLSearchParams({ [SESSION_TYPE_PARAM]: type, sessionId }).toString()}`;
+}
+
+export function sessionDetailPath(sessionId: string) {
+  return `/sessions/${encodeURIComponent(sessionId)}`;
+}
+
+export function handReplayPath(handId: string) {
+  return `/hand-result/${encodeURIComponent(handId)}`;
+}

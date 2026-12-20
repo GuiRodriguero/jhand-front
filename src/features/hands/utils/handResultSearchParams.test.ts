@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sessionTypeFromSearchParams } from '@/lib/sessionType';
-import { EMPTY_HAND_RESULT_FILTERS } from '../types/handResult.types';
+import { EMPTY_HAND_RESULT_FILTERS, type HandResultFiltersValue } from '../types/handResult.types';
 import { filtersFromSearchParams, pageFromSearchParams, toSearchParams } from './handResultSearchParams';
 
 describe('filtersFromSearchParams', () => {
@@ -13,6 +13,12 @@ describe('filtersFromSearchParams', () => {
       new URLSearchParams('heroCards=As+Kh&sessionId=42&type=TOURNAMENT&foo=bar'),
     );
     expect(filters).toEqual({ ...EMPTY_HAND_RESULT_FILTERS, heroCards: 'As Kh', sessionId: '42' });
+  });
+
+  it('ignores an unknown position or hand rank', () => {
+    expect(filtersFromSearchParams(new URLSearchParams('position=XYZ&handRank=Flush'))).toEqual(
+      EMPTY_HAND_RESULT_FILTERS,
+    );
   });
 });
 
@@ -42,7 +48,13 @@ describe('toSearchParams', () => {
   });
 
   it('round-trips with the readers', () => {
-    const filters = { handId: '1', sessionId: '2', heroCards: 'As Kh', handRank: 'Flush' };
+    const filters: HandResultFiltersValue = {
+      handId: '1',
+      sessionId: '2',
+      heroCards: 'As Kh',
+      handRank: 'FLUSH',
+      position: 'BTN',
+    };
     const params = toSearchParams(filters, 7, 'TOURNAMENT');
     expect(filtersFromSearchParams(params)).toEqual(filters);
     expect(pageFromSearchParams(params)).toBe(7);

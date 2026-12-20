@@ -36,6 +36,13 @@
   --color-card-red: var(--color-red-600);
   --color-card-black: var(--color-gray-900);
 
+  --color-felt: #141b26;
+  --color-felt-center: #1a2536;
+
+  --color-chip: var(--color-blue-500);
+  --color-chip-edge: var(--color-blue-800);
+  --color-chip-stripe: var(--color-blue-100);
+
   --color-action-raise: var(--color-red-500);
   --color-action-call: var(--color-green-600);
 
@@ -44,6 +51,11 @@
 
   --color-trophy-gold: var(--color-amber-400);
   --color-trophy-silver: var(--color-zinc-300);
+
+  --color-chart-win-loss: var(--color-green-400);
+  --color-chart-all-in-ev: var(--color-amber-400);
+  --color-chart-showdown: var(--color-blue-500);
+  --color-chart-non-showdown: var(--color-red-500);
 
   --color-scrollbar-thumb: var(--color-zinc-600);
   --color-scrollbar-thumb-hover: var(--color-zinc-500);

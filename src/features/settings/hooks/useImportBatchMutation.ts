@@ -16,6 +16,7 @@ export function useImportBatchMutation() {
       Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.hands.all }),
         queryClient.invalidateQueries({ queryKey: queryKeys.sessions.all }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.results.all }),
       ]),
   });
 }

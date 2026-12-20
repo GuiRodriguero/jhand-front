@@ -1,9 +1,12 @@
 import { AlertCircle, ChevronRight } from 'lucide-react';
+import type { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link, useNavigate } from 'react-router-dom';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { PlayingCard } from '@/components/ui/playing-card/PlayingCard';
 import { parseCards } from '@/components/ui/playing-card/parseCards';
 import { cn } from '@/lib/cn';
+import { handReplayPath } from '@/lib/routes';
 import type { HandResult } from '../types/handResult.types';
 import { formatBigBlinds } from '../utils/handResultTableUtils';
 
@@ -29,6 +32,12 @@ function renderCards(value: string | null) {
 
 export function HandResultTable({ hands, isLoading, isRefreshing = false, isError }: HandResultTableProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  const openReplay = (event: MouseEvent<HTMLTableRowElement>, handId: string) => {
+    if (event.target instanceof Element && event.target.closest('a')) return;
+    void navigate(handReplayPath(handId));
+  };
 
   return (
     <JHandCard className="h-full overflow-hidden custom-scrollbar">
@@ -73,6 +82,7 @@ export function HandResultTable({ hands, isLoading, isRefreshing = false, isErro
               <tr
                 key={hand.handId}
                 className="border-b border-border-subtle hover:bg-surface-light/50 transition-colors cursor-pointer group"
+                onClick={(event) => openReplay(event, hand.handId)}
               >
                 <td className="p-4">
                   <div className="max-w-56 truncate" title={hand.sessionId}>
@@ -82,7 +92,7 @@ export function HandResultTable({ hands, isLoading, isRefreshing = false, isErro
                 <td className="p-4 font-medium">{hand.position ?? '-'}</td>
                 <td className="p-4">{renderCards(hand.heroCards)}</td>
                 <td className="p-4">{renderCards(hand.board)}</td>
-                <td className="p-4">{hand.handRank || '-'}</td>
+                <td className="p-4">{hand.handRank ? t(`handRank.${hand.handRank}`) : '-'}</td>
                 <td className="p-4 text-right">{hand.totalPot == null ? '-' : hand.totalPot.toFixed(2)}</td>
                 <td
                   className={cn(
@@ -95,7 +105,13 @@ export function HandResultTable({ hands, isLoading, isRefreshing = false, isErro
                 </td>
                 <td className="p-4">{hand.date ? new Date(hand.date).toLocaleString() : '-'}</td>
                 <td className="p-4 text-right text-foreground-muted group-hover:text-primary-content">
-                  <ChevronRight size={18} aria-hidden="true" />
+                  <Link
+                    to={handReplayPath(hand.handId)}
+                    aria-label={t('handResult.table.openReplay', { handId: hand.handId })}
+                    className="inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring"
+                  >
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </Link>
                 </td>
               </tr>
             ))}

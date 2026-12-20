@@ -1,3 +1,4 @@
+import type { HandRank } from '@/lib/handRank';
 import type { Position } from '@/lib/position';
 
 export interface HandResult {
@@ -6,7 +7,7 @@ export interface HandResult {
   readonly position: Position | null;
   readonly heroCards: string;
   readonly board: string | null;
-  readonly handRank: string | null;
+  readonly handRank: HandRank | null;
   readonly netProfit: number;
   readonly netProfitInBb: number | null;
   readonly totalPot: number | null;
@@ -17,7 +18,8 @@ export interface HandResultFiltersValue {
   readonly handId: string;
   readonly sessionId: string;
   readonly heroCards: string;
-  readonly handRank: string;
+  readonly handRank: HandRank | '';
+  readonly position: Position | '';
 }
 
 export const EMPTY_HAND_RESULT_FILTERS: HandResultFiltersValue = {
@@ -25,4 +27,5 @@ export const EMPTY_HAND_RESULT_FILTERS: HandResultFiltersValue = {
   sessionId: '',
   heroCards: '',
   handRank: '',
+  position: '',
 };
