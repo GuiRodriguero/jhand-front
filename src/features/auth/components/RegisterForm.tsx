@@ -3,7 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { JHandButton } from '@/components/ui/button/JHandButton';
 import { JHandInput } from '@/components/ui/text-input/JHandInput';
 import type { LoginCredentials } from '../types/auth.types';
+import { AUTH_INPUT_STYLES } from '../utils/authStyles';
 import { MIN_PASSWORD_LENGTH, passwordErrorKey } from '../utils/registerUtils';
+import { AuthErrorMessage } from './AuthErrorMessage';
+import { PasswordInput } from './PasswordInput';
 
 interface RegisterFormProps {
   readonly isSubmitting: boolean;
@@ -31,8 +34,9 @@ export function RegisterForm({ isSubmitting, errorMessage, onSubmit }: RegisterF
   const message = passwordError ? t(passwordError, { count: MIN_PASSWORD_LENGTH }) : errorMessage;
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <JHandInput
+        className={AUTH_INPUT_STYLES}
         type="email"
         name="email"
         label={t('auth.register.email')}
@@ -42,8 +46,7 @@ export function RegisterForm({ isSubmitting, errorMessage, onSubmit }: RegisterF
         required
       />
       <div className="flex flex-col gap-1.5">
-        <JHandInput
-          type="password"
+        <PasswordInput
           name="password"
           label={t('auth.register.password')}
           value={password}
@@ -52,12 +55,11 @@ export function RegisterForm({ isSubmitting, errorMessage, onSubmit }: RegisterF
           aria-describedby={passwordHintId}
           required
         />
-        <p id={passwordHintId} className="text-xs text-foreground-muted ml-1">
+        <p id={passwordHintId} className="text-sm ml-1">
           {t('auth.register.passwordHint', { count: MIN_PASSWORD_LENGTH })}
         </p>
       </div>
-      <JHandInput
-        type="password"
+      <PasswordInput
         name="passwordConfirmation"
         label={t('auth.register.confirmation')}
         value={confirmation}
@@ -66,13 +68,9 @@ export function RegisterForm({ isSubmitting, errorMessage, onSubmit }: RegisterF
         required
       />
 
-      {message && (
-        <p role="alert" className="text-sm text-error-content">
-          {message}
-        </p>
-      )}
+      {message && <AuthErrorMessage message={message} />}
 
-      <JHandButton type="submit" disabled={isSubmitting} className="mt-2 w-full">
+      <JHandButton type="submit" disabled={isSubmitting} className="h-12 w-full text-base shadow-none">
         {isSubmitting ? t('auth.register.submitting') : t('auth.register.submit')}
       </JHandButton>
     </form>

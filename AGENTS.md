@@ -154,7 +154,8 @@ src/
 │
 ├── features/               # One package per business domain
 │   ├── auth/               # LoginView (/login) + RegisterView (/register), outside MainLayout, + RequireAuth, which
-│   │                       #   wraps every other route and sends a visitor to /login, keeping the page they asked for
+│   │                       #   wraps every other route and sends a visitor to /login, keeping the page they asked for.
+│   │                       #   Both views share AuthLayout: the form beside a decorative poker table (hidden below lg)
 │   ├── dashboard/
 │   ├── hands/              # Hands list (/hand-result); a row opens HandReplayView (/hand-result/:handId): the
 │   │                       #   visual replay of one hand (oval table, step controls + arrow keys, actions by street,

@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
 import { useToast } from '@/components/ui/toast/useToast';
 import { LOGIN_PATH } from '@/lib/routes';
-import { AuthCard } from '../components/AuthCard';
+import { AuthLayout } from '../components/AuthLayout';
 import { AuthLink } from '../components/AuthLink';
 import { RegisterForm } from '../components/RegisterForm';
 import { useCurrentUserQuery } from '../hooks/useCurrentUserQuery';
@@ -38,7 +38,7 @@ export function RegisterView() {
   if (user) return <Navigate to={redirectPathFromState(location.state)} replace />;
 
   return (
-    <AuthCard
+    <AuthLayout
       title={t('auth.register.title')}
       description={t('auth.register.description')}
       footer={
@@ -52,6 +52,6 @@ export function RegisterView() {
         errorMessage={register.isError ? t(registerErrorKey(register.error)) : undefined}
         onSubmit={handleSubmit}
       />
-    </AuthCard>
+    </AuthLayout>
   );
 }

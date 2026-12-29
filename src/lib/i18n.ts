@@ -52,6 +52,10 @@ export const resources = {
           unexpectedError: 'Não foi possível criar a conta. Tente novamente.',
           createdToast: 'Conta criada! Entre para continuar.',
         },
+        password: {
+          show: 'Mostrar senha',
+          hide: 'Ocultar senha',
+        },
         logout: {
           button: 'Sair',
           errorToast: 'Não foi possível sair. Tente novamente.',
@@ -452,6 +456,10 @@ export const resources = {
           invalidData: 'Check the email and the password.',
           unexpectedError: 'Could not create the account. Please try again.',
           createdToast: 'Account created! Sign in to continue.',
+        },
+        password: {
+          show: 'Show password',
+          hide: 'Hide password',
         },
         logout: {
           button: 'Sign out',

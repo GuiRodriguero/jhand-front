@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Navigate, useLocation } from 'react-router-dom';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
 import { REGISTER_PATH } from '@/lib/routes';
-import { AuthCard } from '../components/AuthCard';
+import { AuthLayout } from '../components/AuthLayout';
 import { AuthLink } from '../components/AuthLink';
 import { LoginForm } from '../components/LoginForm';
 import { useCurrentUserQuery } from '../hooks/useCurrentUserQuery';
@@ -19,7 +19,7 @@ export function LoginView() {
   if (user) return <Navigate to={redirectPathFromState(location.state)} replace />;
 
   return (
-    <AuthCard
+    <AuthLayout
       title={t('auth.login.title')}
       description={t('auth.login.description')}
       footer={
@@ -33,6 +33,6 @@ export function LoginView() {
         errorMessage={login.isError ? t(loginErrorKey(login.error)) : undefined}
         onSubmit={(credentials) => login.mutate(credentials)}
       />
-    </AuthCard>
+    </AuthLayout>
   );
 }
