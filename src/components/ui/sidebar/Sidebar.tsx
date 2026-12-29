@@ -1,9 +1,14 @@
+import type { ReactNode } from 'react';
 import { Calculator, ChartLine, Layers, Settings, Spade, SquareChartGantt } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { SidebarLink } from './SidebarLink';
 
-export function Sidebar() {
+interface SidebarProps {
+  readonly footer?: ReactNode;
+}
+
+export function Sidebar({ footer }: SidebarProps) {
   const { t } = useTranslation();
 
   return (
@@ -23,6 +28,7 @@ export function Sidebar() {
 
         <div className="pt-4 border-t border-border mt-auto">
           <SidebarLink to="/settings" icon={Settings} title={t('sidebar.settings')} />
+          {footer}
         </div>
       </nav>
     </aside>

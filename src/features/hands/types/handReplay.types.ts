@@ -1,4 +1,6 @@
+import type { HandRank } from '@/lib/handRank';
 import type { Position } from '@/lib/position';
+import type { PotType } from '@/lib/potType';
 import type { SessionType } from '@/lib/sessionType';
 
 export type HandReplayStreetName = 'PRE_FLOP' | 'FLOP' | 'TURN' | 'RIVER';
@@ -61,9 +63,27 @@ export interface HandReplayResult {
   readonly cards: string | null;
 }
 
+export interface HandReplayHeroSummary {
+  readonly potType: PotType;
+  readonly totalPot: number;
+  readonly startingStack: number;
+  readonly totalInvested: number;
+  readonly handRank: HandRank | null;
+  readonly allInEquity: number | null;
+  readonly allInEvNetProfit: number;
+  readonly vpip: boolean;
+  readonly pfr: boolean;
+  readonly threeBet: boolean;
+  readonly foldedToThreeBet: boolean;
+  readonly stealAttempt: boolean;
+  readonly foldedToSteal: boolean;
+  readonly wentToShowdown: boolean;
+}
+
 export interface HandReplay {
   readonly handId: string;
   readonly sessionId: string;
+  readonly sessionExternalId: string;
   readonly sessionType: SessionType;
   readonly time: string;
   readonly blindValue: number;
@@ -72,4 +92,5 @@ export interface HandReplay {
   readonly seats: readonly HandReplaySeat[];
   readonly streets: readonly HandReplayStreet[];
   readonly results: readonly HandReplayResult[];
+  readonly heroSummary: HandReplayHeroSummary;
 }

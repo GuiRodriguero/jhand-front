@@ -1,8 +1,5 @@
 import type { Position } from '@/lib/position';
-
-export const POT_TYPES = ['WALK', 'LIMPED', 'SINGLE_RAISED', 'THREE_BET', 'FOUR_BET_PLUS'] as const;
-
-export type PotType = (typeof POT_TYPES)[number];
+import type { PotType } from '@/lib/potType';
 
 export interface ResultsMetrics {
   readonly hands: number;

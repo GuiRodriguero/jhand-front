@@ -31,7 +31,7 @@ export function TournamentResultsCard({ results, isError, isRefreshing }: Tourna
     const describePoint = (index: number) =>
       t('results.tournaments.pointLabel', {
         number: String(points[index].tournamentNumber),
-        sessionId: points[index].sessionId,
+        sessionExternalId: points[index].sessionExternalId,
         result: formatMoney(points[index].netProfit, true),
       });
 

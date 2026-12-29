@@ -1,6 +1,9 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Outlet, Route, Routes } from 'react-router-dom';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
+import { RequireAuth } from '@/features/auth/components/RequireAuth';
+import { LoginView } from '@/features/auth/views/LoginView';
+import { RegisterView } from '@/features/auth/views/RegisterView';
 import { DashboardView } from '@/features/dashboard/views/DashboardView';
 import { EquityCalculatorView } from '@/features/equity-calculator/views/EquityCalculatorView';
 import { HandReplayView } from '@/features/hands/views/HandReplayView';
@@ -9,6 +12,7 @@ import { PreFlopChartView } from '@/features/pre-flop-chart/views/PreFlopChartVi
 import { SessionsView } from '@/features/sessions/views/SessionsView';
 import { SettingsView } from '@/features/settings/views/SettingsView';
 import { MainLayout } from '@/layouts/MainLayout';
+import { LOGIN_PATH, REGISTER_PATH } from '@/lib/routes';
 
 // Lazy so that the chart library (recharts) is only downloaded when a chart page is opened.
 const SessionDetailView = lazy(() =>
@@ -20,8 +24,18 @@ const ResultsView = lazy(() =>
 
 function App() {
   return (
-    <MainLayout>
-      <Routes>
+    <Routes>
+      <Route path={LOGIN_PATH} element={<LoginView />} />
+      <Route path={REGISTER_PATH} element={<RegisterView />} />
+      <Route
+        element={
+          <RequireAuth>
+            <MainLayout>
+              <Outlet />
+            </MainLayout>
+          </RequireAuth>
+        }
+      >
         <Route path="/" element={<DashboardView />} />
         <Route path="/settings" element={<SettingsView />} />
         <Route path="/pre-flop-chart" element={<PreFlopChartView />} />
@@ -45,8 +59,8 @@ function App() {
           }
         />
         <Route path="/equity-calculator" element={<EquityCalculatorView />} />
-      </Routes>
-    </MainLayout>
+      </Route>
+    </Routes>
   );
 }
 

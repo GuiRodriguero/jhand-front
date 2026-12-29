@@ -12,6 +12,7 @@ import { cn } from '@/lib/cn';
 import { sessionHandsPath } from '@/lib/routes';
 import { HandReplayActionText } from '../components/HandReplayActionText';
 import { HandReplayControls } from '../components/HandReplayControls';
+import { HandReplayHeroSummaryCard } from '../components/HandReplayHeroSummaryCard';
 import { HandReplayStreetsSummary } from '../components/HandReplayStreetsSummary.tsx';
 import { HandReplayTable } from '../components/HandReplayTable';
 import { useHandReplayQuery } from '../hooks/useHandReplayQuery';
@@ -105,7 +106,7 @@ export function HandReplayView() {
   function displayHeader() {
     return (
       <header className="flex flex-col gap-3">
-        <Link to={sessionHandsPath(replay.sessionType, replay.sessionId)} className={LINK_CLASS_NAME}>
+        <Link to={sessionHandsPath(replay.sessionType, replay.sessionExternalId)} className={LINK_CLASS_NAME}>
           <ArrowLeft size={16} aria-hidden="true" />
           {t('handReplay.back')}
         </Link>
@@ -141,7 +142,7 @@ export function HandReplayView() {
           />
         </div>
         <p className="text-sm text-foreground-muted break-all">
-          {new Date(replay.time).toLocaleString()} · {replay.sessionId}
+          {new Date(replay.time).toLocaleString()} · {replay.sessionExternalId}
         </p>
       </header>
     );
@@ -152,30 +153,33 @@ export function HandReplayView() {
       {displayHeader()}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section
-          aria-label={t('handReplay.controls.label')}
-          tabIndex={0}
-          onKeyDown={handleKeyDown}
-          className={cn(
-            'flex flex-col gap-4 rounded-xl border border-border bg-surface p-5',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
-          )}
-        >
-          <div className={TABLE_FIT_CLASS_NAME}>
-            <HandReplayTable
-              replay={replay}
-              frame={frame}
-              actingPlayer={action?.playerName ?? null}
-              formatAmount={formatAmount}
-            />
-            <HandReplayControls
-              frameIndex={currentIndex}
-              frameCount={frames.length}
-              label={frameLabel}
-              onChange={selectFrame}
-            />
-          </div>
-        </section>
+        <div className="flex min-w-0 flex-col gap-6">
+          <section
+            aria-label={t('handReplay.controls.label')}
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
+            className={cn(
+              'flex flex-col gap-4 rounded-xl border border-border bg-surface p-5',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
+            )}
+          >
+            <div className={TABLE_FIT_CLASS_NAME}>
+              <HandReplayTable
+                replay={replay}
+                frame={frame}
+                actingPlayer={action?.playerName ?? null}
+                formatAmount={formatAmount}
+              />
+              <HandReplayControls
+                frameIndex={currentIndex}
+                frameCount={frames.length}
+                label={frameLabel}
+                onChange={selectFrame}
+              />
+            </div>
+          </section>
+          <HandReplayHeroSummaryCard replay={replay} formatAmount={formatAmount} />
+        </div>
 
         <HandReplayStreetsSummary
           replay={replay}

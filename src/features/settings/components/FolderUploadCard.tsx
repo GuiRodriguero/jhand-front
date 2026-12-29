@@ -3,6 +3,7 @@ import { FileText, FolderUp, UploadCloud } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { JHandButton } from '@/components/ui/button/JHandButton';
 import { useToast } from '@/components/ui/toast/useToast';
+import { isUnprocessableError } from '@/lib/axios';
 import { useImportBatchMutation } from '../hooks/useImportBatchMutation';
 
 export function FolderUploadCard() {
@@ -27,16 +28,17 @@ export function FolderUploadCard() {
   const handleUpload = () => {
     if (txtFiles.length === 0) return;
 
-    importBatch.mutate(
-      { files: txtFiles, heroName: 'GuiRodri2013' },
-      {
-        onSuccess: () => {
-          showToast(t('settings.upload.successToast'), 'success');
-          setTxtFiles([]);
-        },
-        onError: () => showToast(t('settings.upload.errorToast'), 'error'),
+    importBatch.mutate(txtFiles, {
+      onSuccess: () => {
+        showToast(t('settings.upload.successToast'), 'success');
+        setTxtFiles([]);
       },
-    );
+      onError: (error) =>
+        showToast(
+          t(isUnprocessableError(error) ? 'settings.upload.noHeroToast' : 'settings.upload.errorToast'),
+          'error',
+        ),
+    });
   };
 
   return (

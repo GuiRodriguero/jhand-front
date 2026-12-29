@@ -65,20 +65,20 @@ npm run preview   # preview of the production build
 
 When working on the code, use **these exact terms** to name variables, types, and i18n keys.
 
-| Term               | Meaning                                                                                      |
-| ------------------ | -------------------------------------------------------------------------------------------- |
-| **Hand**           | A single played hand. Central entity. Has `handId`, `sessionId`, cards, board, result, date. |
-| **Hero**           | The player who owns the history (the "me"). `heroCards` are the Hero's cards.                |
-| **Hero Cards**     | The Hero's 2 starting cards (_hole cards_). E.g.: `"As Kh"`.                                 |
-| **Board**          | Community cards (flop, turn, river). E.g.: `"2c 7d Th Js Ac"`.                               |
-| **Hand Rank**      | The strength/category of the final hand (e.g., _Flush_, _Straight_, _Pair_).                 |
-| **Session**        | A grouping of hands played in the same period/table (`sessionId`).                           |
-| **Net Profit**     | Net profit (gain/loss) of that hand or aggregate, in monetary units.                         |
-| **VPIP**           | _Voluntarily Put money In Pot_ — % of hands where the player voluntarily put money in.       |
-| **PFR**            | _Pre-Flop Raise_ — % of hands where the player raised pre-flop.                              |
-| **Bankroll**       | Evolution of the player's balance over time (chart on the dashboard).                        |
-| **Pre-Flop Chart** | Strategy table/grid for starting hands pre-flop (study tool).                                |
-| **HandHistory**    | `.txt` files exported by the poker client (PokerStars) containing the raw hand history.      |
+| Term               | Meaning                                                                                                           |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| **Hand**           | A single played hand. Central entity. Has `handId`, `sessionId`, `sessionExternalId`, cards, board, result, date. |
+| **Hero**           | The player who owns the history (the "me"). `heroCards` are the Hero's cards.                                     |
+| **Hero Cards**     | The Hero's 2 starting cards (_hole cards_). E.g.: `"As Kh"`.                                                      |
+| **Board**          | Community cards (flop, turn, river). E.g.: `"2c 7d Th Js Ac"`.                                                    |
+| **Hand Rank**      | The strength/category of the final hand (e.g., _Flush_, _Straight_, _Pair_).                                      |
+| **Session**        | A grouping of hands played in the same period/table (`sessionId` UUID).                                           |
+| **Net Profit**     | Net profit (gain/loss) of that hand or aggregate, in monetary units.                                              |
+| **VPIP**           | _Voluntarily Put money In Pot_ — % of hands where the player voluntarily put money in.                            |
+| **PFR**            | _Pre-Flop Raise_ — % of hands where the player raised pre-flop.                                                   |
+| **Bankroll**       | Evolution of the player's balance over time (chart on the dashboard).                                             |
+| **Pre-Flop Chart** | Strategy table/grid for starting hands pre-flop (study tool).                                                     |
+| **HandHistory**    | `.txt` files exported by the poker client (PokerStars) containing the raw hand history.                           |
 
 ### Card Notation
 
@@ -115,6 +115,7 @@ src/
 │   │                       #   shared by Hands and Sessions
 │   ├── handRank.ts         # HAND_RANKS / HandRank (backend enum names, 'HIGH_CARD'..'ROYAL_FLUSH') + isHandRank;
 │   │                       #   never shown raw: the label is t(`handRank.${rank}`)
+│   ├── potType.ts          # POT_TYPES / PotType, shared by Hands and Results; label: t(`potType.${potType}`)
 │   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
 │   │                       #   sessionDetailPath (/sessions/:sessionId), handReplayPath (/hand-result/:handId)
 │   └── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
@@ -152,6 +153,8 @@ src/
 │   └── toast/              # ToastContext.ts + ToastProvider.tsx + useToast.ts (one export kind per file)
 │
 ├── features/               # One package per business domain
+│   ├── auth/               # LoginView (/login) + RegisterView (/register), outside MainLayout, + RequireAuth, which
+│   │                       #   wraps every other route and sends a visitor to /login, keeping the page they asked for
 │   ├── dashboard/
 │   ├── hands/              # Hands list (/hand-result); a row opens HandReplayView (/hand-result/:handId): the
 │   │                       #   visual replay of one hand (oval table, step controls + arrow keys, actions by street,
@@ -164,7 +167,9 @@ src/
 │   ├── sessions/           # Sessions list (one imported file = one session), filtered by session type;
 │   │                       #   a row opens SessionDetailView (/sessions/:sessionId): summary tiles, chart,
 │   │                       #   best/worst hand, result by position, link to the session's hands
-│   └── settings/
+│   ├── accounts/           # Only types + service + usePlayerAccountsQuery (GET /v1/player-accounts), used by the
+│   │                       #   settings card; no view of its own
+│   └── settings/           # Folder import (the hero is read from each file) + "Your accounts" card
 │
 ├── @types/                 # Type augmentation (i18next.d.ts: type-safe keys; react.d.ts: webkitdirectory)
 ├── assets/                 # Static images
@@ -318,12 +323,22 @@ features/<feature>/
 - The backend is a separate **Java/Spring** application, base `http://localhost:8080/` (`lib/axios.ts`).
 - Frontend DTOs **mirror** the backend ones. Pagination follows Spring Data's `Page`
   (hence the `Page<T>` type).
+- **Authentication** is a server-side session (`JSESSIONID` cookie, `withCredentials` in `lib/axios.ts`); no token is
+  stored by the client. `useCurrentUserQuery` (`queryKeys.auth.me`) is the single source of who is logged in: `null` =
+  nobody. A 401 on any query/mutation sets it to `null` (`lib/queryClient.ts`), so `RequireAuth` redirects to the login.
+  A login drops every other cached query, so one user never sees another's data.
 - Known endpoints:
+  - `POST /v1/auth/register` — JSON `{ email, password }`; 201 `{ id, email }` without a session (the front logs in right
+    after), 400 invalid data, 422 e-mail already registered. Password: at least 12 characters, at most 72 UTF-8 bytes.
+  - `POST /v1/auth/login` — form fields (`application/x-www-form-urlencoded`) `email`, `password`; 204, or 401 with an
+    empty body (same answer for unknown e-mail and wrong password).
+  - `GET /v1/auth/me` — `{ id, email }`, or 401 when nobody is logged in.
+  - `POST /v1/auth/logout` — 204, ends the session. `/me` is fetched again right after it: logout clears the `XSRF-TOKEN` cookie and only a GET issues the one the next login needs (`withXSRFToken` in `lib/axios.ts`).
   - `GET /v1/hands` — paginated list of hands (params: `page`, `size`, `sessionType`, `handId?`,
-    `sessionId?`, `heroCards?`, `handRank?` — a `HandRank`, `position?` — a `Position`; an unknown value of either in the URL is dropped
+    `sessionExternalId?` (the exact session name), `heroCards?`, `handRank?` — a `HandRank`, `position?` — a `Position`; an unknown value of either in the URL is dropped
     by `filtersFromSearchParams`, since the backend answers 400).
   - `GET /v1/sessions` — paginated list of sessions (params: `page`, `size`, `type`). Returns
-    `{ sessionId, type, handCount, startTime, endTime, netProfit }` plus the type's own fields, sorted by `startTime`
+    `{ sessionId, externalId, site, heroName, type, handCount, startTime, endTime, netProfit }` plus the type's own fields, sorted by `startTime`
     desc (`endTime` = start of the last hand). `PokerSession` is a union discriminated by `type`: `CashSession` adds
     `bigBlind`, `TournamentSession` adds `buyIn, prize, finishPosition, realMoney, outcome` (`TournamentOutcome`:
     `WINNER | IN_THE_MONEY | OUT_OF_THE_MONEY | RUNNING`, computed by the backend — never re-derive it from
@@ -331,6 +346,8 @@ features/<feature>/
     reading them. Each type has its own table component (`CashSessionTable` / `TournamentSessionTable`);
     `keepPreviousData` only applies while the type stays the same, so a tab switch shows the loading state. While a tournament is still running
     `prize`/`finishPosition` are `null` and `netProfit` is the buy-in lost (−buy-in).
+  - `sessionId` is an internal UUID: use it for keys, routes and requests, **never show it**. The session name to display is
+    `externalId` (session responses) / `sessionExternalId` (hands, replay, tournament result points).
   - `GET /v1/sessions/{sessionId}` — one session, same body as a list item; unknown id → 404 (`isNotFoundError`).
   - `GET /v1/sessions/{sessionId}/hand-stats` — `SessionHandStats`: `points[]` (one per hand, by time:
     `cumulativeNetProfit(InBb)`, `startingStack`, `stackInBb`), `vpipPercentage`, `pfrPercentage`,
@@ -341,7 +358,8 @@ features/<feature>/
     BB result is not a stack once the blinds grow.
   - `GET /v1/hands/{handId}/replay` — `HandReplay`: `seats[]` (seat, position, starting stack, cards, `hero`,
     `dealtIn`), `streets[]` (`newCards`, cumulative `board`, `potAtStart`, `actions[]` with `potAfter`/`stackAfter`),
-    `results[]` (collected, net profit, cards). Amounts in the hand's unit. `buildReplayFrames` turns it into the steps
+    `results[]` (collected, net profit, cards), `heroSummary` (pot type, total pot, hand rank, all-in equity 0..1 or
+    `null`, EV result, decision flags; shown by `HandReplayHeroSummaryCard`). Amounts in the hand's unit. `buildReplayFrames` turns it into the steps
     the user walks through: one START frame with antes/blinds already posted, one frame per street, one per visible
     action (fold/check/call/bet/raise; posts and uncalled bets are applied to the frame before them) and a RESULT
     frame. The bets in front of a seat are derived from the stacks (`stackBefore − stackAfter`, antes excluded), so
@@ -368,7 +386,10 @@ features/<feature>/
     `$`) otherwise (`formatSessionProfit` / `formatSessionMoney`). The Tournament tab also shows Placement,
     Buy-in and Prize; the Cash tab shows the session's big blind (Blind column).
   - `POST /v1/hands/import/batch` — batch import of `.txt` files (`multipart/form-data`,
-    fields `files` + `heroName`).
+    field `files`). The backend reads the hero of each file from its `Dealt to` lines: a file without them, or of another nickname on a site where the user already has an account → 422
+    (`isUnprocessableError`).
+  - `GET /v1/player-accounts` — `[{ site, heroName, sessions, hands }]`: the user's accounts, born from the imports.
+    One account (nickname) per site; there is no account filter.
 
 > When creating a new service, confirm the real contract with the backend before assuming field names.
 

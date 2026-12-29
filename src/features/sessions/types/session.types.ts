@@ -1,5 +1,8 @@
 interface BasePokerSession {
   readonly sessionId: string;
+  readonly externalId: string;
+  readonly site: 'POKERSTARS';
+  readonly heroName: string;
   readonly handCount: number | null;
   readonly startTime: string | null;
   readonly endTime: string | null;

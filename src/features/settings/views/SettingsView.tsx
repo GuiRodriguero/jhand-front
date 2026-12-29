@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { FolderUploadCard } from '../components/FolderUploadCard';
+import { PlayerAccountsCard } from '../components/PlayerAccountsCard';
 
 export function SettingsView() {
   const { t } = useTranslation();
@@ -12,6 +13,7 @@ export function SettingsView() {
       </div>
 
       <FolderUploadCard />
+      <PlayerAccountsCard />
     </div>
   );
 }
