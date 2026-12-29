@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { detectLanguage } from './language';
 
 export const resources = {
   pt: {
@@ -11,7 +12,10 @@ export const resources = {
         success: 'Sucesso!',
         loading: 'Carregando...',
         emptyResult: 'Nenhum resultado encontrado',
-        errorResult: 'Não foi possível carregar os dados. Tente novamente.',
+        errorResult: 'Não foi possível carregar os dados.',
+        connectionError: 'Não foi possível conectar ao servidor.',
+        retry: 'Tentar de novo',
+        importHands: 'Importar mãos',
         close: 'Fechar',
         notifications: 'Notificações',
         pagination: {
@@ -175,7 +179,7 @@ export const resources = {
           dateTime: 'Data / Hora',
           handRank: 'Mão',
           totalPot: 'Pote',
-          netProfit: 'Lucro (BB)',
+          netProfit: 'Resultado',
           details: 'Detalhes',
           openReplay: 'Abrir replay da mão {{handId}}',
         },
@@ -230,7 +234,6 @@ export const resources = {
         },
         summary: {
           title: 'Resumo da mão',
-          potType: 'Tipo de pote',
           totalPot: 'Pote total',
           bigBlind: 'Big blind',
           startingStack: 'Stack inicial',
@@ -239,7 +242,7 @@ export const resources = {
           handRankIfNotFolded: 'Sem o fold, teria',
           allInEquity: 'Equity no all-in',
           allInEv: 'Resultado EV',
-          decisionsLabel: 'Suas decisões na mão',
+          tagsLabel: 'Tipo de pote e suas decisões na mão',
           decisions: {
             vpip: 'VPIP',
             pfr: 'PFR',
@@ -278,10 +281,14 @@ export const resources = {
             netProfit: 'Resultado',
             netProfitInBb: 'Resultado (BB)',
             bbPer100: 'BB/100',
-            vpipPfr: 'VPIP / PFR',
-            threeBet: '3-Bet / Fold to 3-Bet',
-            steal: 'Steal / Fold to Steal',
-            showdown: 'WTSD / W$SD',
+            vpip: 'VPIP',
+            pfr: 'PFR',
+            threeBet: '3-bet',
+            foldToThreeBet: 'Fold to 3-bet',
+            steal: 'Steal',
+            foldToSteal: 'Fold to steal',
+            wentToShowdown: 'WTSD',
+            wonAtShowdown: 'W$SD',
             wonWhenSawFlop: 'WWSF',
             finishPosition: 'Colocação',
             buyIn: 'Buy-in',
@@ -380,17 +387,17 @@ export const resources = {
       },
       settings: {
         title: 'Configurações',
-        description: 'Gerencie suas integrações e preferências locais da aplicação.',
+        description: 'Importe suas mãos e veja suas contas.',
         upload: {
-          title: 'Importação Manual (Em Lote)',
+          title: 'Importar mãos',
           description:
-            'Selecione a pasta do PokerStars no seu computador. O JHand fará a varredura automática buscando apenas arquivos de histórico de mãos (.txt) para processamento.',
-          selectFolder: 'Clique para selecionar a pasta de HandHistory',
+            'Escolha a pasta de históricos do PokerStars. O JHand importa os arquivos .txt que encontrar nela.',
+          selectFolder: 'Escolher a pasta HandHistory',
           filesFound: '{{count}} arquivos .txt encontrados',
-          btnProcessing: 'Processando Mãos...',
-          btnSync: 'Sincronizar com Banco',
-          successToast: 'Mãos importadas e processadas com sucesso!',
-          errorToast: 'Falha na importação do histórico de mãos.',
+          btnProcessing: 'Importando...',
+          btnSync: 'Importar mãos',
+          successToast: 'Mãos importadas!',
+          errorToast: 'Não foi possível importar as mãos. Tente novamente.',
           noHeroToast:
             'Algum arquivo não tem as suas cartas (linha "Dealt to") ou é de outro nick em um site onde você já tem conta.',
         },
@@ -416,7 +423,10 @@ export const resources = {
         success: 'Success!',
         loading: 'Loading...',
         emptyResult: 'No results found',
-        errorResult: 'Could not load the data. Please try again.',
+        errorResult: 'Could not load the data.',
+        connectionError: 'Could not reach the server.',
+        retry: 'Try again',
+        importHands: 'Import hands',
         close: 'Close',
         notifications: 'Notifications',
         pagination: {
@@ -579,7 +589,7 @@ export const resources = {
           dateTime: 'Date / Time',
           handRank: 'Hand Rank',
           totalPot: 'Pot',
-          netProfit: 'Net Profit (BB)',
+          netProfit: 'Result',
           details: 'Details',
           openReplay: 'Open the replay of hand {{handId}}',
         },
@@ -634,7 +644,6 @@ export const resources = {
         },
         summary: {
           title: 'Hand summary',
-          potType: 'Pot type',
           totalPot: 'Total pot',
           bigBlind: 'Big blind',
           startingStack: 'Starting stack',
@@ -643,7 +652,7 @@ export const resources = {
           handRankIfNotFolded: 'Without the fold',
           allInEquity: 'All-in equity',
           allInEv: 'EV result',
-          decisionsLabel: 'Your decisions in the hand',
+          tagsLabel: 'Pot type and your decisions in the hand',
           decisions: {
             vpip: 'VPIP',
             pfr: 'PFR',
@@ -682,10 +691,14 @@ export const resources = {
             netProfit: 'Result',
             netProfitInBb: 'Result (BB)',
             bbPer100: 'BB/100',
-            vpipPfr: 'VPIP / PFR',
-            threeBet: '3-Bet / Fold to 3-Bet',
-            steal: 'Steal / Fold to Steal',
-            showdown: 'WTSD / W$SD',
+            vpip: 'VPIP',
+            pfr: 'PFR',
+            threeBet: '3-bet',
+            foldToThreeBet: 'Fold to 3-bet',
+            steal: 'Steal',
+            foldToSteal: 'Fold to steal',
+            wentToShowdown: 'WTSD',
+            wonAtShowdown: 'W$SD',
             wonWhenSawFlop: 'WWSF',
             finishPosition: 'Placement',
             buyIn: 'Buy-in',
@@ -784,17 +797,16 @@ export const resources = {
       },
       settings: {
         title: 'Settings',
-        description: 'Manage your integrations and local application preferences.',
+        description: 'Import your hands and see your accounts.',
         upload: {
-          title: 'Manual Batch Import',
-          description:
-            'Select your PokerStars folder. JHand will automatically scan for hand history files (.txt) to process.',
-          selectFolder: 'Click to select the HandHistory folder',
+          title: 'Import hands',
+          description: 'Choose your PokerStars hand history folder. JHand imports the .txt files it finds there.',
+          selectFolder: 'Choose the HandHistory folder',
           filesFound: '{{count}} .txt files found',
-          btnProcessing: 'Processing Hands...',
-          btnSync: 'Sync with Database',
-          successToast: 'Hands imported and processed successfully!',
-          errorToast: 'Failed importing hand history.',
+          btnProcessing: 'Importing...',
+          btnSync: 'Import hands',
+          successToast: 'Hands imported!',
+          errorToast: 'Could not import the hands. Please try again.',
           noHeroToast:
             'A file has none of your cards ("Dealt to" line) or belongs to another nickname on a site where you already have an account.',
         },
@@ -820,6 +832,7 @@ i18n.on('languageChanged', (lng) => {
 
 void i18n.use(initReactI18next).init({
   resources,
+  lng: detectLanguage(navigator.languages),
   fallbackLng: 'en',
   interpolation: {
     escapeValue: false,

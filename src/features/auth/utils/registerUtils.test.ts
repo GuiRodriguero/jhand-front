@@ -1,22 +1,28 @@
 import { AxiosError, type AxiosResponse } from 'axios';
 import { describe, expect, it } from 'vitest';
-import { passwordErrorKey, registerErrorKey } from './registerUtils';
+import { confirmationErrorKey, passwordErrorKey, registerErrorKey } from './registerUtils';
 
 describe('passwordErrorKey', () => {
-  it('accepts a valid confirmed password', () => {
-    expect(passwordErrorKey('a'.repeat(12), 'a'.repeat(12))).toBeNull();
+  it('accepts a valid password', () => {
+    expect(passwordErrorKey('a'.repeat(12))).toBeNull();
   });
 
   it('rejects a short password', () => {
-    expect(passwordErrorKey('a'.repeat(11), 'a'.repeat(11))).toBe('auth.register.passwordTooShort');
+    expect(passwordErrorKey('a'.repeat(11))).toBe('auth.register.passwordTooShort');
   });
 
   it('measures the maximum length in bytes, not characters', () => {
-    expect(passwordErrorKey('ã'.repeat(37), 'ã'.repeat(37))).toBe('auth.register.passwordTooLong');
+    expect(passwordErrorKey('ã'.repeat(37))).toBe('auth.register.passwordTooLong');
+  });
+});
+
+describe('confirmationErrorKey', () => {
+  it('accepts a confirmation equal to the password', () => {
+    expect(confirmationErrorKey('secret', 'secret')).toBeNull();
   });
 
   it('rejects a different confirmation', () => {
-    expect(passwordErrorKey('a'.repeat(12), 'b'.repeat(12))).toBe('auth.register.passwordMismatch');
+    expect(confirmationErrorKey('secret', 'other')).toBe('auth.register.passwordMismatch');
   });
 });
 

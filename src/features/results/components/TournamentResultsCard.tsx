@@ -1,27 +1,30 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { JHandCard } from '@/components/ui/card/JHandCard';
+import { JHandFigure } from '@/components/ui/figure/JHandFigure';
+import { JHandInlineStats } from '@/components/ui/inline-stats/JHandInlineStats';
 import { JHandLineChart } from '@/components/ui/line-chart/JHandLineChart';
-import { JHandStatTile } from '@/components/ui/stat-tile/JHandStatTile';
 import { JHandErrorMessage } from '@/components/ui/status/JHandErrorMessage';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
 import { cn } from '@/lib/cn';
+import { formatNumber, formatPercentage } from '@/lib/format';
 import { sessionDetailPath } from '@/lib/routes';
 import type { TournamentResults } from '../types/tournamentResults.types';
-import { formatMoney, formatPercentage } from '../utils/resultsFormat';
+import { formatMoney } from '../utils/resultsFormat';
 
 interface TournamentResultsCardProps {
   readonly results?: TournamentResults;
   readonly isError: boolean;
   readonly isRefreshing: boolean;
+  readonly onRetry: () => void;
 }
 
-export function TournamentResultsCard({ results, isError, isRefreshing }: TournamentResultsCardProps) {
+export function TournamentResultsCard({ results, isError, isRefreshing, onRetry }: TournamentResultsCardProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
   const renderContent = () => {
-    if (isError) return <JHandErrorMessage message={t('default.errorResult')} />;
+    if (isError) return <JHandErrorMessage message={t('default.errorResult')} onRetry={onRetry} />;
     if (!results) return <JHandLoading />;
     if (results.tournaments === 0) {
       return <p className="p-8 text-center text-foreground-muted">{t('default.emptyResult')}</p>;
@@ -37,28 +40,34 @@ export function TournamentResultsCard({ results, isError, isRefreshing }: Tourna
 
     return (
       <div className={cn('flex flex-col gap-4 transition-opacity', isRefreshing && 'opacity-50')}>
-        <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
-          <JHandStatTile label={t('results.tournaments.tournaments')} value={String(results.tournaments)} />
-          <JHandStatTile label={t('results.tournaments.totalBuyIn')} value={formatMoney(results.totalBuyIn)} />
-          <JHandStatTile label={t('results.tournaments.totalPrize')} value={formatMoney(results.totalPrize)} />
-          <JHandStatTile
+        <dl className="flex flex-wrap items-stretch gap-x-12 gap-y-4">
+          <JHandFigure
             label={t('results.tournaments.netProfit')}
             value={formatMoney(results.netProfit, true)}
             signedValue={results.netProfit}
+            size="lg"
           />
-          <JHandStatTile
+          <JHandFigure
             label={t('results.tournaments.roi')}
             value={formatPercentage(results.roi)}
             signedValue={results.roi}
+            size="lg"
           />
-          <JHandStatTile label={t('results.tournaments.itm')} value={formatPercentage(results.itmPercentage)} />
-          <JHandStatTile label={t('results.tournaments.wins')} value={String(results.wins)} />
-          <JHandStatTile
-            label={t('results.tournaments.averageNetProfit')}
-            value={formatMoney(results.averageNetProfit, true)}
-            signedValue={results.averageNetProfit}
-          />
-        </div>
+          <JHandFigure label={t('results.tournaments.itm')} value={formatPercentage(results.itmPercentage)} size="lg" />
+        </dl>
+        <JHandInlineStats
+          items={[
+            { label: t('results.tournaments.tournaments'), value: formatNumber(results.tournaments) },
+            { label: t('results.tournaments.wins'), value: formatNumber(results.wins) },
+            { label: t('results.tournaments.totalBuyIn'), value: formatMoney(results.totalBuyIn) },
+            { label: t('results.tournaments.totalPrize'), value: formatMoney(results.totalPrize) },
+            {
+              label: t('results.tournaments.averageNetProfit'),
+              value: formatMoney(results.averageNetProfit, true),
+              signedValue: results.averageNetProfit,
+            },
+          ]}
+        />
         <JHandLineChart
           values={points.map((point) => point.cumulativeNetProfit)}
           ariaLabel={t('results.tournaments.chartLabel', { count: results.tournaments })}

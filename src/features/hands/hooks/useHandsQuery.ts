@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/queryKeys';
 import type { SessionType } from '@/lib/sessionType';
 import { handsApi } from '../services/handsApi';
@@ -15,6 +15,7 @@ export function useHandsQuery({ page, size, sessionType, filters }: UseHandsQuer
   return useQuery({
     queryKey: queryKeys.hands.list({ page, size, sessionType, filters }),
     queryFn: ({ signal }) => handsApi.findAll({ page, size, sessionType, filters, signal }),
-    placeholderData: keepPreviousData,
+    placeholderData: (previousData, previousQuery) =>
+      previousQuery?.queryKey[2].sessionType === sessionType ? previousData : undefined,
   });
 }

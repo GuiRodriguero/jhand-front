@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandSegmentedControl } from '@/components/ui/segmented-control/JHandSegmentedControl';
+import { cn } from '@/lib/cn';
 import type { HeatmapCell } from '../types/results.types';
 import { formatBb, heatmapIntensity, heatmapRows, heatmapValue, type HeatmapMetric } from '../utils/resultsFormat';
 
@@ -12,7 +13,7 @@ interface ResultsHeatmapCardProps {
 function cellBackground(value: number | null, intensity: number) {
   if (value == null || value === 0) return 'var(--color-surface-dark)';
   const color = value > 0 ? 'var(--color-success)' : 'var(--color-error)';
-  return `color-mix(in oklab, ${color} ${Math.round(15 + intensity * 70)}%, var(--color-surface-dark))`;
+  return `color-mix(in oklab, ${color} ${Math.round(15 + intensity * 45)}%, var(--color-surface-dark))`;
 }
 
 export function ResultsHeatmapCard({ cells }: ResultsHeatmapCardProps) {
@@ -61,9 +62,16 @@ export function ResultsHeatmapCard({ cells }: ResultsHeatmapCardProps) {
                     className="h-11 rounded-sm px-0.5 align-top leading-tight"
                     style={{ backgroundColor: cellBackground(value, heatmapIntensity(value, maxAbsolute)) }}
                   >
-                    <span className="block truncate text-[10px] font-semibold text-foreground-strong">{cell.hand}</span>
+                    <span
+                      className={cn(
+                        'block truncate text-xs font-semibold',
+                        value == null ? 'text-foreground-muted' : 'text-foreground-strong',
+                      )}
+                    >
+                      {cell.hand}
+                    </span>
                     {value != null && (
-                      <span className="block truncate text-[10px] tabular-nums text-foreground-strong/80">
+                      <span className="block truncate text-xs tabular-nums text-foreground-strong">
                         {formatBb(value, 0)}
                       </span>
                     )}

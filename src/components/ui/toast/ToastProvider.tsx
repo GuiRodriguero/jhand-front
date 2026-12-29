@@ -66,7 +66,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
               key={toast.id}
               role={toast.type === 'error' ? 'alert' : 'status'}
               className={cn(
-                'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg bg-surface text-gray-200 w-80 min-h-15',
+                'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg bg-surface text-foreground-strong w-80 min-h-15',
                 style.container,
               )}
             >
@@ -78,7 +78,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
                 type="button"
                 onClick={() => removeToast(toast.id)}
                 aria-label={t('default.close')}
-                className="text-foreground-muted hover:text-gray-300 transition-colors shrink-0 cursor-pointer"
+                className="text-foreground-muted hover:text-foreground-strong transition-colors shrink-0 cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring"
               >
                 <X size={16} aria-hidden="true" />
               </button>

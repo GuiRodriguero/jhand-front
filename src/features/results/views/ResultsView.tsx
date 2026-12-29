@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { ImportHandsLink } from '@/components/import-hands-link/ImportHandsLink';
 import { SessionTypeTabs } from '@/components/session-type-tabs/SessionTypeTabs';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandErrorMessage } from '@/components/ui/status/JHandErrorMessage';
@@ -19,6 +20,7 @@ export function ResultsView() {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const filters = filtersFromSearchParams(searchParams);
+  const hasFilters = filters.position !== '' || filters.from !== '' || filters.to !== '';
   const isTournament = filters.sessionType === 'TOURNAMENT';
 
   const reportQuery = useResultsReportQuery(filters);
@@ -30,13 +32,18 @@ export function ResultsView() {
 
   const renderReport = () => {
     if (reportQuery.isPending) return <JHandLoading />;
-    if (reportQuery.isError) return <JHandErrorMessage message={t('default.errorResult')} />;
+    if (reportQuery.isError) {
+      return <JHandErrorMessage message={t('default.errorResult')} onRetry={() => void reportQuery.refetch()} />;
+    }
 
     const report = reportQuery.data;
     if (report.hands === 0) {
       return (
         <JHandCard>
-          <p className="p-8 text-center text-foreground-muted">{t('results.empty')}</p>
+          <div className="flex flex-col items-center gap-3 p-8 text-center text-foreground-muted">
+            <p>{t('results.empty')}</p>
+            {!hasFilters && <ImportHandsLink />}
+          </div>
         </JHandCard>
       );
     }
@@ -53,6 +60,7 @@ export function ResultsView() {
             tournamentResults={tournamentQuery.data}
             isTournamentResultsError={tournamentQuery.isError}
             showBuyIn={isTournament}
+            onRetryTournamentResults={() => void tournamentQuery.refetch()}
           />
           <ResultsHeatmapCard cells={report.heatmap} />
         </div>
@@ -75,6 +83,7 @@ export function ResultsView() {
           results={tournamentQuery.data}
           isError={tournamentQuery.isError}
           isRefreshing={tournamentQuery.isPlaceholderData}
+          onRetry={() => void tournamentQuery.refetch()}
         />
       )}
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { HandReplayAction, HandReplayHeroSummary, HandReplaySeat } from '../types/handReplay.types';
-import { formatEquity, heroDecisions, heroFolded } from './handReplaySummaryUtils';
+import { formatEquity, heroDecisions, heroFolded, heroNetProfit } from './handReplaySummaryUtils';
 
 const SUMMARY: HandReplayHeroSummary = {
   potType: 'SINGLE_RAISED',
@@ -57,6 +57,22 @@ describe('heroFolded', () => {
 
   it('ignores the folds of the other players', () => {
     expect(heroFolded({ seats: [HERO], streets: foldOf('villain') })).toBe(false);
+  });
+});
+
+describe('heroNetProfit', () => {
+  const result = { position: null, collected: 0, netProfitInBb: -3.5, cards: null };
+
+  it('reads the result of the hero', () => {
+    const results = [
+      { ...result, playerName: 'villain', netProfit: 70 },
+      { ...result, playerName: 'hero', netProfit: -70 },
+    ];
+    expect(heroNetProfit({ seats: [HERO], results })).toBe(-70);
+  });
+
+  it('is null when the hero has no result', () => {
+    expect(heroNetProfit({ seats: [HERO], results: [] })).toBeNull();
   });
 });
 

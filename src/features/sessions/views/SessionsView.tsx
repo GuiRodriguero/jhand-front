@@ -17,10 +17,10 @@ export function SessionsView() {
   const type = sessionTypeFromSearchParams(searchParams);
   const page = pageFromSearchParams(searchParams);
 
-  const { data, isPending, isError, isPlaceholderData } = useSessionsQuery({ page, size: PAGE_SIZE, type });
+  const { data, isPending, isError, isPlaceholderData, refetch } = useSessionsQuery({ page, size: PAGE_SIZE, type });
 
   const sessions = data?.content ?? [];
-  const tableState = { isLoading: isPending, isRefreshing: isPlaceholderData, isError };
+  const tableState = { isLoading: isPending, isRefreshing: isPlaceholderData, isError, onRetry: () => void refetch() };
 
   const handleTypeChange = (nextType: SessionType) => {
     setSearchParams(toSearchParams(nextType, 0));

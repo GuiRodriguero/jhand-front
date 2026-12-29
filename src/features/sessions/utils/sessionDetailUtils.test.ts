@@ -5,7 +5,6 @@ import {
   formatBigBlinds,
   formatDuration,
   formatHandAmount,
-  formatPercentage,
   handsPerHour,
   sessionsListPath,
 } from './sessionDetailUtils';
@@ -61,16 +60,6 @@ describe('formatBigBlinds', () => {
 
   it('does not sign a stack', () => {
     expect(formatBigBlinds(16.67, false)).toBe('16.67 BB');
-  });
-});
-
-describe('formatPercentage', () => {
-  it('keeps one decimal', () => {
-    expect(formatPercentage(33.9)).toBe('33.9%');
-  });
-
-  it('returns a dash when the session had no opportunity', () => {
-    expect(formatPercentage(null)).toBe('-');
   });
 });
 

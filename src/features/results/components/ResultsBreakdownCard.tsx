@@ -17,6 +17,7 @@ interface ResultsBreakdownCardProps {
   readonly tournamentResults?: TournamentResults;
   readonly isTournamentResultsError: boolean;
   readonly showBuyIn: boolean;
+  readonly onRetryTournamentResults: () => void;
 }
 
 export function ResultsBreakdownCard({
@@ -24,6 +25,7 @@ export function ResultsBreakdownCard({
   tournamentResults,
   isTournamentResultsError,
   showBuyIn,
+  onRetryTournamentResults,
 }: ResultsBreakdownCardProps) {
   const { t, i18n } = useTranslation();
   const [tab, setTab] = useState<BreakdownTab>('POSITION');
@@ -47,7 +49,9 @@ export function ResultsBreakdownCard({
   };
 
   const renderBuyIn = () => {
-    if (isTournamentResultsError) return <JHandErrorMessage message={t('default.errorResult')} />;
+    if (isTournamentResultsError) {
+      return <JHandErrorMessage message={t('default.errorResult')} onRetry={onRetryTournamentResults} />;
+    }
     if (!tournamentResults) return <JHandLoading />;
     return <BuyInResultsTable rows={tournamentResults.byBuyIn} />;
   };

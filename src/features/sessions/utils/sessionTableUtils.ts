@@ -1,18 +1,15 @@
+import { formatDollars, formatNumber, signOf } from '@/lib/format';
 import type { CashSession, TournamentSession } from '../types/session.types';
 
 type SessionCurrency = Pick<CashSession, 'type'> | Pick<TournamentSession, 'type' | 'realMoney'>;
-
-function signOf(value: number) {
-  return value > 0 ? '+' : value < 0 ? '-' : '';
-}
 
 /**
  * Session amounts are money: dollars for cash games and real-money tournaments, play money (no `$`) otherwise.
  * Tournament *hands* are in chips, but a tournament *session* is prize - buy-in.
  */
 function formatAmount(absolute: number, session: SessionCurrency) {
-  if (session.type === 'CASH_GAME' || session.realMoney === true) return `$${absolute.toFixed(2)}`;
-  return absolute.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (session.type === 'CASH_GAME' || session.realMoney === true) return formatDollars(absolute);
+  return formatNumber(absolute, 0, 2);
 }
 
 export function formatSessionMoney(value: number | null, session: SessionCurrency) {

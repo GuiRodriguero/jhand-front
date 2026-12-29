@@ -41,7 +41,7 @@ export function JHandSegmentedControl<T extends string>({
               'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
               isSelected
-                ? 'bg-surface-light text-foreground-strong'
+                ? 'bg-surface-lighter text-foreground-strong'
                 : 'text-foreground-muted hover:text-foreground-strong',
             )}
           >

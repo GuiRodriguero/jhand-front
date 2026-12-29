@@ -33,7 +33,7 @@ export function PlayerHandPanel({
 
   return (
     <JHandCard className="items-center">
-      <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-300">{title}</h2>
+      <h2 className="text-sm font-semibold text-foreground-strong">{title}</h2>
       <div className="flex gap-2">
         {slotIds.map((slotId) => (
           <CardSlotButton
@@ -46,13 +46,13 @@ export function PlayerHandPanel({
         ))}
       </div>
       <div className={cn('w-full flex flex-col gap-2 transition-opacity', isRefreshing && 'opacity-50')}>
-        <p className="text-3xl font-bold font-mono text-center text-foreground-strong" aria-live="polite">
+        <p className="text-3xl font-bold tabular-nums text-center text-foreground-strong" aria-live="polite">
           {formattedEquity}
         </p>
         <div className="h-2 rounded-full bg-surface-light overflow-hidden">
           <div
-            className={cn('h-full transition-[width] duration-500', barClassName)}
-            style={{ width: `${(equity ?? 0) * 100}%` }}
+            className={cn('h-full origin-left transition-transform duration-500', barClassName)}
+            style={{ transform: `scaleX(${equity ?? 0})` }}
           />
         </div>
       </div>

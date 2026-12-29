@@ -6,6 +6,7 @@ import { PlayingCard } from '@/components/ui/playing-card/PlayingCard';
 import { parseCards } from '@/components/ui/playing-card/parseCards';
 import { cn } from '@/lib/cn';
 import { handReplayPath } from '@/lib/routes';
+import { signedTextClass } from '@/lib/signedTextClass';
 import type { SessionType } from '@/lib/sessionType';
 import type { SessionHighlightHand } from '../types/sessionHandStats.types';
 import { formatBigBlinds, formatHandAmount } from '../utils/sessionDetailUtils';
@@ -21,7 +22,7 @@ export function SessionHandHighlight({ title, hand, type }: SessionHandHighlight
 
   return (
     <JHandCard>
-      <h2 className="text-xs uppercase tracking-wider text-foreground-muted">{title}</h2>
+      <h2 className="text-sm text-foreground-muted">{title}</h2>
       <div className="flex items-center gap-4">
         <div className="flex gap-1">
           {parseCards(hand.heroCards).map((card) => (
@@ -32,13 +33,7 @@ export function SessionHandHighlight({ title, hand, type }: SessionHandHighlight
           <span className="text-sm text-foreground">
             {hand.position} · {t(`handRank.${hand.handRank}`)}
           </span>
-          <span
-            className={cn(
-              'text-xl font-bold tabular-nums',
-              hand.netProfit > 0 && 'text-success-content',
-              hand.netProfit < 0 && 'text-error-content',
-            )}
-          >
+          <span className={cn('text-xl font-bold tabular-nums', signedTextClass(hand.netProfit))}>
             {formatHandAmount(hand.netProfit, type, true)}
           </span>
           <span className="text-sm text-foreground-muted tabular-nums">

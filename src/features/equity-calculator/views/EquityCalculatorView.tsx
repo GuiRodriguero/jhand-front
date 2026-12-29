@@ -65,8 +65,8 @@ export function EquityCalculatorView() {
     <div className="p-8 flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-100">{t('equityCalculator.title')}</h1>
-          <p className="text-gray-400 mt-1">{t('equityCalculator.description')}</p>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground-strong">{t('equityCalculator.title')}</h1>
+          <p className="text-foreground mt-1">{t('equityCalculator.description')}</p>
         </div>
         <div className="flex gap-2">
           <JHandButton variant="outline" onClick={handleSwap}>
@@ -114,7 +114,7 @@ export function EquityCalculatorView() {
       />
 
       <JHandCard className="w-fit max-w-full">
-        <h2 className="text-sm font-semibold text-gray-300">{t('equityCalculator.deck')}</h2>
+        <h2 className="text-sm font-semibold text-foreground-strong">{t('equityCalculator.deck')}</h2>
         <CardDeckPicker
           ariaLabel={t('equityCalculator.deck')}
           disabledCards={usedCards(slots)}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { ImportHandsLink } from '@/components/import-hands-link/ImportHandsLink';
 import { SessionTypeTabs } from '@/components/session-type-tabs/SessionTypeTabs';
 import { JHandPagination } from '@/components/ui/pagination/JHandPagination';
 import { sessionTypeFromSearchParams, type SessionType } from '@/lib/sessionType';
@@ -17,6 +18,7 @@ export function HandResultView() {
   const [searchParams, setSearchParams] = useSearchParams();
   const sessionType = sessionTypeFromSearchParams(searchParams);
   const appliedFilters = filtersFromSearchParams(searchParams);
+  const hasFilters = Object.values(appliedFilters).some((filter) => filter !== '');
   const page = pageFromSearchParams(searchParams);
   const [draftFilters, setDraftFilters] = useState<HandResultFiltersValue>(appliedFilters);
   const appliedKey = toSearchParams(appliedFilters, 0, sessionType).toString();
@@ -27,7 +29,7 @@ export function HandResultView() {
     setDraftFilters(appliedFilters);
   }
 
-  const { data, isPending, isError, isPlaceholderData } = useHandsQuery({
+  const { data, isPending, isError, isPlaceholderData, refetch } = useHandsQuery({
     page,
     size: PAGE_SIZE,
     sessionType,
@@ -56,7 +58,7 @@ export function HandResultView() {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-8 w-full h-full">
+    <div className="flex flex-col gap-4 p-8 w-full h-full">
       <header className="flex items-center gap-4">
         <h1 className="text-2xl font-bold text-foreground-strong">{t('sidebar.hands')}</h1>
         <SessionTypeTabs value={sessionType} onChange={handleSessionTypeChange} />
@@ -75,6 +77,9 @@ export function HandResultView() {
           isLoading={isPending}
           isRefreshing={isPlaceholderData}
           isError={isError}
+          sessionType={sessionType}
+          emptyAction={hasFilters ? undefined : <ImportHandsLink />}
+          onRetry={() => void refetch()}
         />
       </div>
 

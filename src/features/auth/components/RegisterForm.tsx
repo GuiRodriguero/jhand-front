@@ -2,9 +2,10 @@ import { useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { JHandButton } from '@/components/ui/button/JHandButton';
 import { JHandInput } from '@/components/ui/text-input/JHandInput';
+import { cn } from '@/lib/cn';
 import type { LoginCredentials } from '../types/auth.types';
 import { AUTH_INPUT_STYLES } from '../utils/authStyles';
-import { MIN_PASSWORD_LENGTH, passwordErrorKey } from '../utils/registerUtils';
+import { confirmationErrorKey, MIN_PASSWORD_LENGTH, passwordErrorKey } from '../utils/registerUtils';
 import { AuthErrorMessage } from './AuthErrorMessage';
 import { PasswordInput } from './PasswordInput';
 
@@ -17,21 +18,26 @@ interface RegisterFormProps {
 export function RegisterForm({ isSubmitting, errorMessage, onSubmit }: RegisterFormProps) {
   const { t } = useTranslation();
   const passwordHintId = useId();
+  const confirmationErrorId = useId();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
-  const [passwordError, setPasswordError] = useState<ReturnType<typeof passwordErrorKey>>(null);
+  const [isPasswordChecked, setIsPasswordChecked] = useState(false);
+  const [isConfirmationChecked, setIsConfirmationChecked] = useState(false);
+
+  const passwordError = passwordErrorKey(password);
+  const confirmationError = confirmationErrorKey(password, confirmation);
+  const visiblePasswordError = isPasswordChecked ? passwordError : null;
+  const visibleConfirmationError = isConfirmationChecked ? confirmationError : null;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) return;
 
-    const error = passwordErrorKey(password, confirmation);
-    setPasswordError(error);
-    if (!error) onSubmit({ email: email.trim(), password });
+    setIsPasswordChecked(true);
+    setIsConfirmationChecked(true);
+    if (!passwordError && !confirmationError) onSubmit({ email: email.trim(), password });
   };
-
-  const message = passwordError ? t(passwordError, { count: MIN_PASSWORD_LENGTH }) : errorMessage;
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -51,24 +57,38 @@ export function RegisterForm({ isSubmitting, errorMessage, onSubmit }: RegisterF
           label={t('auth.register.password')}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
+          onBlur={() => setIsPasswordChecked(password !== '')}
           autoComplete="new-password"
+          aria-invalid={visiblePasswordError !== null}
           aria-describedby={passwordHintId}
           required
         />
-        <p id={passwordHintId} className="text-sm ml-1">
-          {t('auth.register.passwordHint', { count: MIN_PASSWORD_LENGTH })}
+        <p
+          id={passwordHintId}
+          aria-live="polite"
+          className={cn('text-sm ml-1', visiblePasswordError && 'text-error-content')}
+        >
+          {t(visiblePasswordError ?? 'auth.register.passwordHint', { count: MIN_PASSWORD_LENGTH })}
         </p>
       </div>
-      <PasswordInput
-        name="passwordConfirmation"
-        label={t('auth.register.confirmation')}
-        value={confirmation}
-        onChange={(event) => setConfirmation(event.target.value)}
-        autoComplete="new-password"
-        required
-      />
+      <div className="flex flex-col gap-1.5">
+        <PasswordInput
+          name="passwordConfirmation"
+          label={t('auth.register.confirmation')}
+          value={confirmation}
+          onChange={(event) => setConfirmation(event.target.value)}
+          onBlur={() => setIsConfirmationChecked(confirmation !== '')}
+          autoComplete="new-password"
+          aria-invalid={visibleConfirmationError !== null}
+          aria-describedby={confirmationErrorId}
+          required
+        />
+        <p id={confirmationErrorId} aria-live="polite" className="min-h-lh text-sm text-error-content ml-1">
+          {visibleConfirmationError && t(visibleConfirmationError)}
+        </p>
+      </div>
 
-      {message && <AuthErrorMessage message={message} />}
+      {errorMessage && <AuthErrorMessage message={errorMessage} />}
 
       <JHandButton type="submit" disabled={isSubmitting} className="h-12 w-full text-base shadow-none">
         {isSubmitting ? t('auth.register.submitting') : t('auth.register.submit')}

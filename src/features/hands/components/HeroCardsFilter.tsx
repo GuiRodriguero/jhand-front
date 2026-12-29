@@ -76,7 +76,7 @@ export function HeroCardsFilter({ value, onChange }: HeroCardsFilterProps) {
 
   return (
     <div className="flex flex-col gap-1.5 w-auto shrink-0" ref={containerRef}>
-      <span className="text-sm font-medium text-gray-400 ml-1">{t('handResult.filters.heroCards')}</span>
+      <span className="text-sm font-medium text-foreground ml-1">{t('handResult.filters.heroCards')}</span>
       <div className="flex items-center gap-2 relative">
         {SLOT_INDEXES.map((index) => {
           const slot = slots[index];
@@ -96,7 +96,7 @@ export function HeroCardsFilter({ value, onChange }: HeroCardsFilterProps) {
                 {isCompleteSlot(slot) ? (
                   <PlayingCard rank={slot.rank} suit={slot.suit} size="sm" />
                 ) : (
-                  <div className="w-7 h-10 rounded-md border-2 border-dashed border-border flex items-center justify-center text-gray-600 text-sm">
+                  <div className="w-7 h-10 rounded-md border-2 border-dashed border-border-strong flex items-center justify-center text-foreground-muted text-sm">
                     ?
                   </div>
                 )}
@@ -107,7 +107,7 @@ export function HeroCardsFilter({ value, onChange }: HeroCardsFilterProps) {
                   id={popoverId}
                   className="absolute z-20 top-full right-0 mt-2 bg-surface border border-border rounded-xl p-3 shadow-xl w-56"
                 >
-                  <div className="text-xs font-medium text-gray-400 mb-1.5">
+                  <div className="text-xs font-medium text-foreground mb-1.5">
                     {t('handResult.filters.heroCardsRank')}
                   </div>
                   <div className="grid grid-cols-5 gap-1 mb-3">
@@ -118,10 +118,10 @@ export function HeroCardsFilter({ value, onChange }: HeroCardsFilterProps) {
                         onClick={() => selectRank(index, rank)}
                         aria-pressed={slot.rank === rank}
                         className={cn(
-                          'h-8 rounded-md text-sm font-semibold transition-colors cursor-pointer',
+                          'h-8 rounded-md text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
                           slot.rank === rank
                             ? 'bg-primary text-foreground-strong'
-                            : 'bg-background text-gray-300 hover:bg-primary/30',
+                            : 'bg-background text-foreground-strong hover:bg-primary/30',
                         )}
                       >
                         {rank}
@@ -129,7 +129,7 @@ export function HeroCardsFilter({ value, onChange }: HeroCardsFilterProps) {
                     ))}
                   </div>
 
-                  <div className="text-xs font-medium text-gray-400 mb-1.5">
+                  <div className="text-xs font-medium text-foreground mb-1.5">
                     {t('handResult.filters.heroCardsSuit')}
                   </div>
                   <div className="grid grid-cols-4 gap-1">
@@ -140,7 +140,7 @@ export function HeroCardsFilter({ value, onChange }: HeroCardsFilterProps) {
                         onClick={() => selectSuit(index, suit)}
                         aria-pressed={slot.suit === suit}
                         className={cn(
-                          'h-9 rounded-md text-xl bg-card-face flex items-center justify-center transition-all cursor-pointer',
+                          'h-9 rounded-md text-xl bg-card-face flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
                           SUIT_COLOR[suit],
                           slot.suit === suit ? 'ring-2 ring-primary-ring' : 'hover:ring-2 hover:ring-primary-ring/40',
                         )}
@@ -154,7 +154,7 @@ export function HeroCardsFilter({ value, onChange }: HeroCardsFilterProps) {
                     <button
                       type="button"
                       onClick={() => clearSlot(index)}
-                      className="mt-3 w-full text-xs text-gray-400 hover:text-foreground-strong py-1.5 rounded-md transition-colors cursor-pointer"
+                      className="mt-3 w-full text-xs text-foreground hover:text-foreground-strong py-1.5 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring"
                     >
                       {t('handResult.filters.button.clear')}
                     </button>

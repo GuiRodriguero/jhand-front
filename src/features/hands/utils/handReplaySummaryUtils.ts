@@ -1,3 +1,4 @@
+import { formatPercentage } from '@/lib/format';
 import type { HandReplay, HandReplayHeroSummary } from '../types/handReplay.types';
 
 const HERO_DECISIONS = [
@@ -23,6 +24,11 @@ export function heroFolded({ seats, streets }: Pick<HandReplay, 'seats' | 'stree
   );
 }
 
+export function heroNetProfit({ seats, results }: Pick<HandReplay, 'seats' | 'results'>) {
+  const hero = seats.find((seat) => seat.hero)?.playerName;
+  return results.find((result) => result.playerName === hero)?.netProfit ?? null;
+}
+
 export function formatEquity(equity: number) {
-  return `${(equity * 100).toFixed(1)}%`;
+  return formatPercentage(equity * 100);
 }

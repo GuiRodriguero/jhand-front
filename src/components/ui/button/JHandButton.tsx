@@ -20,7 +20,7 @@ export function JHandButton({ variant = 'primary', type = 'button', className, .
       className={cn(
         'inline-flex items-center justify-center gap-2 rounded-lg text-sm transition-colors cursor-pointer',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
-        'disabled:opacity-40 disabled:cursor-not-allowed',
+        'active:brightness-90 disabled:opacity-40 disabled:cursor-not-allowed',
         VARIANT_STYLES[variant],
         className,
       )}
