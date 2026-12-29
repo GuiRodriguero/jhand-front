@@ -11,6 +11,10 @@ export function isUnauthorizedError(error: unknown) {
   return axios.isAxiosError(error) && error.response?.status === 401;
 }
 
+export function isUnprocessableError(error: unknown) {
+  return axios.isAxiosError(error) && error.response?.status === 422;
+}
+
 export function isNotFoundError(error: unknown) {
   return axios.isAxiosError(error) && error.response?.status === 404;
 }

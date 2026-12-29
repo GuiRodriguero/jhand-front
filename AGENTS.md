@@ -167,7 +167,7 @@ src/
 │   ├── sessions/           # Sessions list (one imported file = one session), filtered by session type;
 │   │                       #   a row opens SessionDetailView (/sessions/:sessionId): summary tiles, chart,
 │   │                       #   best/worst hand, result by position, link to the session's hands
-│   └── settings/
+│   └── settings/           # Folder import (the hero is read from each file)
 │
 ├── @types/                 # Type augmentation (i18next.d.ts: type-safe keys; react.d.ts: webkitdirectory)
 ├── assets/                 # Static images
@@ -384,7 +384,8 @@ features/<feature>/
     `$`) otherwise (`formatSessionProfit` / `formatSessionMoney`). The Tournament tab also shows Placement,
     Buy-in and Prize; the Cash tab shows the session's big blind (Blind column).
   - `POST /v1/hands/import/batch` — batch import of `.txt` files (`multipart/form-data`,
-    fields `files` + `heroName`).
+    field `files`). The backend reads the hero of each file from its `Dealt to` lines: a file without them, or of another nickname on a site where the user already has an account → 422
+    (`isUnprocessableError`).
 
 > When creating a new service, confirm the real contract with the backend before assuming field names.
 

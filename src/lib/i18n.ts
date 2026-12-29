@@ -384,6 +384,8 @@ export const resources = {
           btnSync: 'Sincronizar com Banco',
           successToast: 'Mãos importadas e processadas com sucesso!',
           errorToast: 'Falha na importação do histórico de mãos.',
+          noHeroToast:
+            'Algum arquivo não tem as suas cartas (linha "Dealt to") ou é de outro nick em um site onde você já tem conta.',
         },
       },
     },
@@ -769,6 +771,8 @@ export const resources = {
           btnSync: 'Sync with Database',
           successToast: 'Hands imported and processed successfully!',
           errorToast: 'Failed importing hand history.',
+          noHeroToast:
+            'A file has none of your cards ("Dealt to" line) or belongs to another nickname on a site where you already have an account.',
         },
       },
     },
