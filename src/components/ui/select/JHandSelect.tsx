@@ -19,7 +19,7 @@ export function JHandSelect({ className, label, id, options, ...props }: JHandSe
   return (
     <div className="flex flex-col gap-1.5 w-full">
       {label && (
-        <label htmlFor={selectId} className="text-sm font-medium text-gray-400 ml-1">
+        <label htmlFor={selectId} className="text-sm font-medium text-foreground ml-1">
           {label}
         </label>
       )}
@@ -27,7 +27,7 @@ export function JHandSelect({ className, label, id, options, ...props }: JHandSe
         <select
           id={selectId}
           className={cn(
-            'appearance-none bg-background border border-border rounded-lg pl-3 pr-9 py-2 text-sm text-foreground-strong focus:border-primary-ring focus:ring-1 focus:ring-primary-ring outline-none transition-all w-full cursor-pointer',
+            'appearance-none bg-background border border-border-strong rounded-lg pl-3 pr-9 py-2 text-sm text-foreground-strong focus:border-primary-ring focus:ring-1 focus:ring-primary-ring outline-none transition-colors w-full cursor-pointer',
             className,
           )}
           {...props}

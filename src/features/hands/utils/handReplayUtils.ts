@@ -1,3 +1,4 @@
+import { formatDollars, formatNumber } from '@/lib/format';
 import type { Position } from '@/lib/position';
 import type { SessionType } from '@/lib/sessionType';
 import {
@@ -167,7 +168,7 @@ export function formatReplayAmount(
   const sign = signed && value > 0 ? '+' : value < 0 ? '-' : '';
   const absolute = Math.abs(value);
 
-  if (unit === 'BIG_BLINDS') return `${sign}${Number((absolute / blindValue).toFixed(2))} BB`;
-  if (sessionType === 'CASH_GAME') return `${sign}$${absolute.toFixed(2)}`;
-  return `${sign}${absolute.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+  if (unit === 'BIG_BLINDS') return `${sign}${formatNumber(absolute / blindValue, 0, 2)} BB`;
+  if (sessionType === 'CASH_GAME') return `${sign}${formatDollars(absolute)}`;
+  return `${sign}${formatNumber(absolute)}`;
 }

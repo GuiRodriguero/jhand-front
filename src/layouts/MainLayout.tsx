@@ -8,9 +8,9 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div className="flex h-screen w-screen">
+    <div className="flex h-dvh w-full">
       <Sidebar footer={<LogoutButton />} />
-      <main className="flex-1 overflow-y-auto">{children}</main>
+      <main className="min-w-0 flex-1 overflow-y-auto custom-scrollbar">{children}</main>
     </div>
   );
 }

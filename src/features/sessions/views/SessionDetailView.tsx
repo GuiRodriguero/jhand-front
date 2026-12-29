@@ -5,6 +5,7 @@ import { JHandErrorMessage } from '@/components/ui/status/JHandErrorMessage';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
 import { isNotFoundError } from '@/lib/axios';
 import { cn } from '@/lib/cn';
+import { formatDateTime } from '@/lib/format';
 import { sessionHandsPath } from '@/lib/routes';
 import { SessionChartCard } from '../components/SessionChartCard';
 import { SessionHandHighlight } from '../components/SessionHandHighlight';
@@ -36,6 +37,7 @@ export function SessionDetailView() {
         </Link>
         <JHandErrorMessage
           message={isNotFoundError(sessionQuery.error) ? t('sessions.detail.notFound') : t('default.errorResult')}
+          onRetry={isNotFoundError(sessionQuery.error) ? undefined : () => void sessionQuery.refetch()}
         />
       </div>
     );
@@ -65,7 +67,7 @@ export function SessionDetailView() {
           </span>
         </div>
         <p className="text-sm text-foreground-muted">
-          {session.startTime ? new Date(session.startTime).toLocaleString() : '-'}
+          {formatDateTime(session.startTime)}
           {' · '}
           {t('sessions.detail.summary', {
             handCount: String(session.handCount ?? 0),
@@ -78,7 +80,9 @@ export function SessionDetailView() {
       <SessionSummary session={session} stats={stats} />
 
       {statsQuery.isPending && <JHandLoading />}
-      {statsQuery.isError && <JHandErrorMessage message={t('default.errorResult')} />}
+      {statsQuery.isError && (
+        <JHandErrorMessage message={t('default.errorResult')} onRetry={() => void statsQuery.refetch()} />
+      )}
       {stats && (
         <>
           <SessionChartCard type={session.type} points={stats.points} />

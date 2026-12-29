@@ -4,6 +4,8 @@ export const LOGIN_PATH = '/login';
 
 export const REGISTER_PATH = '/register';
 
+export const SETTINGS_PATH = '/settings';
+
 export function sessionHandsPath(type: SessionType, sessionExternalId: string) {
   return `/hand-result?${new URLSearchParams({ [SESSION_TYPE_PARAM]: type, sessionExternalId }).toString()}`;
 }

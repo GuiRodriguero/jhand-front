@@ -1,8 +1,11 @@
 import { useTranslation } from 'react-i18next';
+import { JHandCard } from '@/components/ui/card/JHandCard';
+import { JHandFigure } from '@/components/ui/figure/JHandFigure';
 import { JHandStatTile } from '@/components/ui/stat-tile/JHandStatTile';
+import { formatPercentage } from '@/lib/format';
 import type { SessionHandStats } from '../types/sessionHandStats.types';
 import type { PokerSession } from '../types/session.types';
-import { formatBigBlinds, formatPercentage } from '../utils/sessionDetailUtils';
+import { formatBigBlinds } from '../utils/sessionDetailUtils';
 import { formatPlacement, formatSessionMoney, formatSessionProfit } from '../utils/sessionTableUtils';
 import { TournamentOutcomeIcon } from './TournamentOutcomeIcon';
 
@@ -11,50 +14,53 @@ interface SessionSummaryProps {
   readonly stats?: SessionHandStats;
 }
 
-const GRID_CLASS_NAME = 'grid gap-4 grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]';
-
-function percentagePair(first: number | null, second: number | null) {
-  return `${formatPercentage(first)} / ${formatPercentage(second)}`;
-}
+const PLAY_STATS = [
+  { label: 'vpip', field: 'vpipPercentage' },
+  { label: 'pfr', field: 'pfrPercentage' },
+  { label: 'threeBet', field: 'threeBetPercentage' },
+  { label: 'foldToThreeBet', field: 'foldToThreeBetPercentage' },
+  { label: 'steal', field: 'stealPercentage' },
+  { label: 'foldToSteal', field: 'foldToStealPercentage' },
+  { label: 'wentToShowdown', field: 'wentToShowdownPercentage' },
+  { label: 'wonAtShowdown', field: 'wonAtShowdownPercentage' },
+  { label: 'wonWhenSawFlop', field: 'wonWhenSawFlopPercentage' },
+] as const;
 
 export function SessionSummary({ session, stats }: SessionSummaryProps) {
   const { t, i18n } = useTranslation();
+  const netProfitInBb = stats ? (stats.points.at(-1)?.cumulativeNetProfitInBb ?? 0) : null;
 
   return (
     <div className="flex flex-col gap-4">
-      <div className={GRID_CLASS_NAME}>
+      <dl className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
+        <JHandStatTile
+          label={t('sessions.detail.stats.netProfit')}
+          value={formatSessionProfit(session.netProfit, session)}
+          signedValue={session.netProfit}
+          size="lg"
+        />
         {session.type === 'TOURNAMENT' ? (
           <>
             <JHandStatTile
               label={t('sessions.detail.stats.finishPosition')}
               value={formatPlacement(session.finishPosition, i18n.language)}
-              icon={<TournamentOutcomeIcon outcome={session.outcome} size={22} />}
-            />
-            <JHandStatTile
-              label={t('sessions.detail.stats.buyIn')}
-              value={formatSessionMoney(session.buyIn, session)}
+              icon={<TournamentOutcomeIcon outcome={session.outcome} size={20} />}
             />
             <JHandStatTile
               label={t('sessions.detail.stats.prize')}
               value={formatSessionMoney(session.prize, session)}
             />
             <JHandStatTile
-              label={t('sessions.detail.stats.netProfit')}
-              value={formatSessionProfit(session.netProfit, session)}
-              signedValue={session.netProfit}
+              label={t('sessions.detail.stats.buyIn')}
+              value={formatSessionMoney(session.buyIn, session)}
             />
           </>
         ) : (
           <>
             <JHandStatTile
-              label={t('sessions.detail.stats.netProfit')}
-              value={formatSessionProfit(session.netProfit, session)}
-              signedValue={session.netProfit}
-            />
-            <JHandStatTile
               label={t('sessions.detail.stats.netProfitInBb')}
-              value={stats ? formatBigBlinds(stats.points.at(-1)?.cumulativeNetProfitInBb ?? 0, true) : '-'}
-              signedValue={stats?.points.at(-1)?.cumulativeNetProfitInBb}
+              value={netProfitInBb == null ? '-' : formatBigBlinds(netProfitInBb, true)}
+              signedValue={netProfitInBb}
             />
             <JHandStatTile
               label={t('sessions.detail.stats.bbPer100')}
@@ -63,30 +69,20 @@ export function SessionSummary({ session, stats }: SessionSummaryProps) {
             />
           </>
         )}
-      </div>
+      </dl>
 
-      <div className={GRID_CLASS_NAME}>
-        <JHandStatTile
-          label={t('sessions.detail.stats.vpipPfr')}
-          value={stats ? percentagePair(stats.vpipPercentage, stats.pfrPercentage) : '-'}
-        />
-        <JHandStatTile
-          label={t('sessions.detail.stats.threeBet')}
-          value={stats ? percentagePair(stats.threeBetPercentage, stats.foldToThreeBetPercentage) : '-'}
-        />
-        <JHandStatTile
-          label={t('sessions.detail.stats.steal')}
-          value={stats ? percentagePair(stats.stealPercentage, stats.foldToStealPercentage) : '-'}
-        />
-        <JHandStatTile
-          label={t('sessions.detail.stats.showdown')}
-          value={stats ? percentagePair(stats.wentToShowdownPercentage, stats.wonAtShowdownPercentage) : '-'}
-        />
-        <JHandStatTile
-          label={t('sessions.detail.stats.wonWhenSawFlop')}
-          value={stats ? formatPercentage(stats.wonWhenSawFlopPercentage) : '-'}
-        />
-      </div>
+      <JHandCard>
+        <dl className="grid grid-cols-3 gap-x-4 gap-y-5 xl:grid-cols-9">
+          {PLAY_STATS.map(({ label, field }) => (
+            <JHandFigure
+              key={field}
+              label={t(`sessions.detail.stats.${label}`)}
+              value={formatPercentage(stats?.[field] ?? null)}
+              size="sm"
+            />
+          ))}
+        </dl>
+      </JHandCard>
     </div>
   );
 }

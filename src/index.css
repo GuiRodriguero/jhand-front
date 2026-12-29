@@ -10,9 +10,10 @@
 
   --color-border: #333333;
   --color-border-subtle: #2a2a2a;
+  --color-border-strong: var(--color-gray-500);
 
   --color-foreground: #99a1af;
-  --color-foreground-muted: var(--color-gray-500);
+  --color-foreground-muted: #8b93a1;
   --color-foreground-strong: var(--color-white);
 
   --color-primary: var(--color-blue-600);
@@ -62,10 +63,24 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     @apply antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 

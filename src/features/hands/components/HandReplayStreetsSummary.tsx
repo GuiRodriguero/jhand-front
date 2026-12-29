@@ -3,6 +3,7 @@ import { JHandCard } from '@/components/ui/card/JHandCard';
 import { PlayingCard } from '@/components/ui/playing-card/PlayingCard';
 import { parseCards } from '@/components/ui/playing-card/parseCards';
 import { cn } from '@/lib/cn';
+import { signedTextClass } from '@/lib/signedTextClass';
 import type { HandReplay } from '../types/handReplay.types';
 import { groupStreetActions, type HandReplayFrame } from '../utils/handReplayUtils';
 import { HandReplayActionText } from './HandReplayActionText';
@@ -53,7 +54,7 @@ export function HandReplayStreetsSummary({
       {replay.streets.map((street, streetIndex) => {
         const items = groupStreetActions(frames, streetIndex, street.actions);
         return (
-          <section key={street.street} className="flex flex-col gap-2 rounded-lg bg-surface-dark p-3">
+          <section key={street.street} className="flex flex-col gap-2 border-t border-border pt-4">
             <header className="flex items-center gap-2">
               <h3 className="text-sm font-semibold text-foreground-strong">
                 {t(`handReplay.streets.${street.street}`)}
@@ -111,7 +112,7 @@ export function HandReplayStreetsSummary({
         );
       })}
 
-      <section className="flex flex-col gap-2 rounded-lg bg-surface-dark p-3">
+      <section className="flex flex-col gap-2 border-t border-border pt-4">
         <h3 className="text-sm font-semibold text-foreground-strong">
           <button
             type="button"
@@ -135,12 +136,7 @@ export function HandReplayStreetsSummary({
                 className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-sm"
               >
                 <PositionBadge position={result.position} />
-                <span
-                  className={cn(
-                    'font-semibold tabular-nums',
-                    result.netProfit > 0 ? 'text-success-content' : 'text-error-content',
-                  )}
-                >
+                <span className={cn('font-semibold tabular-nums', signedTextClass(result.netProfit))}>
                   {formatAmount(result.netProfit, true)}
                 </span>
                 {parseCards(result.cards).map((card) => (

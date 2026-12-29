@@ -1,6 +1,6 @@
 import type { Suit } from './card.types';
 
-export type PlayingCardSize = 'sm' | 'md' | 'lg';
+export type PlayingCardSize = 'sm' | 'md' | 'lg' | 'xl';
 
 export const SUIT_SYMBOL: Readonly<Record<Suit, string>> = {
   s: '♠',
@@ -28,5 +28,9 @@ export const CARD_SIZE_STYLES: Readonly<Record<PlayingCardSize, { container: str
   lg: {
     container: 'w-16 h-24 rounded-lg',
     text: 'text-2xl',
+  },
+  xl: {
+    container: 'w-36 h-52 rounded-2xl',
+    text: 'text-7xl',
   },
 };

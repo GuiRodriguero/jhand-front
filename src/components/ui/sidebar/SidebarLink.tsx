@@ -14,9 +14,9 @@ export function SidebarLink({ icon: Icon, title, ...props }: SidebarLinkProps) {
       className={({ isActive }) =>
         cn(
           'flex items-center gap-4 px-3 py-3 rounded-lg transition-colors duration-200',
-          'hover:bg-surface/50 hover:text-foreground-strong',
+          'hover:bg-surface-light hover:text-foreground-strong',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
-          isActive && 'bg-surface text-foreground-strong',
+          isActive && 'bg-surface-lighter text-foreground-strong hover:bg-surface-lighter [&>svg]:text-primary-content',
         )
       }
     >

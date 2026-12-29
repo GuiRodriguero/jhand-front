@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatBigBlinds } from './handResultTableUtils';
+import { formatBigBlinds, formatPot } from './handResultTableUtils';
 
 describe('formatBigBlinds', () => {
   it('returns a dash when value is null', () => {
@@ -21,5 +21,19 @@ describe('formatBigBlinds', () => {
   it('rounds to two decimal places', () => {
     expect(formatBigBlinds(1.236)).toBe('+1.24 BB');
     expect(formatBigBlinds(-1.236)).toBe('-1.24 BB');
+  });
+});
+
+describe('formatPot', () => {
+  it('returns a dash when value is null', () => {
+    expect(formatPot(null, 'CASH_GAME')).toBe('-');
+  });
+
+  it('formats the cash pot in dollars', () => {
+    expect(formatPot(0.36, 'CASH_GAME')).toBe('$0.36');
+  });
+
+  it('formats the tournament pot in chips', () => {
+    expect(formatPot(2400, 'TOURNAMENT')).toBe('2,400');
   });
 });

@@ -1,14 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { HeatmapCell } from '../types/results.types';
-import {
-  formatBb,
-  formatMoney,
-  formatMonth,
-  formatPercentage,
-  heatmapIntensity,
-  heatmapRows,
-  heatmapValue,
-} from './resultsFormat';
+import { formatBb, formatMoney, formatMonth, heatmapIntensity, heatmapRows, heatmapValue } from './resultsFormat';
 
 const CELL: HeatmapCell = {
   hand: 'AKs',
@@ -40,16 +32,6 @@ describe('formatMoney', () => {
 
   it('only shows the minus sign when unsigned', () => {
     expect(formatMoney(-1500)).toBe('-$1,500.00');
-  });
-});
-
-describe('formatPercentage', () => {
-  it('returns a dash without value', () => {
-    expect(formatPercentage(null)).toBe('-');
-  });
-
-  it('keeps one decimal', () => {
-    expect(formatPercentage(18.25)).toBe('18.3%');
   });
 });
 

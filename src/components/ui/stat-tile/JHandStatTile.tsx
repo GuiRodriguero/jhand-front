@@ -1,27 +1,6 @@
-import type { ReactNode } from 'react';
+import { JHandFigure, type JHandFigureProps } from '@/components/ui/figure/JHandFigure';
 import { cn } from '@/lib/cn';
 
-interface JHandStatTileProps {
-  readonly label: string;
-  readonly value: string;
-  readonly signedValue?: number | null;
-  readonly icon?: ReactNode;
-}
-
-export function JHandStatTile({ label, value, signedValue, icon }: JHandStatTileProps) {
-  return (
-    <div className="bg-surface border border-border rounded-xl px-5 py-4 flex flex-col gap-1">
-      <span className="text-xs uppercase tracking-wider text-foreground-muted">{label}</span>
-      <span
-        className={cn(
-          'inline-flex items-center gap-2 text-2xl font-bold tabular-nums text-foreground-strong',
-          (signedValue ?? 0) > 0 && 'text-success-content',
-          (signedValue ?? 0) < 0 && 'text-error-content',
-        )}
-      >
-        {icon}
-        {value}
-      </span>
-    </div>
-  );
+export function JHandStatTile({ className, ...props }: JHandFigureProps) {
+  return <JHandFigure className={cn('bg-surface border border-border rounded-xl px-5 py-4', className)} {...props} />;
 }

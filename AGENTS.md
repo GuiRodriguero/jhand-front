@@ -118,7 +118,11 @@ src/
 │   ├── potType.ts          # POT_TYPES / PotType, shared by Hands and Results; label: t(`potType.${potType}`)
 │   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
 │   │                       #   sessionDetailPath (/sessions/:sessionId), handReplayPath (/hand-result/:handId)
-│   └── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
+│   ├── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
+│   ├── language.ts         # detectLanguage: first supported language of the browser (pt / en), else en
+│   ├── format.ts           # Numbers, dollars, percentages and dates in the app language. Never call toLocaleString,
+│   │                       #   toFixed or Intl for a displayed value: use these
+│   └── signedTextClass.ts  # Green / red text class of a gain / loss (undefined for 0 and null)
 │
 ├── layouts/
 │   └── MainLayout.tsx      # Application shell (Sidebar + <main>)
@@ -126,8 +130,13 @@ src/
 ├── components/session-type-tabs/  # SessionTypeTabs: Cash / Tournament tabs shared by Hands and Sessions
 │                           #   (shared but domain-aware, hence outside components/ui)
 │
+├── components/import-hands-link/  # ImportHandsLink: link to the import, for empty lists
+│
 ├── components/ui/          # REUSABLE UI components (domain-agnostic)
 │   ├── button/             # JHandButton (variants: primary | ghost | outline)
+│   ├── figure/             # JHandFigure (dt/dd, inside a <dl>): label + value, size sm | md | lg; the figure that
+│   │                       #   matters most on a card is lg, the others md
+│   ├── inline-stats/       # JHandInlineStats: quiet line of secondary label/value pairs
 │   ├── card/               # JHandCard  (base container)
 │   ├── card-picker/        # CardDeckPicker (52-card clickable deck, disabled = used cards)
 │   ├── line-chart/         # JHandLineChart: single-series line on recharts (point-number X axis, nice Y
@@ -145,8 +154,8 @@ src/
 │   ├── pagination/         # JHandPagination (previous/next + "page / total", hidden when 1 page)
 │   ├── segmented-control/  # JHandSegmentedControl (generic tabs: role="tablist", options with icon)
 │   ├── sidebar/            # Sidebar + SidebarLink
-│   ├── stat-tile/          # JHandStatTile (label + big value, green/red by `signedValue`, optional icon)
-│   ├── status/             # JHandLoading (spinner + default.loading), JHandErrorMessage (alert + message)
+│   ├── stat-tile/          # JHandStatTile: a boxed JHandFigure (never inside a JHandCard; use JHandFigure there)
+│   ├── status/             # JHandLoading (spinner + default.loading), JHandErrorMessage (alert + message + retry button when `onRetry`)
 │   ├── table/              # JHandTable (table shell: header slot + loading / error / empty states)
 │   ├── text-input/         # JHandInput (input with forwardRef)
 │   ├── select/             # JHandSelect (native select styled like JHandInput, label + options)
@@ -154,7 +163,8 @@ src/
 │
 ├── features/               # One package per business domain
 │   ├── auth/               # LoginView (/login) + RegisterView (/register), outside MainLayout, + RequireAuth, which
-│   │                       #   wraps every other route and sends a visitor to /login, keeping the page they asked for
+│   │                       #   wraps every other route and sends a visitor to /login, keeping the page they asked for.
+│   │                       #   Both views share AuthLayout: the form beside a decorative poker table (hidden below lg)
 │   ├── dashboard/
 │   ├── hands/              # Hands list (/hand-result); a row opens HandReplayView (/hand-result/:handId): the
 │   │                       #   visual replay of one hand (oval table, step controls + arrow keys, actions by street,
@@ -254,7 +264,7 @@ features/<feature>/
 - **Design tokens** live in `src/index.css` inside `@theme`. **Use the semantic tokens**, not
   hardcoded colors when an equivalent token exists:
   - Background: `bg-background`, `bg-surface`, `bg-surface-dark/light/lighter`.
-  - Borders: `border-border`, `border-border-subtle`.
+  - Borders: `border-border`, `border-border-subtle`, `border-border-strong` (form fields: 3:1 contrast).
   - Text: `text-foreground`, `text-foreground-muted`, `text-foreground-strong`.
   - Primary action: `bg-primary`, `hover:bg-primary-hover`, `text-primary-content`, `ring-primary-ring`.
   - States: `success` / `error` / `info` (+ `-content` variants for text and `-shadow`).
@@ -263,6 +273,7 @@ features/<feature>/
     subtle dark blue that keeps the dark theme (the rim stays `border-border`).
   - Poker chips (hand replay): `fill-chip`, `fill-chip-edge`, `fill-chip-stripe` (blue).
   - Tournament outcome: `text-trophy-gold` (+ `fill-trophy-gold`) for a win, `text-trophy-silver` for ITM.
+  - Labels are sentence case, never uppercase with tracking. Green and red only mean gain and loss (except the results chart lines).
   - Results chart lines: `--color-chart-win-loss`, `--color-chart-all-in-ev`, `--color-chart-showdown`,
     `--color-chart-non-showdown`. The heatmap mixes `--color-success` / `--color-error` into `--color-surface-dark`.
   - A token `--color-x` becomes the class `bg-x` / `text-x` (**not** `bg-color-x`).
@@ -276,6 +287,7 @@ features/<feature>/
   `t('nested.key')`.
 - Languages: **`pt`** and **`en`**, with `fallbackLng: 'en'`. Translations live **inline** in the
   `resources` object in `src/lib/i18n.ts`.
+- The language is the browser's (`detectLanguage`); there is no switcher.
 - When adding a key, add it in **both `pt` AND `en`**, keeping the same nested structure.
 - Keys are **type-safe**: `src/@types/i18next.d.ts` derives the types from `resources`. A nonexistent
   key = type error.

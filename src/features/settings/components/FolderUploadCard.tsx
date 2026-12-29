@@ -55,7 +55,7 @@ export function FolderUploadCard() {
         </h2>
       </div>
 
-      <p className="text-sm text-gray-400 mb-6 leading-relaxed">{t('settings.upload.description')}</p>
+      <p className="text-sm text-foreground mb-6 leading-relaxed">{t('settings.upload.description')}</p>
 
       <input
         type="file"
@@ -73,21 +73,21 @@ export function FolderUploadCard() {
         <button
           type="button"
           onClick={handleSelectClick}
-          className="w-full flex flex-col items-center justify-center gap-3 border-2 border-dashed border-border hover:border-primary-ring/50 bg-surface-light hover:bg-surface-lighter rounded-xl py-10 transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring"
+          className="w-full flex flex-col items-center justify-center gap-3 border-2 border-dashed border-border-strong hover:border-primary-ring/50 bg-surface-light hover:bg-surface-lighter rounded-xl py-10 transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring"
         >
           <FolderUp
             size={32}
             className="text-foreground-muted group-hover:text-primary-content transition-colors"
             aria-hidden="true"
           />
-          <span className="text-sm font-medium text-gray-300">{t('settings.upload.selectFolder')}</span>
+          <span className="text-sm font-medium text-foreground-strong">{t('settings.upload.selectFolder')}</span>
         </button>
 
         {txtFiles.length > 0 && (
           <div className="flex items-center justify-between bg-surface-light border border-border rounded-lg p-4 mt-2">
             <div className="flex items-center gap-3" role="status">
-              <FileText className="text-gray-400" size={18} aria-hidden="true" />
-              <span className="text-sm font-medium text-gray-200">
+              <FileText className="text-foreground" size={18} aria-hidden="true" />
+              <span className="text-sm font-medium text-foreground-strong">
                 {t('settings.upload.filesFound', { count: txtFiles.length })}
               </span>
             </div>

@@ -22,7 +22,7 @@ export function PlayerAccountsCard() {
         </h2>
       </div>
 
-      <p className="text-sm text-gray-400 mb-4 leading-relaxed">{t('settings.accounts.description')}</p>
+      <p className="text-sm text-foreground mb-4 leading-relaxed">{t('settings.accounts.description')}</p>
 
       {isPending && <p className="text-sm text-foreground-muted">{t('default.loading')}</p>}
       {isError && <p className="text-sm text-error-content">{t('default.errorResult')}</p>}
@@ -35,7 +35,7 @@ export function PlayerAccountsCard() {
                 <p className="text-sm font-medium text-foreground-strong">{account.heroName}</p>
                 <p className="text-xs text-foreground-muted">{t(`pokerSite.${account.site}`)}</p>
               </div>
-              <p className="text-sm text-gray-300 text-right">
+              <p className="text-sm text-foreground-strong text-right">
                 {t('settings.accounts.sessions', { count: account.sessions })} ·{' '}
                 {t('settings.accounts.hands', { count: account.hands })}
               </p>

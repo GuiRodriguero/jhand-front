@@ -21,7 +21,7 @@ export function BoardPanel({ slots, activeSlot, onSlotClick }: BoardPanelProps) 
 
   return (
     <JHandCard className="items-center">
-      <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-300">{boardTitle}</h2>
+      <h2 className="text-sm font-semibold text-foreground-strong">{boardTitle}</h2>
       <div className="flex gap-4">
         {STREETS.map((street) => (
           <div key={street.key} className="flex flex-col items-center gap-2">
@@ -36,9 +36,7 @@ export function BoardPanel({ slots, activeSlot, onSlotClick }: BoardPanelProps) 
                 />
               ))}
             </div>
-            <span className="text-xs uppercase tracking-wider text-foreground-muted">
-              {t(`equityCalculator.${street.key}`)}
-            </span>
+            <span className="text-sm text-foreground-muted">{t(`equityCalculator.${street.key}`)}</span>
           </div>
         ))}
       </div>

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandLineChart } from '@/components/ui/line-chart/JHandLineChart';
 import { JHandSegmentedControl } from '@/components/ui/segmented-control/JHandSegmentedControl';
+import { formatTime } from '@/lib/format';
 import { handReplayPath } from '@/lib/routes';
 import type { SessionType } from '@/lib/sessionType';
 import type { SessionChartPoint } from '../types/sessionHandStats.types';
@@ -35,7 +36,7 @@ export function SessionChartCard({ type, points }: SessionChartCardProps) {
   const describePoint = (index: number) =>
     t('sessions.detail.chart.pointLabel', {
       index: String(index + 1),
-      time: new Date(points[index].time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      time: formatTime(points[index].time),
     });
 
   return (

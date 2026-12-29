@@ -12,7 +12,7 @@ export const JHandInput = forwardRef<HTMLInputElement, JHandInputProps>(({ class
   return (
     <div className="flex flex-col gap-1.5 w-full">
       {label && (
-        <label htmlFor={inputId} className="text-sm font-medium text-gray-400 ml-1">
+        <label htmlFor={inputId} className="text-sm font-medium text-foreground ml-1">
           {label}
         </label>
       )}
@@ -20,7 +20,8 @@ export const JHandInput = forwardRef<HTMLInputElement, JHandInputProps>(({ class
         ref={ref}
         id={inputId}
         className={cn(
-          'bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground-strong placeholder:text-foreground-muted focus:border-primary-ring focus:ring-1 focus:ring-primary-ring outline-none transition-all w-full',
+          'bg-background border border-border-strong rounded-lg px-3 py-2 text-sm text-foreground-strong placeholder:text-foreground-muted focus:border-primary-ring focus:ring-1 focus:ring-primary-ring outline-none transition-colors w-full',
+          'aria-invalid:border-error aria-invalid:focus:border-error aria-invalid:focus:ring-error',
           className,
         )}
         {...props}

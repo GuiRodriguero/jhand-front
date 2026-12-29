@@ -1,19 +1,9 @@
+import { formatDollars, formatNumber, signOf } from '@/lib/format';
 import type { HeatmapCell } from '../types/results.types';
 
 export type HeatmapMetric = 'WIN_LOSS' | 'ALL_IN_EV' | 'BB_PER_100';
 
 const HEATMAP_SIZE = 13;
-
-function signOf(value: number) {
-  return value > 0 ? '+' : value < 0 ? '-' : '';
-}
-
-function formatNumber(absolute: number, fractionDigits: number) {
-  return absolute.toLocaleString('en-US', {
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
-  });
-}
 
 export function formatBb(value: number | null, fractionDigits = 2) {
   if (value == null) return '-';
@@ -23,12 +13,7 @@ export function formatBb(value: number | null, fractionDigits = 2) {
 export function formatMoney(value: number | null, signed = false) {
   if (value == null) return '-';
   const sign = signed ? signOf(value) : value < 0 ? '-' : '';
-  return `${sign}$${formatNumber(Math.abs(value), 2)}`;
-}
-
-export function formatPercentage(value: number | null) {
-  if (value == null) return '-';
-  return `${value.toFixed(1)}%`;
+  return `${sign}${formatDollars(Math.abs(value))}`;
 }
 
 export function formatMonth(month: string, language: string) {

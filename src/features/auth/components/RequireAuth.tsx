@@ -14,10 +14,17 @@ interface RequireAuthProps {
 export function RequireAuth({ children }: RequireAuthProps) {
   const { t } = useTranslation();
   const { pathname, search } = useLocation();
-  const { data: user, isPending } = useCurrentUserQuery();
+  const { data: user, isPending, refetch } = useCurrentUserQuery();
 
   if (isPending) return <JHandLoading />;
-  if (user === undefined) return <JHandErrorMessage message={t('default.errorResult')} />;
+  if (user === undefined) {
+    return (
+      <main className="flex min-h-dvh flex-col items-center justify-center">
+        <p className="text-2xl font-bold text-foreground-strong">{t('app.name')}</p>
+        <JHandErrorMessage message={t('default.connectionError')} onRetry={() => void refetch()} />
+      </main>
+    );
+  }
   if (user === null) {
     const state: LoginLocationState = { from: `${pathname}${search}` };
     return <Navigate to={LOGIN_PATH} replace state={state} />;

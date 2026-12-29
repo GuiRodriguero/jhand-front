@@ -1,17 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/cn';
+import { formatPercentage } from '@/lib/format';
+import { signedTextClass } from '@/lib/signedTextClass';
 import type { BuyInResults } from '../types/tournamentResults.types';
-import { formatMoney, formatPercentage } from '../utils/resultsFormat';
+import { formatMoney } from '../utils/resultsFormat';
 
 interface BuyInResultsTableProps {
   readonly rows: readonly BuyInResults[];
 }
 
 const CELL = 'py-2 px-3 text-right tabular-nums';
-
-function signedClassName(value: number | null) {
-  return cn((value ?? 0) > 0 && 'text-success-content', (value ?? 0) < 0 && 'text-error-content');
-}
 
 export function BuyInResultsTable({ rows }: BuyInResultsTableProps) {
   const { t } = useTranslation();
@@ -24,7 +22,7 @@ export function BuyInResultsTable({ rows }: BuyInResultsTableProps) {
     <div className="overflow-x-auto custom-scrollbar">
       <table className="w-full text-left border-collapse text-sm whitespace-nowrap">
         <thead className="border-b border-border">
-          <tr className="text-xs uppercase tracking-wider">
+          <tr className="text-sm">
             <th scope="col" className="py-2 pr-3 font-medium">
               {t('results.tournaments.buyIn')}
             </th>
@@ -56,10 +54,10 @@ export function BuyInResultsTable({ rows }: BuyInResultsTableProps) {
               </th>
               <td className={CELL}>{row.tournaments}</td>
               <td className={CELL}>{formatMoney(row.totalPrize)}</td>
-              <td className={cn(CELL, 'font-bold', signedClassName(row.netProfit))}>
+              <td className={cn(CELL, 'font-bold', signedTextClass(row.netProfit))}>
                 {formatMoney(row.netProfit, true)}
               </td>
-              <td className={cn(CELL, signedClassName(row.roi))}>{formatPercentage(row.roi)}</td>
+              <td className={cn(CELL, signedTextClass(row.roi))}>{formatPercentage(row.roi)}</td>
               <td className={CELL}>{formatPercentage(row.itmPercentage)}</td>
               <td className={cn(CELL, 'pr-0')}>{row.wins}</td>
             </tr>

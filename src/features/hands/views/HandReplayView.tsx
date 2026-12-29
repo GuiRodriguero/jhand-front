@@ -9,7 +9,9 @@ import { JHandErrorMessage } from '@/components/ui/status/JHandErrorMessage';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
 import { isNotFoundError } from '@/lib/axios';
 import { cn } from '@/lib/cn';
+import { formatDateTime } from '@/lib/format';
 import { sessionHandsPath } from '@/lib/routes';
+import { signedTextClass } from '@/lib/signedTextClass';
 import { HandReplayActionText } from '../components/HandReplayActionText';
 import { HandReplayControls } from '../components/HandReplayControls';
 import { HandReplayHeroSummaryCard } from '../components/HandReplayHeroSummaryCard';
@@ -49,6 +51,7 @@ export function HandReplayView() {
         </Link>
         <JHandErrorMessage
           message={isNotFoundError(replayQuery.error) ? t('handReplay.notFound') : t('default.errorResult')}
+          onRetry={isNotFoundError(replayQuery.error) ? undefined : () => void replayQuery.refetch()}
         />
       </div>
     );
@@ -123,13 +126,7 @@ export function HandReplayView() {
             ))}
           </div>
           {heroResult && (
-            <span
-              className={cn(
-                'text-lg font-bold tabular-nums',
-                heroResult.netProfit > 0 && 'text-success-content',
-                heroResult.netProfit < 0 && 'text-error-content',
-              )}
-            >
+            <span className={cn('text-lg font-bold tabular-nums', signedTextClass(heroResult.netProfit))}>
               {formatAmount(heroResult.netProfit, true)}
             </span>
           )}
@@ -142,7 +139,7 @@ export function HandReplayView() {
           />
         </div>
         <p className="text-sm text-foreground-muted break-all">
-          {new Date(replay.time).toLocaleString()} · {replay.sessionExternalId}
+          {formatDateTime(replay.time)} · {replay.sessionExternalId}
         </p>
       </header>
     );

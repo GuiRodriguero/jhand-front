@@ -5,7 +5,7 @@ export function PreFlopChartView() {
 
   return (
     <div className="p-8">
-      <h1 className="text-2xl font-bold tracking-tight text-gray-100">{t('preFlopChart.title')}</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-foreground-strong">{t('preFlopChart.title')}</h1>
     </div>
   );
 }

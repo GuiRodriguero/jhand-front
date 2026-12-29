@@ -20,7 +20,7 @@ export function JHandPagination({ page, totalPages, onPageChange, isLoading }: J
   return (
     <nav
       aria-label={t('default.pagination.label')}
-      className="flex items-center justify-end gap-3 text-sm text-gray-400"
+      className="flex items-center justify-end gap-3 text-sm text-foreground"
     >
       <JHandButton
         variant="outline"

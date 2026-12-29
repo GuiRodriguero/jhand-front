@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { JHandButton } from '@/components/ui/button/JHandButton';
 import { JHandInput } from '@/components/ui/text-input/JHandInput';
 import type { LoginCredentials } from '../types/auth.types';
+import { AUTH_INPUT_STYLES } from '../utils/authStyles';
+import { AuthErrorMessage } from './AuthErrorMessage';
+import { PasswordInput } from './PasswordInput';
 
 interface LoginFormProps {
   readonly isSubmitting: boolean;
@@ -22,8 +25,9 @@ export function LoginForm({ isSubmitting, errorMessage, onSubmit }: LoginFormPro
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <JHandInput
+        className={AUTH_INPUT_STYLES}
         type="email"
         name="email"
         label={t('auth.login.email')}
@@ -32,8 +36,7 @@ export function LoginForm({ isSubmitting, errorMessage, onSubmit }: LoginFormPro
         autoComplete="username"
         required
       />
-      <JHandInput
-        type="password"
+      <PasswordInput
         name="password"
         label={t('auth.login.password')}
         value={password}
@@ -42,13 +45,9 @@ export function LoginForm({ isSubmitting, errorMessage, onSubmit }: LoginFormPro
         required
       />
 
-      {errorMessage && (
-        <p role="alert" className="text-sm text-error-content">
-          {errorMessage}
-        </p>
-      )}
+      {errorMessage && <AuthErrorMessage message={errorMessage} />}
 
-      <JHandButton type="submit" disabled={isSubmitting} className="mt-2 w-full">
+      <JHandButton type="submit" disabled={isSubmitting} className="h-12 w-full text-base shadow-none">
         {isSubmitting ? t('auth.login.submitting') : t('auth.login.submit')}
       </JHandButton>
     </form>

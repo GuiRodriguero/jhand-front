@@ -33,7 +33,7 @@ export function HandReplayControls({ frameIndex, frameCount, label, onChange }: 
         <ChevronLeft size={18} aria-hidden="true" />
       </JHandButton>
 
-      <div className="flex flex-1 flex-col items-center gap-0.5 rounded-lg bg-surface-dark px-4 py-2 text-center">
+      <div className="flex flex-1 flex-col items-center gap-0.5 px-4 py-2 text-center">
         <span aria-live="polite" className="text-sm font-semibold text-foreground-strong">
           {label}
         </span>
