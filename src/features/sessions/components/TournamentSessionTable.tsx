@@ -49,7 +49,7 @@ export function TournamentSessionTable({ sessions, isLoading, isRefreshing, isEr
       }
     >
       {sessions.map((session) => (
-        <SessionTableRow key={session.sessionId} sessionId={session.sessionId}>
+        <SessionTableRow key={session.sessionId} sessionId={session.sessionId} externalId={session.externalId}>
           <td className="p-4">{session.startTime ? new Date(session.startTime).toLocaleString() : '-'}</td>
           <td className="p-4 text-right tabular-nums">{session.handCount ?? '-'}</td>
           <td className="p-4 text-right tabular-nums">

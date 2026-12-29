@@ -5,10 +5,11 @@ import { sessionDetailPath } from '@/lib/routes';
 
 interface SessionTableRowProps {
   readonly sessionId: string;
+  readonly externalId: string;
   readonly children: ReactNode;
 }
 
-export function SessionTableRow({ sessionId, children }: SessionTableRowProps) {
+export function SessionTableRow({ sessionId, externalId, children }: SessionTableRowProps) {
   const navigate = useNavigate();
   const path = sessionDetailPath(sessionId);
 
@@ -25,13 +26,13 @@ export function SessionTableRow({ sessionId, children }: SessionTableRowProps) {
       <td className="p-4">
         <Link
           to={path}
-          title={sessionId}
+          title={externalId}
           className={cn(
             'block max-w-md truncate rounded-sm hover:text-foreground-strong',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
           )}
         >
-          {sessionId}
+          {externalId}
         </Link>
       </td>
       {children}

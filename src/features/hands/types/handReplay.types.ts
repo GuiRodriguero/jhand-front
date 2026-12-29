@@ -83,6 +83,7 @@ export interface HandReplayHeroSummary {
 export interface HandReplay {
   readonly handId: string;
   readonly sessionId: string;
+  readonly sessionExternalId: string;
   readonly sessionType: SessionType;
   readonly time: string;
   readonly blindValue: number;

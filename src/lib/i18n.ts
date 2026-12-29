@@ -366,7 +366,7 @@ export const resources = {
           itm: 'ITM',
           wins: 'Vitórias',
           averageNetProfit: 'Média por torneio',
-          pointLabel: 'Torneio {{number}} · {{sessionId}} · {{result}}',
+          pointLabel: 'Torneio {{number}} · {{sessionExternalId}} · {{result}}',
           chartLabel:
             'Resultado acumulado ao longo de {{count}} torneios. Use as setas para percorrer os torneios; clique num torneio para abri-lo.',
         },
@@ -751,7 +751,7 @@ export const resources = {
           itm: 'ITM',
           wins: 'Wins',
           averageNetProfit: 'Average per tournament',
-          pointLabel: 'Tournament {{number}} · {{sessionId}} · {{result}}',
+          pointLabel: 'Tournament {{number}} · {{sessionExternalId}} · {{result}}',
           chartLabel:
             'Cumulative result over {{count}} tournaments. Use the arrow keys to move between tournaments; click a tournament to open it.',
         },

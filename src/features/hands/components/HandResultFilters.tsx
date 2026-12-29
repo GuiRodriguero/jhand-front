@@ -57,8 +57,8 @@ export function HandResultFilters({ value, onChange, onApply, onClear }: HandRes
             <JHandInput
               label={t('handResult.filters.sessionId')}
               type="text"
-              value={value.sessionId}
-              onChange={(e) => onChange({ sessionId: e.target.value })}
+              value={value.sessionExternalId}
+              onChange={(e) => onChange({ sessionExternalId: e.target.value })}
             />
           </div>
           <div className="flex-1">

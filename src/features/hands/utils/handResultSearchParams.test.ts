@@ -10,9 +10,9 @@ describe('filtersFromSearchParams', () => {
 
   it('reads known params and ignores unknown ones', () => {
     const filters = filtersFromSearchParams(
-      new URLSearchParams('heroCards=As+Kh&sessionId=42&type=TOURNAMENT&foo=bar'),
+      new URLSearchParams('heroCards=As+Kh&sessionExternalId=42&type=TOURNAMENT&foo=bar'),
     );
-    expect(filters).toEqual({ ...EMPTY_HAND_RESULT_FILTERS, heroCards: 'As Kh', sessionId: '42' });
+    expect(filters).toEqual({ ...EMPTY_HAND_RESULT_FILTERS, heroCards: 'As Kh', sessionExternalId: '42' });
   });
 
   it('ignores an unknown position or hand rank', () => {
@@ -50,7 +50,7 @@ describe('toSearchParams', () => {
   it('round-trips with the readers', () => {
     const filters: HandResultFiltersValue = {
       handId: '1',
-      sessionId: '2',
+      sessionExternalId: '2',
       heroCards: 'As Kh',
       handRank: 'FLUSH',
       position: 'BTN',

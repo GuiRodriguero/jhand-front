@@ -106,7 +106,7 @@ export function HandReplayView() {
   function displayHeader() {
     return (
       <header className="flex flex-col gap-3">
-        <Link to={sessionHandsPath(replay.sessionType, replay.sessionId)} className={LINK_CLASS_NAME}>
+        <Link to={sessionHandsPath(replay.sessionType, replay.sessionExternalId)} className={LINK_CLASS_NAME}>
           <ArrowLeft size={16} aria-hidden="true" />
           {t('handReplay.back')}
         </Link>
@@ -142,7 +142,7 @@ export function HandReplayView() {
           />
         </div>
         <p className="text-sm text-foreground-muted break-all">
-          {new Date(replay.time).toLocaleString()} · {replay.sessionId}
+          {new Date(replay.time).toLocaleString()} · {replay.sessionExternalId}
         </p>
       </header>
     );

@@ -53,13 +53,13 @@ export function SessionDetailView() {
             <ArrowLeft size={16} aria-hidden="true" />
             {t('sessions.detail.back')}
           </Link>
-          <Link to={sessionHandsPath(session.type, session.sessionId)} className={LINK_CLASS_NAME}>
+          <Link to={sessionHandsPath(session.type, session.externalId)} className={LINK_CLASS_NAME}>
             <List size={16} aria-hidden="true" />
             {t('sessions.detail.viewHands')}
           </Link>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold text-foreground-strong break-all">{session.sessionId}</h1>
+          <h1 className="text-2xl font-bold text-foreground-strong break-all">{session.externalId}</h1>
           <span className="rounded-md border border-border bg-surface-dark px-2 py-1 text-xs font-medium">
             {t(`sessionType.${session.type}`)}
           </span>

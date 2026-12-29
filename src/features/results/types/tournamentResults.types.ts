@@ -11,6 +11,7 @@ export interface TournamentResultsSummary {
 export interface TournamentResultsPoint {
   readonly tournamentNumber: number;
   readonly sessionId: string;
+  readonly sessionExternalId: string;
   readonly startTime: string;
   readonly netProfit: number;
   readonly cumulativeNetProfit: number;

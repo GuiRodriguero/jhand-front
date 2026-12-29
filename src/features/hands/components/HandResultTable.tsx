@@ -85,8 +85,8 @@ export function HandResultTable({ hands, isLoading, isRefreshing = false, isErro
                 onClick={(event) => openReplay(event, hand.handId)}
               >
                 <td className="p-4">
-                  <div className="max-w-56 truncate" title={hand.sessionId}>
-                    {hand.sessionId || '-'}
+                  <div className="max-w-56 truncate" title={hand.sessionExternalId}>
+                    {hand.sessionExternalId}
                   </div>
                 </td>
                 <td className="p-4 font-medium">{hand.position ?? '-'}</td>

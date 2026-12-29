@@ -11,7 +11,7 @@ describe('session routes', () => {
 
 describe('hand routes', () => {
   it('filters the Hands view by session', () => {
-    expect(sessionHandsPath('CASH_GAME', 'HH $0.01')).toBe('/hand-result?type=CASH_GAME&sessionId=HH+%240.01');
+    expect(sessionHandsPath('CASH_GAME', 'HH $0.01')).toBe('/hand-result?type=CASH_GAME&sessionExternalId=HH+%240.01');
   });
 
   it('encodes the hand id of the replay path', () => {
