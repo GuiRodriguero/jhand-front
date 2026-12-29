@@ -1,4 +1,8 @@
 export const queryKeys = {
+  auth: {
+    all: ['auth'] as const,
+    me: ['auth', 'me'] as const,
+  },
   hands: {
     all: ['hands'] as const,
     list: (params: object) => ['hands', 'list', params] as const,

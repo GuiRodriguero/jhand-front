@@ -1,5 +1,9 @@
 import { SESSION_TYPE_PARAM, type SessionType } from './sessionType';
 
+export const LOGIN_PATH = '/login';
+
+export const REGISTER_PATH = '/register';
+
 export function sessionHandsPath(type: SessionType, sessionId: string) {
   return `/hand-result?${new URLSearchParams({ [SESSION_TYPE_PARAM]: type, sessionId }).toString()}`;
 }

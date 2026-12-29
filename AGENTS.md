@@ -153,6 +153,8 @@ src/
 │   └── toast/              # ToastContext.ts + ToastProvider.tsx + useToast.ts (one export kind per file)
 │
 ├── features/               # One package per business domain
+│   ├── auth/               # LoginView (/login) + RegisterView (/register), outside MainLayout, + RequireAuth, which
+│   │                       #   wraps every other route and sends a visitor to /login, keeping the page they asked for
 │   ├── dashboard/
 │   ├── hands/              # Hands list (/hand-result); a row opens HandReplayView (/hand-result/:handId): the
 │   │                       #   visual replay of one hand (oval table, step controls + arrow keys, actions by street,
@@ -319,7 +321,17 @@ features/<feature>/
 - The backend is a separate **Java/Spring** application, base `http://localhost:8080/` (`lib/axios.ts`).
 - Frontend DTOs **mirror** the backend ones. Pagination follows Spring Data's `Page`
   (hence the `Page<T>` type).
+- **Authentication** is a server-side session (`JSESSIONID` cookie, `withCredentials` in `lib/axios.ts`); no token is
+  stored by the client. `useCurrentUserQuery` (`queryKeys.auth.me`) is the single source of who is logged in: `null` =
+  nobody. A 401 on any query/mutation sets it to `null` (`lib/queryClient.ts`), so `RequireAuth` redirects to the login.
+  A login drops every other cached query, so one user never sees another's data.
 - Known endpoints:
+  - `POST /v1/auth/register` — JSON `{ email, password }`; 201 `{ id, email }` without a session (the front logs in right
+    after), 400 invalid data, 422 e-mail already registered. Password: at least 12 characters, at most 72 UTF-8 bytes.
+  - `POST /v1/auth/login` — form fields (`application/x-www-form-urlencoded`) `email`, `password`; 204, or 401 with an
+    empty body (same answer for unknown e-mail and wrong password).
+  - `GET /v1/auth/me` — `{ id, email }`, or 401 when nobody is logged in.
+  - `POST /v1/auth/logout` — 204, ends the session. `/me` is fetched again right after it: logout clears the `XSRF-TOKEN` cookie and only a GET issues the one the next login needs (`withXSRFToken` in `lib/axios.ts`).
   - `GET /v1/hands` — paginated list of hands (params: `page`, `size`, `sessionType`, `handId?`,
     `sessionId?`, `heroCards?`, `handRank?` — a `HandRank`, `position?` — a `Position`; an unknown value of either in the URL is dropped
     by `filtersFromSearchParams`, since the backend answers 400).
