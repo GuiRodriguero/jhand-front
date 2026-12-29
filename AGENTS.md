@@ -167,7 +167,9 @@ src/
 │   ├── sessions/           # Sessions list (one imported file = one session), filtered by session type;
 │   │                       #   a row opens SessionDetailView (/sessions/:sessionId): summary tiles, chart,
 │   │                       #   best/worst hand, result by position, link to the session's hands
-│   └── settings/           # Folder import (the hero is read from each file)
+│   ├── accounts/           # Only types + service + usePlayerAccountsQuery (GET /v1/player-accounts), used by the
+│   │                       #   settings card; no view of its own
+│   └── settings/           # Folder import (the hero is read from each file) + "Your accounts" card
 │
 ├── @types/                 # Type augmentation (i18next.d.ts: type-safe keys; react.d.ts: webkitdirectory)
 ├── assets/                 # Static images
@@ -386,6 +388,8 @@ features/<feature>/
   - `POST /v1/hands/import/batch` — batch import of `.txt` files (`multipart/form-data`,
     field `files`). The backend reads the hero of each file from its `Dealt to` lines: a file without them, or of another nickname on a site where the user already has an account → 422
     (`isUnprocessableError`).
+  - `GET /v1/player-accounts` — `[{ site, heroName, sessions, hands }]`: the user's accounts, born from the imports.
+    One account (nickname) per site; there is no account filter.
 
 > When creating a new service, confirm the real contract with the backend before assuming field names.
 

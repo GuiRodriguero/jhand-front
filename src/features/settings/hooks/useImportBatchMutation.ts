@@ -9,6 +9,7 @@ export function useImportBatchMutation() {
     mutationFn: (files: File[]) => importApi.importBatch(files),
     onSuccess: () =>
       Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.accounts.all }),
         queryClient.invalidateQueries({ queryKey: queryKeys.hands.all }),
         queryClient.invalidateQueries({ queryKey: queryKeys.sessions.all }),
         queryClient.invalidateQueries({ queryKey: queryKeys.results.all }),

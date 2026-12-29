@@ -57,6 +57,9 @@ export const resources = {
           errorToast: 'Não foi possível sair. Tente novamente.',
         },
       },
+      pokerSite: {
+        POKERSTARS: 'PokerStars',
+      },
       sessionType: {
         label: 'Tipo de jogo',
         CASH_GAME: 'Cash',
@@ -387,6 +390,16 @@ export const resources = {
           noHeroToast:
             'Algum arquivo não tem as suas cartas (linha "Dealt to") ou é de outro nick em um site onde você já tem conta.',
         },
+        accounts: {
+          title: 'Suas contas',
+          description:
+            'O JHand reconhece a sua conta em cada arquivo importado pelas cartas que você recebeu. Você tem uma conta (um nick) por site.',
+          empty: 'Nenhuma conta ainda: importe seus históricos para elas aparecerem aqui.',
+          sessions_one: '{{count}} sessão',
+          sessions_other: '{{count}} sessões',
+          hands_one: '{{count}} mão',
+          hands_other: '{{count}} mãos',
+        },
       },
     },
   },
@@ -444,6 +457,9 @@ export const resources = {
           button: 'Sign out',
           errorToast: 'Could not sign out. Please try again.',
         },
+      },
+      pokerSite: {
+        POKERSTARS: 'PokerStars',
       },
       sessionType: {
         label: 'Game type',
@@ -773,6 +789,16 @@ export const resources = {
           errorToast: 'Failed importing hand history.',
           noHeroToast:
             'A file has none of your cards ("Dealt to" line) or belongs to another nickname on a site where you already have an account.',
+        },
+        accounts: {
+          title: 'Your accounts',
+          description:
+            'JHand recognizes your account in each imported file by the cards dealt to you. You have one account (one nickname) per site.',
+          empty: 'No accounts yet: import your hand histories and they will show up here.',
+          sessions_one: '{{count}} session',
+          sessions_other: '{{count}} sessions',
+          hands_one: '{{count}} hand',
+          hands_other: '{{count}} hands',
         },
       },
     },
