@@ -115,6 +115,7 @@ src/
 │   │                       #   shared by Hands and Sessions
 │   ├── handRank.ts         # HAND_RANKS / HandRank (backend enum names, 'HIGH_CARD'..'ROYAL_FLUSH') + isHandRank;
 │   │                       #   never shown raw: the label is t(`handRank.${rank}`)
+│   ├── potType.ts          # POT_TYPES / PotType, shared by Hands and Results; label: t(`potType.${potType}`)
 │   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
 │   │                       #   sessionDetailPath (/sessions/:sessionId), handReplayPath (/hand-result/:handId)
 │   └── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
@@ -341,7 +342,8 @@ features/<feature>/
     BB result is not a stack once the blinds grow.
   - `GET /v1/hands/{handId}/replay` — `HandReplay`: `seats[]` (seat, position, starting stack, cards, `hero`,
     `dealtIn`), `streets[]` (`newCards`, cumulative `board`, `potAtStart`, `actions[]` with `potAfter`/`stackAfter`),
-    `results[]` (collected, net profit, cards). Amounts in the hand's unit. `buildReplayFrames` turns it into the steps
+    `results[]` (collected, net profit, cards), `heroSummary` (pot type, total pot, hand rank, all-in equity 0..1 or
+    `null`, EV result, decision flags; shown by `HandReplayHeroSummaryCard`). Amounts in the hand's unit. `buildReplayFrames` turns it into the steps
     the user walks through: one START frame with antes/blinds already posted, one frame per street, one per visible
     action (fold/check/call/bet/raise; posts and uncalled bets are applied to the frame before them) and a RESULT
     frame. The bets in front of a seat are derived from the stacks (`stackBefore − stackAfter`, antes excluded), so

@@ -41,7 +41,7 @@ export function ResultsBreakdownCard({
     POT_TYPE: report.byPotType.map((row) => ({
       ...row,
       key: row.potType,
-      label: t(`results.potType.${row.potType}`),
+      label: t(`potType.${row.potType}`),
     })),
     MONTH: report.byMonth.map((row) => ({ ...row, key: row.month, label: formatMonth(row.month, i18n.language) })),
   };

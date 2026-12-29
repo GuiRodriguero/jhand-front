@@ -28,6 +28,22 @@ function seat(seatNumber: number, playerName: string, position: Position, starti
 }
 
 const HEADS_UP: HandReplay = {
+  heroSummary: {
+    potType: 'SINGLE_RAISED',
+    totalPot: 120,
+    startingStack: 1000,
+    totalInvested: 60,
+    handRank: 'PAIR',
+    allInEquity: null,
+    allInEvNetProfit: 60,
+    vpip: true,
+    pfr: false,
+    threeBet: false,
+    foldedToThreeBet: false,
+    stealAttempt: false,
+    foldedToSteal: false,
+    wentToShowdown: true,
+  },
   handId: '1',
   sessionId: 'My Tournament',
   sessionType: 'TOURNAMENT',
