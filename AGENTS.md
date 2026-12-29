@@ -336,7 +336,7 @@ features/<feature>/
     `sessionExternalId?` (the exact session name), `heroCards?`, `handRank?` — a `HandRank`, `position?` — a `Position`; an unknown value of either in the URL is dropped
     by `filtersFromSearchParams`, since the backend answers 400).
   - `GET /v1/sessions` — paginated list of sessions (params: `page`, `size`, `type`). Returns
-    `{ sessionId, externalId, type, handCount, startTime, endTime, netProfit }` plus the type's own fields, sorted by `startTime`
+    `{ sessionId, externalId, site, heroName, type, handCount, startTime, endTime, netProfit }` plus the type's own fields, sorted by `startTime`
     desc (`endTime` = start of the last hand). `PokerSession` is a union discriminated by `type`: `CashSession` adds
     `bigBlind`, `TournamentSession` adds `buyIn, prize, finishPosition, realMoney, outcome` (`TournamentOutcome`:
     `WINNER | IN_THE_MONEY | OUT_OF_THE_MONEY | RUNNING`, computed by the backend — never re-derive it from
