@@ -10,7 +10,7 @@ import { formatMonth } from '../utils/resultsFormat';
 import { BuyInResultsTable } from './BuyInResultsTable';
 import { ResultsBreakdownTable, type ResultsBreakdownRow } from './ResultsBreakdownTable';
 
-type BreakdownTab = 'POSITION' | 'POT_TYPE' | 'MONTH' | 'BUY_IN';
+type BreakdownTab = 'POSITION' | 'POT_TYPE' | 'MONTH' | 'STACK_DEPTH' | 'BUY_IN';
 
 interface ResultsBreakdownCardProps {
   readonly report: ResultsReport;
@@ -35,6 +35,7 @@ export function ResultsBreakdownCard({
     { value: 'POSITION', label: t('results.breakdown.tabs.POSITION') },
     { value: 'POT_TYPE', label: t('results.breakdown.tabs.POT_TYPE') },
     { value: 'MONTH', label: t('results.breakdown.tabs.MONTH') },
+    { value: 'STACK_DEPTH', label: t('results.breakdown.tabs.STACK_DEPTH') },
     ...(showBuyIn ? [{ value: 'BUY_IN', label: t('results.breakdown.tabs.BUY_IN') } as const] : []),
   ] as const;
 
@@ -46,6 +47,11 @@ export function ResultsBreakdownCard({
       label: t(`potType.${row.potType}`),
     })),
     MONTH: report.byMonth.map((row) => ({ ...row, key: row.month, label: formatMonth(row.month, i18n.language) })),
+    STACK_DEPTH: report.byStackDepth.map((row) => ({
+      ...row,
+      key: row.stackDepth,
+      label: t(`results.breakdown.stackDepth.${row.stackDepth}`),
+    })),
   };
 
   const renderBuyIn = () => {

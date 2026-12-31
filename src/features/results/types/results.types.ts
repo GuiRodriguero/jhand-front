@@ -32,6 +32,12 @@ export interface MonthBreakdown extends ResultsMetrics {
   readonly month: string;
 }
 
+export type StackDepth = 'UNDER_12_BB' | 'FROM_12_TO_25_BB' | 'FROM_25_TO_40_BB' | 'OVER_40_BB';
+
+export interface StackDepthBreakdown extends ResultsMetrics {
+  readonly stackDepth: StackDepth;
+}
+
 export interface HeatmapCell extends ResultsMetrics {
   readonly hand: string;
 }
@@ -44,5 +50,6 @@ export interface ResultsReport extends ResultsMetrics {
   readonly byPosition: readonly PositionBreakdown[];
   readonly byPotType: readonly PotTypeBreakdown[];
   readonly byMonth: readonly MonthBreakdown[];
+  readonly byStackDepth: readonly StackDepthBreakdown[];
   readonly heatmap: readonly HeatmapCell[];
 }

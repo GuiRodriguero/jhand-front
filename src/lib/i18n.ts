@@ -363,7 +363,14 @@ export const resources = {
             POSITION: 'Posição',
             POT_TYPE: 'Tipo de pote',
             MONTH: 'Mês',
+            STACK_DEPTH: 'Stack',
             BUY_IN: 'Buy-in',
+          },
+          stackDepth: {
+            UNDER_12_BB: '< 12 BB',
+            FROM_12_TO_25_BB: '12-25 BB',
+            FROM_25_TO_40_BB: '25-40 BB',
+            OVER_40_BB: '40+ BB',
           },
         },
         heatmap: {
@@ -780,7 +787,14 @@ export const resources = {
             POSITION: 'Position',
             POT_TYPE: 'Pot type',
             MONTH: 'Month',
+            STACK_DEPTH: 'Stack',
             BUY_IN: 'Buy-in',
+          },
+          stackDepth: {
+            UNDER_12_BB: '< 12 BB',
+            FROM_12_TO_25_BB: '12-25 BB',
+            FROM_25_TO_40_BB: '25-40 BB',
+            OVER_40_BB: '40+ BB',
           },
         },
         heatmap: {
