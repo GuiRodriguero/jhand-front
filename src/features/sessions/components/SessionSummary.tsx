@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { JHandCard } from '@/components/ui/card/JHandCard';
-import { JHandFigure } from '@/components/ui/figure/JHandFigure';
+import { HeroStatsCard } from '@/components/hero-stats/HeroStatsCard';
 import { JHandStatTile } from '@/components/ui/stat-tile/JHandStatTile';
-import { formatPercentage } from '@/lib/format';
 import type { SessionHandStats } from '../types/sessionHandStats.types';
 import type { PokerSession } from '../types/session.types';
 import { formatBigBlinds } from '../utils/sessionDetailUtils';
@@ -13,19 +11,6 @@ interface SessionSummaryProps {
   readonly session: PokerSession;
   readonly stats?: SessionHandStats;
 }
-
-const PLAY_STATS = [
-  { label: 'vpip', field: 'vpipPercentage' },
-  { label: 'pfr', field: 'pfrPercentage' },
-  { label: 'threeBet', field: 'threeBetPercentage' },
-  { label: 'foldToThreeBet', field: 'foldToThreeBetPercentage' },
-  { label: 'flatCall', field: 'flatCallPercentage' },
-  { label: 'steal', field: 'stealPercentage' },
-  { label: 'foldToSteal', field: 'foldToStealPercentage' },
-  { label: 'wentToShowdown', field: 'wentToShowdownPercentage' },
-  { label: 'wonAtShowdown', field: 'wonAtShowdownPercentage' },
-  { label: 'wonWhenSawFlop', field: 'wonWhenSawFlopPercentage' },
-] as const;
 
 export function SessionSummary({ session, stats }: SessionSummaryProps) {
   const { t, i18n } = useTranslation();
@@ -72,18 +57,7 @@ export function SessionSummary({ session, stats }: SessionSummaryProps) {
         )}
       </dl>
 
-      <JHandCard>
-        <dl className="grid grid-cols-3 gap-x-4 gap-y-5 xl:grid-cols-9">
-          {PLAY_STATS.map(({ label, field }) => (
-            <JHandFigure
-              key={field}
-              label={t(`sessions.detail.stats.${label}`)}
-              value={formatPercentage(stats?.[field] ?? null)}
-              size="sm"
-            />
-          ))}
-        </dl>
-      </JHandCard>
+      <HeroStatsCard stats={stats?.stats} />
     </div>
   );
 }

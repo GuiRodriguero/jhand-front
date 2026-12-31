@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { HeroStatsCard } from '@/components/hero-stats/HeroStatsCard';
 import { ImportHandsLink } from '@/components/import-hands-link/ImportHandsLink';
 import { SessionTypeTabs } from '@/components/session-type-tabs/SessionTypeTabs';
 import { JHandCard } from '@/components/ui/card/JHandCard';
@@ -54,6 +55,7 @@ export function ResultsView() {
         aria-busy={reportQuery.isPlaceholderData}
       >
         <ResultsChartCard report={report} />
+        <HeroStatsCard stats={report.stats} />
         <div className="grid gap-6 xl:grid-cols-2">
           <ResultsBreakdownCard
             report={report}

@@ -1,3 +1,4 @@
+import type { HeroStats } from '@/lib/heroStats';
 import type { Position } from '@/lib/position';
 import type { PotType } from '@/lib/potType';
 
@@ -38,6 +39,7 @@ export interface HeatmapCell extends ResultsMetrics {
 export interface ResultsReport extends ResultsMetrics {
   readonly wonWithShowdownInBb: number;
   readonly wonWithoutShowdownInBb: number;
+  readonly stats: HeroStats;
   readonly points: readonly ResultsPoint[];
   readonly byPosition: readonly PositionBreakdown[];
   readonly byPotType: readonly PotTypeBreakdown[];
