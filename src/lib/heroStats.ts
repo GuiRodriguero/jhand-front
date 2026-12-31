@@ -11,6 +11,8 @@ export const HERO_STATS = [
   'wonWhenSawFlop',
   'cbet',
   'foldToCbet',
+  'riverCall',
+  'riverCallWon',
 ] as const;
 
 export type HeroStat = (typeof HERO_STATS)[number];

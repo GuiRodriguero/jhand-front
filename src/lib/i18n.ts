@@ -197,6 +197,8 @@ export const resources = {
         wonWhenSawFlop: 'WWSF',
         cbet: 'C-bet',
         foldToCbet: 'Fold to c-bet',
+        riverCall: 'River call',
+        riverCallWon: 'River call won',
       },
       potType: {
         WALK: 'Walk',
@@ -612,6 +614,8 @@ export const resources = {
         wonWhenSawFlop: 'WWSF',
         cbet: 'C-bet',
         foldToCbet: 'Fold to c-bet',
+        riverCall: 'River call',
+        riverCallWon: 'River call won',
       },
       potType: {
         WALK: 'Walk',
