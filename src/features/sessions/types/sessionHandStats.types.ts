@@ -39,6 +39,7 @@ export interface SessionHandStats {
   readonly pfrPercentage: number;
   readonly threeBetPercentage: number | null;
   readonly foldToThreeBetPercentage: number | null;
+  readonly flatCallPercentage: number | null;
   readonly stealPercentage: number | null;
   readonly foldToStealPercentage: number | null;
   readonly wentToShowdownPercentage: number | null;

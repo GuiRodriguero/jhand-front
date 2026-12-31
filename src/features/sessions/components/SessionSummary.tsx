@@ -19,6 +19,7 @@ const PLAY_STATS = [
   { label: 'pfr', field: 'pfrPercentage' },
   { label: 'threeBet', field: 'threeBetPercentage' },
   { label: 'foldToThreeBet', field: 'foldToThreeBetPercentage' },
+  { label: 'flatCall', field: 'flatCallPercentage' },
   { label: 'steal', field: 'stealPercentage' },
   { label: 'foldToSteal', field: 'foldToStealPercentage' },
   { label: 'wentToShowdown', field: 'wentToShowdownPercentage' },

@@ -363,7 +363,7 @@ features/<feature>/
   - `GET /v1/sessions/{sessionId}` — one session, same body as a list item; unknown id → 404 (`isNotFoundError`).
   - `GET /v1/sessions/{sessionId}/hand-stats` — `SessionHandStats`: `points[]` (one per hand, by time:
     `cumulativeNetProfit(InBb)`, `startingStack`, `stackInBb`), `vpipPercentage`, `pfrPercentage`,
-    `threeBetPercentage`, `foldToThreeBetPercentage`, `stealPercentage`, `foldToStealPercentage`,
+    `threeBetPercentage`, `foldToThreeBetPercentage`, `flatCallPercentage`, `stealPercentage`, `foldToStealPercentage`,
     `wentToShowdownPercentage`, `wonAtShowdownPercentage`, `wonWhenSawFlopPercentage` (all but VPIP/PFR are `null`
     without opportunity → shown as `-`), `bbPer100`, `bestHand`/`worstHand` (by BB), `byPosition[]`. Its amounts are in the **hands'** unit (tournament: chips).
     The chart plots the cumulative result for cash and the **stack** for tournaments (`chartValues`): the cumulative
