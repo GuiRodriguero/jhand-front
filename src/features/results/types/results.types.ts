@@ -38,6 +38,13 @@ export interface StackDepthBreakdown extends ResultsMetrics {
   readonly stackDepth: StackDepth;
 }
 
+export type VsRaiseDecision = 'FOLD' | 'FLAT' | 'THREE_BET';
+
+export interface VsRaiseBreakdown extends ResultsMetrics {
+  readonly stackDepth: StackDepth;
+  readonly decision: VsRaiseDecision;
+}
+
 export interface HeatmapCell extends ResultsMetrics {
   readonly hand: string;
 }
@@ -51,5 +58,6 @@ export interface ResultsReport extends ResultsMetrics {
   readonly byPotType: readonly PotTypeBreakdown[];
   readonly byMonth: readonly MonthBreakdown[];
   readonly byStackDepth: readonly StackDepthBreakdown[];
+  readonly vsRaise: readonly VsRaiseBreakdown[];
   readonly heatmap: readonly HeatmapCell[];
 }

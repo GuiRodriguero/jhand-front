@@ -364,6 +364,7 @@ export const resources = {
             POT_TYPE: 'Tipo de pote',
             MONTH: 'Mês',
             STACK_DEPTH: 'Stack',
+            VS_RAISE: 'Contra raise',
             BUY_IN: 'Buy-in',
           },
           stackDepth: {
@@ -371,6 +372,11 @@ export const resources = {
             FROM_12_TO_25_BB: '12-25 BB',
             FROM_25_TO_40_BB: '25-40 BB',
             OVER_40_BB: '40+ BB',
+          },
+          vsRaiseDecision: {
+            FOLD: 'Fold',
+            FLAT: 'Flat',
+            THREE_BET: '3-bet',
           },
         },
         heatmap: {
@@ -788,6 +794,7 @@ export const resources = {
             POT_TYPE: 'Pot type',
             MONTH: 'Month',
             STACK_DEPTH: 'Stack',
+            VS_RAISE: 'Vs raise',
             BUY_IN: 'Buy-in',
           },
           stackDepth: {
@@ -795,6 +802,11 @@ export const resources = {
             FROM_12_TO_25_BB: '12-25 BB',
             FROM_25_TO_40_BB: '25-40 BB',
             OVER_40_BB: '40+ BB',
+          },
+          vsRaiseDecision: {
+            FOLD: 'Fold',
+            FLAT: 'Flat',
+            THREE_BET: '3-bet',
           },
         },
         heatmap: {

@@ -10,7 +10,7 @@ import { formatMonth } from '../utils/resultsFormat';
 import { BuyInResultsTable } from './BuyInResultsTable';
 import { ResultsBreakdownTable, type ResultsBreakdownRow } from './ResultsBreakdownTable';
 
-type BreakdownTab = 'POSITION' | 'POT_TYPE' | 'MONTH' | 'STACK_DEPTH' | 'BUY_IN';
+type BreakdownTab = 'POSITION' | 'POT_TYPE' | 'MONTH' | 'STACK_DEPTH' | 'VS_RAISE' | 'BUY_IN';
 
 interface ResultsBreakdownCardProps {
   readonly report: ResultsReport;
@@ -36,6 +36,7 @@ export function ResultsBreakdownCard({
     { value: 'POT_TYPE', label: t('results.breakdown.tabs.POT_TYPE') },
     { value: 'MONTH', label: t('results.breakdown.tabs.MONTH') },
     { value: 'STACK_DEPTH', label: t('results.breakdown.tabs.STACK_DEPTH') },
+    { value: 'VS_RAISE', label: t('results.breakdown.tabs.VS_RAISE') },
     ...(showBuyIn ? [{ value: 'BUY_IN', label: t('results.breakdown.tabs.BUY_IN') } as const] : []),
   ] as const;
 
@@ -52,6 +53,11 @@ export function ResultsBreakdownCard({
       key: row.stackDepth,
       label: t(`results.breakdown.stackDepth.${row.stackDepth}`),
     })),
+    VS_RAISE: report.vsRaise.map((row) => {
+      const stackDepth = t(`results.breakdown.stackDepth.${row.stackDepth}`);
+      const decision = t(`results.breakdown.vsRaiseDecision.${row.decision}`);
+      return { ...row, key: `${row.stackDepth}-${row.decision}`, label: `${stackDepth} · ${decision}` };
+    }),
   };
 
   const renderBuyIn = () => {

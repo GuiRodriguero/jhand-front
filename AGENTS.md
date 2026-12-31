@@ -176,7 +176,7 @@ src/
 │   ├── pre-flop-chart/
 │   ├── results/            # Results view (/results, GTO Wizard-like): every session of one type, filtered by
 │   │                       #   position and date range (URL); BB chart (win/loss, all-in EV, with/without SD),
-│   │                       #   hero stats card, breakdown (position / pot type / month / stack / buy-in), 13x13 heatmap; tournaments also
+│   │                       #   hero stats card, breakdown (position / pot type / month / stack / vs raise / buy-in), 13x13 heatmap; tournaments also
 │   │                       #   show the tournament results card (ROI, ITM; real money only)
 │   ├── sessions/           # Sessions list (one imported file = one session), filtered by session type;
 │   │                       #   a row opens SessionDetailView (/sessions/:sessionId): summary tiles, chart,
@@ -383,7 +383,9 @@ features/<feature>/
     Totals + `points[]` (sampled to ≤ 1000, X axis = `handNumber`), `byPosition` / `byPotType` (`PotType`: `WALK`,
     `LIMPED`, `SINGLE_RAISED`, `THREE_BET`, `FOUR_BET_PLUS`) / `byMonth` (`"2026-11"`) /
     `byStackDepth` (hero starting stack in BB: `UNDER_12_BB`, `FROM_12_TO_25_BB`, `FROM_25_TO_40_BB`, `OVER_40_BB`,
-    only depths with hands) and `heatmap` (always the 169
+    only depths with hands), `vsRaise` (hands where the hero faced exactly one pre-flop raise, by
+    `{stackDepth, decision}` — `FOLD`, `FLAT`, `THREE_BET` —, ordered by depth then decision, only pairs with hands) and
+    `heatmap` (always the 169
     starting hands, 13×13 row-major). Every row/cell has `hands, winLossInBb, allInEvInBb, bbPer100, evBbPer100`
     (`bbPer100`/`evBbPer100` `null` without hands). `stats` = the `HeroStats` over every matching hand.
   - `HeroStats` (`lib/heroStats.ts`, shared by `hand-stats` and `results`): `vpipPercentage`, `pfrPercentage`,
