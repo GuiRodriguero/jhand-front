@@ -195,6 +195,8 @@ export const resources = {
         wentToShowdown: 'WTSD',
         wonAtShowdown: 'W$SD',
         wonWhenSawFlop: 'WWSF',
+        cbet: 'C-bet',
+        foldToCbet: 'Fold to c-bet',
       },
       potType: {
         WALK: 'Walk',
@@ -608,6 +610,8 @@ export const resources = {
         wentToShowdown: 'WTSD',
         wonAtShowdown: 'W$SD',
         wonWhenSawFlop: 'WWSF',
+        cbet: 'C-bet',
+        foldToCbet: 'Fold to c-bet',
       },
       potType: {
         WALK: 'Walk',

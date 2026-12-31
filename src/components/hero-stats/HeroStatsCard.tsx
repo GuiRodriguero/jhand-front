@@ -13,7 +13,7 @@ export function HeroStatsCard({ stats }: HeroStatsCardProps) {
 
   return (
     <JHandCard>
-      <dl className="grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-5 xl:grid-cols-10">
+      <dl className="grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-4 xl:grid-cols-6">
         {HERO_STATS.map((stat) => (
           <JHandFigure
             key={stat}

@@ -9,6 +9,8 @@ export const HERO_STATS = [
   'wentToShowdown',
   'wonAtShowdown',
   'wonWhenSawFlop',
+  'cbet',
+  'foldToCbet',
 ] as const;
 
 export type HeroStat = (typeof HERO_STATS)[number];

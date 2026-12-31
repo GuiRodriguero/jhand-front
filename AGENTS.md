@@ -134,7 +134,7 @@ src/
 │
 ├── components/import-hands-link/  # ImportHandsLink: link to the import, for empty lists
 │
-├── components/hero-stats/  # HeroStatsCard: the hero percentages (VPIP ... WWSF), shared by Sessions and Results
+├── components/hero-stats/  # HeroStatsCard: the hero percentages (VPIP ... Fold to c-bet), shared by Sessions and Results
 │
 ├── components/ui/          # REUSABLE UI components (domain-agnostic)
 │   ├── button/             # JHandButton (variants: primary | ghost | outline)
@@ -386,7 +386,8 @@ features/<feature>/
     (`bbPer100`/`evBbPer100` `null` without hands). `stats` = the `HeroStats` over every matching hand.
   - `HeroStats` (`lib/heroStats.ts`, shared by `hand-stats` and `results`): `vpipPercentage`, `pfrPercentage`,
     `threeBetPercentage`, `foldToThreeBetPercentage`, `flatCallPercentage`, `stealPercentage`, `foldToStealPercentage`,
-    `wentToShowdownPercentage`, `wonAtShowdownPercentage`, `wonWhenSawFlopPercentage`, each `null` without opportunity
+    `wentToShowdownPercentage`, `wonAtShowdownPercentage`, `wonWhenSawFlopPercentage`, `cbetPercentage`,
+    `foldToCbetPercentage`, each `null` without opportunity
     (shown as `-`). `HERO_STATS` is the display order (label `t('heroStats.<stat>')`); `HeroStatsCard` shows them.
   - `GET /v1/tournament-results` — `TournamentResults` (params: `realMoney` — always `true` for now: play money is hidden —,
     `from?`/`to?` on the tournament start): totals (tournaments, buy-ins, prizes, net, `roi`, `itmPercentage`, wins,
