@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandFigure } from '@/components/ui/figure/JHandFigure';
 import { JHandInlineStats } from '@/components/ui/inline-stats/JHandInlineStats';
@@ -48,12 +49,16 @@ export function TournamentResultsCard({ results, isError, isRefreshing, onRetry 
             size="lg"
           />
           <JHandFigure
-            label={t('results.tournaments.roi')}
+            label={<PokerTerm term="metric.roi">{t('results.tournaments.roi')}</PokerTerm>}
             value={formatPercentage(results.roi)}
             signedValue={results.roi}
             size="lg"
           />
-          <JHandFigure label={t('results.tournaments.itm')} value={formatPercentage(results.itmPercentage)} size="lg" />
+          <JHandFigure
+            label={<PokerTerm term="metric.itm">{t('results.tournaments.itm')}</PokerTerm>}
+            value={formatPercentage(results.itmPercentage)}
+            size="lg"
+          />
         </dl>
         <JHandInlineStats
           items={[

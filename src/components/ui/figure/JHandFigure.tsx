@@ -5,7 +5,7 @@ import { signedTextClass } from '@/lib/signedTextClass';
 export type JHandFigureSize = 'sm' | 'md' | 'lg';
 
 export interface JHandFigureProps {
-  readonly label: string;
+  readonly label: ReactNode;
   readonly value: string;
   readonly signedValue?: number | null;
   readonly icon?: ReactNode;

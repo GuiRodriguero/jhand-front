@@ -118,7 +118,7 @@ src/
 │   ├── potType.ts          # POT_TYPES / PotType, shared by Hands and Results; label: t(`potType.${potType}`)
 │   ├── heroStats.ts        # HERO_STATS (display order) / HeroStats (hand-stats and results percentages);
 │   │                       #   label: t(`heroStats.${stat}`)
-│   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
+│   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session), sessionsPath,
 │   │                       #   sessionDetailPath (/sessions/:sessionId), handReplayPath (/hand-result/:handId)
 │   ├── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
 │   ├── language.ts         # detectLanguage: first supported language of the browser (pt / en), else en
@@ -132,6 +132,11 @@ src/
 ├── components/session-type-tabs/  # SessionTypeTabs: Cash / Tournament tabs shared by Hands and Sessions
 │                           #   (shared but domain-aware, hence outside components/ui)
 │
+├── components/poker-term/  # PokerTerm: a poker acronym with a popup (full name, meaning, what it can indicate) on hover or
+│                           #   focus; texts in `glossary.*` (i18n), ids in pokerTerm.types. `insideControl` when it already
+│                           #   sits in a button/tab (hover only); PokerTermHint wraps a whole control. Every acronym shown
+│                           #   in Results and the hand replay uses it
+│
 ├── components/import-hands-link/  # ImportHandsLink: link to the import, for empty lists
 │
 ├── components/hero-stats/  # HeroStatsCard: the hero percentages (VPIP ... River call won), shared by Sessions and Results
@@ -140,6 +145,7 @@ src/
 │   ├── button/             # JHandButton (variants: primary | ghost | outline)
 │   ├── figure/             # JHandFigure (dt/dd, inside a <dl>): label + value, size sm | md | lg; the figure that
 │   │                       #   matters most on a card is lg, the others md
+│   ├── hint/               # JHandHint: popup (title + content) in a portal, on hover or keyboard focus of its children
 │   ├── inline-stats/       # JHandInlineStats: quiet line of secondary label/value pairs
 │   ├── card/               # JHandCard  (base container)
 │   ├── card-picker/        # CardDeckPicker (52-card clickable deck, disabled = used cards)
@@ -169,7 +175,9 @@ src/
 │   ├── auth/               # LoginView (/login) + RegisterView (/register), outside MainLayout, + RequireAuth, which
 │   │                       #   wraps every other route and sends a visitor to /login, keeping the page they asked for.
 │   │                       #   Both views share AuthLayout: the form beside a decorative poker table (hidden below lg)
-│   ├── dashboard/
+│   ├── dashboard/          # Home (/): stat cards + ActivityCard, the GitHub-like calendar of sessions per day in the
+│   │                       #   last year (utils/activityCalendar); a day opens the Sessions view. Its sessions come
+│   │                       #   from useSessionActivityQuery (sessions feature)
 │   ├── hands/              # Hands list (/hand-result); a row opens HandReplayView (/hand-result/:handId): the
 │   │                       #   visual replay of one hand (oval table, step controls + arrow keys, actions by street,
 │   │                       #   result). The frames are built by utils/handReplayUtils (pure, tested)
@@ -276,6 +284,7 @@ features/<feature>/
   - Poker table felt (hand replay): `bg-felt` and `--color-felt-center` for the center of the radial gradient — a
     subtle dark blue that keeps the dark theme (the rim stays `border-border`).
   - Poker chips (hand replay): `fill-chip`, `fill-chip-edge`, `fill-chip-stripe` (blue).
+  - Activity calendar: `bg-activity-0` (no session) to `bg-activity-4` (busiest days); blue, since green means gain.
   - Tournament outcome: `text-trophy-gold` (+ `fill-trophy-gold`) for a win, `text-trophy-silver` for ITM.
   - Labels are sentence case, never uppercase with tracking. Green and red only mean gain and loss (except the results chart lines).
   - Results chart lines: `--color-chart-win-loss`, `--color-chart-all-in-ev`, `--color-chart-showdown`,
@@ -362,6 +371,8 @@ features/<feature>/
     reading them. Each type has its own table component (`CashSessionTable` / `TournamentSessionTable`);
     `keepPreviousData` only applies while the type stays the same, so a tab switch shows the loading state. While a tournament is still running
     `prize`/`finishPosition` are `null` and `netProfit` is the buy-in lost (−buy-in).
+    `type` is optional: `sessionsApi.findStartedSince` omits it and walks the pages of both types back to a date (home
+    activity calendar), because the backend has no aggregate per day.
   - `sessionId` is an internal UUID: use it for keys, routes and requests, **never show it**. The session name to display is
     `externalId` (session responses) / `sessionExternalId` (hands, replay, tournament result points).
   - `GET /v1/sessions/{sessionId}` — one session, same body as a list item; unknown id → 404 (`isNotFoundError`).

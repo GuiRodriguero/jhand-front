@@ -1,16 +1,23 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
+import type { PokerTermId } from '@/components/poker-term/pokerTerm.types';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandSegmentedControl } from '@/components/ui/segmented-control/JHandSegmentedControl';
 import { JHandErrorMessage } from '@/components/ui/status/JHandErrorMessage';
 import { JHandLoading } from '@/components/ui/status/JHandLoading';
-import type { ResultsReport } from '../types/results.types';
+import type { ResultsReport, VsRaiseDecision } from '../types/results.types';
 import type { TournamentResults } from '../types/tournamentResults.types';
 import { formatMonth } from '../utils/resultsFormat';
 import { BuyInResultsTable } from './BuyInResultsTable';
 import { ResultsBreakdownTable, type ResultsBreakdownRow } from './ResultsBreakdownTable';
 
 type BreakdownTab = 'POSITION' | 'POT_TYPE' | 'MONTH' | 'STACK_DEPTH' | 'VS_RAISE' | 'BUY_IN';
+
+const DECISION_TERM: Partial<Record<VsRaiseDecision, PokerTermId>> = {
+  FLAT: 'heroStats.flatCall',
+  THREE_BET: 'heroStats.threeBet',
+};
 
 interface ResultsBreakdownCardProps {
   readonly report: ResultsReport;
@@ -41,11 +48,15 @@ export function ResultsBreakdownCard({
   ] as const;
 
   const breakdownRows: Record<Exclude<BreakdownTab, 'BUY_IN'>, readonly ResultsBreakdownRow[]> = {
-    POSITION: report.byPosition.map((row) => ({ ...row, key: row.position, label: row.position })),
+    POSITION: report.byPosition.map((row) => ({
+      ...row,
+      key: row.position,
+      label: <PokerTerm term={`position.${row.position}`}>{row.position}</PokerTerm>,
+    })),
     POT_TYPE: report.byPotType.map((row) => ({
       ...row,
       key: row.potType,
-      label: t(`potType.${row.potType}`),
+      label: <PokerTerm term={`potType.${row.potType}`}>{t(`potType.${row.potType}`)}</PokerTerm>,
     })),
     MONTH: report.byMonth.map((row) => ({ ...row, key: row.month, label: formatMonth(row.month, i18n.language) })),
     STACK_DEPTH: report.byStackDepth.map((row) => ({
@@ -56,7 +67,13 @@ export function ResultsBreakdownCard({
     VS_RAISE: report.vsRaise.map((row) => {
       const stackDepth = t(`results.breakdown.stackDepth.${row.stackDepth}`);
       const decision = t(`results.breakdown.vsRaiseDecision.${row.decision}`);
-      return { ...row, key: `${row.stackDepth}-${row.decision}`, label: `${stackDepth} · ${decision}` };
+      const term = DECISION_TERM[row.decision];
+      const label = (
+        <>
+          {stackDepth} · {term ? <PokerTerm term={term}>{decision}</PokerTerm> : decision}
+        </>
+      );
+      return { ...row, key: `${row.stackDepth}-${row.decision}`, label };
     }),
   };
 

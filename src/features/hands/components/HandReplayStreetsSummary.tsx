@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { PlayingCard } from '@/components/ui/playing-card/PlayingCard';
 import { parseCards } from '@/components/ui/playing-card/parseCards';
 import { cn } from '@/lib/cn';
+import type { Position } from '@/lib/position';
 import { signedTextClass } from '@/lib/signedTextClass';
 import type { HandReplay } from '../types/handReplay.types';
 import { groupStreetActions, type HandReplayFrame } from '../utils/handReplayUtils';
@@ -29,10 +31,16 @@ const ACTION_COLOR = {
   ACTION_RAISE: 'border-action-raise/60 text-foreground',
 } as const;
 
-function PositionBadge({ position }: { readonly position: string | null }) {
+function PositionBadge({ position }: { readonly position: Position | null }) {
   return (
     <span className="rounded-md bg-surface-lighter px-1.5 py-0.5 text-xs font-semibold text-foreground-strong">
-      {position ?? '-'}
+      {position ? (
+        <PokerTerm term={`position.${position}`} insideControl>
+          {position}
+        </PokerTerm>
+      ) : (
+        '-'
+      )}
     </span>
   );
 }

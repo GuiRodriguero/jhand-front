@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandFigure } from '@/components/ui/figure/JHandFigure';
 import { formatPercentage } from '@/lib/format';
@@ -17,7 +18,7 @@ export function HeroStatsCard({ stats }: HeroStatsCardProps) {
         {HERO_STATS.map((stat) => (
           <JHandFigure
             key={stat}
-            label={t(`heroStats.${stat}`)}
+            label={<PokerTerm term={`heroStats.${stat}`}>{t(`heroStats.${stat}`)}</PokerTerm>}
             value={formatPercentage(stats?.[`${stat}Percentage`] ?? null)}
             size="sm"
           />

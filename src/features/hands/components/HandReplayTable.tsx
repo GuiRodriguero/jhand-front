@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { PlayingCard } from '@/components/ui/playing-card/PlayingCard';
 import { parseCards } from '@/components/ui/playing-card/parseCards';
 import { PokerChips } from '@/components/ui/poker-chips/PokerChips';
@@ -61,7 +62,9 @@ export function HandReplayTable({ replay, frame, actingPlayer, formatAmount }: H
             top: `${coordinatesOf(replay.buttonSeat + DEALER_SEAT_OFFSET, DEALER_RADIUS).y}%`,
           }}
         >
-          {t('handReplay.dealerSymbol')}
+          <PokerTerm term="metric.dealer" insideControl>
+            {t('handReplay.dealerSymbol')}
+          </PokerTerm>
         </span>
       )}
 

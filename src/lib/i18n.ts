@@ -102,6 +102,18 @@ export const resources = {
           totalHands: 'Total de Mãos',
           netProfit: 'Lucro Líquido',
         },
+        activity: {
+          title: 'Atividade',
+          calendarLabel: 'Sessões por dia no último ano',
+          total_one: '{{count}} sessão no último ano',
+          total_other: '{{count}} sessões no último ano',
+          empty: 'Nenhuma sessão no último ano.',
+          day_one: '{{count}} sessão em {{date}}',
+          day_other: '{{count}} sessões em {{date}}',
+          emptyDay: 'Nenhuma sessão em {{date}}',
+          less: 'Menos',
+          more: 'Mais',
+        },
         bankroll: {
           title: 'Evolução da Banca',
         },
@@ -199,6 +211,233 @@ export const resources = {
         foldToCbet: 'Fold to c-bet',
         riverCall: 'River call',
         riverCallWon: 'River call won',
+      },
+      glossary: {
+        insightLabel: 'O que pode indicar:',
+        heroStats: {
+          vpip: {
+            name: 'Voluntarily Put Money In Pot',
+            meaning:
+              'Quando você coloca dinheiro no pote por vontade própria antes do flop, com call ou raise (blinds e antes não contam). A porcentagem é sobre todas as mãos.',
+            insight:
+              'mostra quantas mãos você joga. Em mesas de 6, algo entre 20% e 28% é comum. Muito acima sugere jogo solto demais; muito abaixo, jogo travado.',
+          },
+          pfr: {
+            name: 'Pre-Flop Raise',
+            meaning: 'Quando você dá raise antes do flop. A porcentagem é sobre todas as mãos.',
+            insight:
+              'mostra sua agressividade antes do flop. Compare com o VPIP: se o PFR fica muito abaixo, você está pagando demais em vez de aumentar.',
+          },
+          threeBet: {
+            name: '3-bet (re-raise)',
+            meaning:
+              'Quando você aumenta de novo depois do primeiro raise, antes do flop. A porcentagem é sobre as vezes em que você enfrentou um único raise.',
+            insight:
+              'em mesas de 6, algo entre 6% e 11% é comum. Muito baixo costuma indicar 3-bet só com mãos premium, fácil de ler; muito alto, blefes demais.',
+          },
+          foldToThreeBet: {
+            name: 'Fold para 3-bet',
+            meaning:
+              'Quando você abre com raise, leva um 3-bet e desiste da mão. A porcentagem é sobre os 3-bets que você enfrentou depois de abrir.',
+            insight:
+              'muito alto, acima de uns 60%, deixa os adversários lucrarem com 3-bets de blefe. Muito baixo pode indicar que você paga com mãos fracas.',
+          },
+          flatCall: {
+            name: 'Flat call (só pagar)',
+            meaning:
+              'Quando você apenas paga um raise antes do flop, sem dar 3-bet. A porcentagem é sobre as vezes em que você enfrentou um único raise.',
+            insight:
+              'muito alto sugere jogo passivo: você entra no pote sem a iniciativa. Compare com o seu 3-bet para ver qual resposta você prefere.',
+          },
+          steal: {
+            name: 'Steal (roubo de blinds)',
+            meaning:
+              'Quando todos desistem até você no CO, BTN ou SB e você dá raise, tentando levar os blinds. A porcentagem é sobre essas oportunidades.',
+            insight:
+              'baixo indica que você deixa blinds fáceis na mesa. Muito alto pode ser punido por adversários que dão bastante 3-bet.',
+          },
+          foldToSteal: {
+            name: 'Fold para steal',
+            meaning:
+              'Quando você está no SB ou BB, enfrenta uma tentativa de roubo e desiste. A porcentagem é sobre os roubos que você enfrentou.',
+            insight:
+              'muito alto indica que você defende pouco os blinds, e os adversários podem roubar à vontade. Muito baixo pode ser defesa com mãos fracas demais.',
+          },
+          wentToShowdown: {
+            name: 'Went To Showdown',
+            meaning:
+              'Quando você viu o flop e foi até o showdown, a hora de mostrar as cartas. A porcentagem é sobre as mãos em que você viu o flop.',
+            insight:
+              'algo entre 25% e 32% é comum. Alto sugere que você paga demais até o fim; baixo, que você desiste fácil. Leia junto com o W$SD.',
+          },
+          wonAtShowdown: {
+            name: 'Won Money At Showdown',
+            meaning: 'Porcentagem dos showdowns em que você ganhou o pote (pote dividido conta como ganho).',
+            insight:
+              'algo perto de 50% é comum. Baixo com WTSD alto indica que você chega ao fim com mãos fracas. Muito alto pode indicar que você só vai com mãos fortes.',
+          },
+          wonWhenSawFlop: {
+            name: 'Won When Saw Flop',
+            meaning: 'Porcentagem das mãos em que você viu o flop e ganhou o pote, com ou sem showdown.',
+            insight:
+              'mostra o quanto você briga pelos potes depois do flop. Algo entre 45% e 52% é comum em mesas de 6; abaixo disso, você pode estar desistindo demais.',
+          },
+          cbet: {
+            name: 'Continuation bet',
+            meaning:
+              'Quando você deu o último raise antes do flop e aposta de novo no flop. A porcentagem é sobre as vezes em que você pôde fazer isso.',
+            insight:
+              'muito alto é previsível, porque você aposta mesmo quando o flop não ajuda. Muito baixo desperdiça a iniciativa que o raise te deu.',
+          },
+          foldToCbet: {
+            name: 'Fold para c-bet',
+            meaning:
+              'Quando quem deu o último raise antes do flop aposta no flop e você desiste. A porcentagem é sobre as c-bets que você enfrentou.',
+            insight:
+              'muito alto deixa os adversários ganharem apostando com qualquer mão. Muito baixo pode indicar que você insiste com mãos que não acertaram nada.',
+          },
+          riverCall: {
+            name: 'Call no river',
+            meaning:
+              'Quando você paga uma aposta no river, a última carta. A porcentagem é sobre as vezes em que você enfrentou uma aposta no river.',
+            insight:
+              'alto sugere curiosidade demais; baixo, que você pode ser blefado no fim. Leia junto com o River call won.',
+          },
+          riverCallWon: {
+            name: 'Call no river com vitória',
+            meaning: 'Porcentagem dos seus calls no river em que você ganhou o pote.',
+            insight:
+              'mostra a qualidade dos seus calls. Para uma aposta do tamanho do pote, ganhar 1 em cada 3 já empata. Muito alto pode indicar que você só paga com mãos ótimas.',
+          },
+        },
+        potType: {
+          WALK: {
+            name: 'Walk',
+            meaning: 'Todos desistiram e o big blind levou o pote sem jogar.',
+            insight: 'é um ganho pequeno e de graça. Não diz nada sobre suas decisões.',
+          },
+          LIMPED: {
+            name: 'Limped pot',
+            meaning: 'Pote em que alguém só pagou o big blind e ninguém deu raise antes do flop.',
+            insight:
+              'muitos potes assim podem indicar jogo passivo. Resultado ruim aqui sugere entrar com mãos fracas e sem iniciativa.',
+          },
+          SINGLE_RAISED: {
+            name: 'Single Raised Pot',
+            meaning: 'Pote com um único raise antes do flop. É o tipo mais comum entre os que são disputados.',
+            insight:
+              'é a base do seu resultado. Se você perde aqui, vale rever as mãos que joga e o seu jogo depois do flop.',
+          },
+          THREE_BET: {
+            name: 'Pote de 3-bet',
+            meaning: 'Pote com dois raises antes do flop: o de abertura e o 3-bet, seu ou de outro jogador.',
+            insight:
+              'os potes são maiores, então os erros custam mais. Perder aqui pode indicar calls de 3-bet com mãos fracas.',
+          },
+          FOUR_BET_PLUS: {
+            name: 'Pote de 4-bet ou mais',
+            meaning: 'Pote com três ou mais raises antes do flop. Muitas vezes termina em all-in.',
+            insight: 'são poucos e enormes, então a sorte pesa muito. Olhe o EV antes de tirar conclusões.',
+          },
+        },
+        position: {
+          BTN: {
+            name: 'Button (botão)',
+            meaning: 'A posição do dealer. É a última a agir depois do flop.',
+            insight:
+              'é a melhor posição da mesa e deve ser a mais lucrativa. Se não for, você pode estar jogando poucas mãos aqui ou deixando de roubar blinds.',
+          },
+          SB: {
+            name: 'Small Blind',
+            meaning: 'Paga o blind menor e, com mais de dois jogadores, é o primeiro a agir depois do flop.',
+            insight:
+              'quase todo mundo perde aqui, então o objetivo é perder pouco. Prejuízo grande costuma vir de pagar demais fora de posição.',
+          },
+          BB: {
+            name: 'Big Blind',
+            meaning: 'Paga o blind maior e é o último a falar antes do flop.',
+            insight:
+              'perder aqui é normal, porque você paga sem ver as cartas. Desistir sempre custa 100 BB a cada 100 mãos nesta posição; perder menos que isso mostra que sua defesa ajuda.',
+          },
+          CO: {
+            name: 'Cutoff',
+            meaning: 'A posição logo antes do botão.',
+            insight: 'é a segunda melhor posição e deve dar lucro. Dá para abrir mais mãos e tentar roubar os blinds.',
+          },
+          MP: {
+            name: 'Middle Position',
+            meaning: 'As posições do meio da mesa, entre o UTG e o cutoff.',
+            insight:
+              'ainda há vários jogadores para falar depois de você. Prejuízo aqui costuma indicar mãos demais para a posição.',
+          },
+          UTG: {
+            name: 'Under The Gun',
+            meaning: 'O primeiro a falar antes do flop, logo depois do big blind.',
+            insight:
+              'pede as mãos mais fortes, porque todos ainda vão agir. Prejuízo aqui costuma indicar que você abre mãos fracas demais.',
+          },
+        },
+        metric: {
+          bigBlinds: {
+            name: 'Big Blinds',
+            meaning: 'Valor medido em big blinds, a aposta obrigatória maior. 10 BB são dez vezes esse valor.',
+            insight:
+              'permite comparar resultados de limites diferentes: ganhar 50 BB significa o mesmo em qualquer mesa.',
+          },
+          allInEv: {
+            name: 'All-in Expected Value',
+            meaning:
+              'Seu resultado se cada all-in pagasse a sua chance exata de ganhar, sem a sorte das cartas que faltavam. Só ajusta all-ins contra um adversário.',
+            insight:
+              'se o seu resultado real está abaixo do EV, você teve azar nos all-ins; se está acima, teve sorte. O EV mostra melhor como você jogou.',
+          },
+          bbPer100: {
+            name: 'Big Blinds por 100 mãos',
+            meaning: 'Quantos big blinds você ganha ou perde, em média, a cada 100 mãos.',
+            insight:
+              'é a medida do seu ritmo de ganho. Positivo é lucro, mas só confie nele com dezenas de milhares de mãos: antes disso, a sorte pesa muito.',
+          },
+          evBbPer100: {
+            name: 'EV em Big Blinds por 100 mãos',
+            meaning: 'O BB/100 calculado com o All-in EV, ou seja, sem a sorte dos all-ins.',
+            insight:
+              'se está acima do BB/100, você joga melhor do que o resultado mostra. Se está abaixo, a sorte tem ajudado.',
+          },
+          withShowdown: {
+            name: 'Resultado com showdown',
+            meaning: 'O que você ganhou ou perdeu nas mãos que foram até a hora de mostrar as cartas.',
+            insight:
+              'em queda, sugere que você paga apostas com mãos fracas. Em alta, que você chega ao fim com boas mãos.',
+          },
+          withoutShowdown: {
+            name: 'Resultado sem showdown',
+            meaning: 'O que você ganhou ou perdeu nas mãos que terminaram com alguém desistindo.',
+            insight: 'é comum ser negativo. Uma queda forte pode indicar que você desiste demais ou blefa pouco.',
+          },
+          allInEquity: {
+            name: 'Equity no all-in',
+            meaning: 'Sua chance de ganhar o pote no momento em que o dinheiro entrou, contando metade dos empates.',
+            insight:
+              'acima de 50%, você entrou como favorito. Abaixo disso, o all-in ainda pode ser certo se o pote já era grande.',
+          },
+          roi: {
+            name: 'Return On Investment',
+            meaning: 'Seu lucro dividido pelo total pago em buy-ins. ROI de 10% é ganhar $10 a cada $100 investidos.',
+            insight:
+              'positivo indica lucro nos torneios. Com poucos torneios ele varia muito: um único prêmio grande muda tudo.',
+          },
+          itm: {
+            name: 'In The Money',
+            meaning: 'Porcentagem dos torneios em que você terminou na faixa de premiação.',
+            insight:
+              'alto com ROI baixo sugere que você joga para sobreviver e ganha só prêmios pequenos. Leia sempre junto com o ROI.',
+          },
+          dealer: {
+            name: 'Dealer (botão)',
+            meaning: 'Marca o jogador na posição de botão. Ela anda um lugar a cada mão.',
+            insight: 'quanto mais perto do botão, à direita dele, melhor a sua posição: você age depois dos outros.',
+          },
+        },
       },
       potType: {
         WALK: 'Walk',
@@ -533,6 +772,18 @@ export const resources = {
           totalHands: 'Total Hands',
           netProfit: 'Net Profit',
         },
+        activity: {
+          title: 'Activity',
+          calendarLabel: 'Sessions per day in the last year',
+          total_one: '{{count}} session in the last year',
+          total_other: '{{count}} sessions in the last year',
+          empty: 'No sessions in the last year.',
+          day_one: '{{count}} session on {{date}}',
+          day_other: '{{count}} sessions on {{date}}',
+          emptyDay: 'No sessions on {{date}}',
+          less: 'Less',
+          more: 'More',
+        },
         bankroll: {
           title: 'Bankroll Evolution',
         },
@@ -629,6 +880,234 @@ export const resources = {
         foldToCbet: 'Fold to c-bet',
         riverCall: 'River call',
         riverCallWon: 'River call won',
+      },
+      glossary: {
+        insightLabel: 'What it can tell you:',
+        heroStats: {
+          vpip: {
+            name: 'Voluntarily Put Money In Pot',
+            meaning:
+              'You put money in the pot by choice before the flop, with a call or a raise (blinds and antes do not count). The percentage is over every hand.',
+            insight:
+              'it shows how many hands you play. At 6-max tables, 20% to 28% is common. Far above suggests playing too loose; far below, too tight.',
+          },
+          pfr: {
+            name: 'Pre-Flop Raise',
+            meaning: 'You raise before the flop. The percentage is over every hand.',
+            insight:
+              'it shows your pre-flop aggression. Compare it with VPIP: a PFR far below means you call too much instead of raising.',
+          },
+          threeBet: {
+            name: '3-bet (re-raise)',
+            meaning:
+              'You raise again after the first raise, before the flop. The percentage is over the times you faced a single raise.',
+            insight:
+              'at 6-max tables, 6% to 11% is common. Very low usually means you only 3-bet premium hands, which is easy to read; very high, too many bluffs.',
+          },
+          foldToThreeBet: {
+            name: 'Fold to 3-bet',
+            meaning:
+              'You open with a raise, face a 3-bet and give up the hand. The percentage is over the 3-bets you faced after opening.',
+            insight:
+              'very high, above about 60%, lets opponents profit from bluff 3-bets. Very low may mean you continue with weak hands.',
+          },
+          flatCall: {
+            name: 'Flat call (just calling)',
+            meaning:
+              'You only call a raise before the flop, without 3-betting. The percentage is over the times you faced a single raise.',
+            insight:
+              'very high suggests passive play: you enter pots without the initiative. Compare it with your 3-bet to see which answer you prefer.',
+          },
+          steal: {
+            name: 'Steal (blind steal)',
+            meaning:
+              'Everyone folds to you in the CO, BTN or SB and you raise, trying to take the blinds. The percentage is over those chances.',
+            insight:
+              'low means you leave easy blinds on the table. Very high can be punished by opponents who 3-bet a lot.',
+          },
+          foldToSteal: {
+            name: 'Fold to steal',
+            meaning:
+              'You are in the SB or BB, face a steal attempt and fold. The percentage is over the steals you faced.',
+            insight:
+              'very high means you defend your blinds too little and opponents can steal freely. Very low may be defending with hands that are too weak.',
+          },
+          wentToShowdown: {
+            name: 'Went To Showdown',
+            meaning:
+              'You saw the flop and got to showdown, when the cards are shown. The percentage is over the hands where you saw the flop.',
+            insight:
+              '25% to 32% is common. High suggests you call down too much; low, that you give up easily. Read it together with W$SD.',
+          },
+          wonAtShowdown: {
+            name: 'Won Money At Showdown',
+            meaning: 'Percentage of showdowns where you won the pot (a split pot counts as won).',
+            insight:
+              'around 50% is common. Low with a high WTSD means you reach the end with weak hands. Very high may mean you only get there with strong ones.',
+          },
+          wonWhenSawFlop: {
+            name: 'Won When Saw Flop',
+            meaning: 'Percentage of the hands where you saw the flop and won the pot, with or without showdown.',
+            insight:
+              'it shows how much you fight for pots after the flop. 45% to 52% is common at 6-max tables; below that, you may be giving up too often.',
+          },
+          cbet: {
+            name: 'Continuation bet',
+            meaning:
+              'You made the last raise before the flop and bet again on the flop. The percentage is over the times you could do it.',
+            insight:
+              'very high is predictable, since you bet even when the flop does not help. Very low wastes the initiative your raise gave you.',
+          },
+          foldToCbet: {
+            name: 'Fold to c-bet',
+            meaning:
+              'The last pre-flop raiser bets the flop and you fold. The percentage is over the c-bets you faced.',
+            insight:
+              'very high lets opponents win by betting any hand. Very low may mean you hang on with hands that missed.',
+          },
+          riverCall: {
+            name: 'River call',
+            meaning:
+              'You call a bet on the river, the last card. The percentage is over the times you faced a river bet.',
+            insight:
+              'high suggests too much curiosity; low, that you can be bluffed at the end. Read it together with River call won.',
+          },
+          riverCallWon: {
+            name: 'River call won',
+            meaning: 'Percentage of your river calls where you won the pot.',
+            insight:
+              'it shows how good your calls are. Against a pot-sized bet, winning 1 in 3 already breaks even. Very high may mean you only call with great hands.',
+          },
+        },
+        potType: {
+          WALK: {
+            name: 'Walk',
+            meaning: 'Everyone folded and the big blind took the pot without playing.',
+            insight: 'it is a small, free win. It says nothing about your decisions.',
+          },
+          LIMPED: {
+            name: 'Limped pot',
+            meaning: 'A pot where someone just called the big blind and nobody raised before the flop.',
+            insight:
+              'many of these can point to passive play. Poor results here suggest entering with weak hands and no initiative.',
+          },
+          SINGLE_RAISED: {
+            name: 'Single Raised Pot',
+            meaning: 'A pot with a single raise before the flop. It is the most common type among contested pots.',
+            insight:
+              'it is the foundation of your results. If you lose here, review the hands you play and your post-flop game.',
+          },
+          THREE_BET: {
+            name: '3-bet pot',
+            meaning: "A pot with two raises before the flop: the open and the 3-bet, yours or another player's.",
+            insight: 'the pots are bigger, so mistakes cost more. Losing here may mean calling 3-bets with weak hands.',
+          },
+          FOUR_BET_PLUS: {
+            name: '4-bet pot or bigger',
+            meaning: 'A pot with three or more raises before the flop. It often ends in an all-in.',
+            insight: 'they are few and huge, so luck weighs a lot. Check the EV before drawing conclusions.',
+          },
+        },
+        position: {
+          BTN: {
+            name: 'Button',
+            meaning: 'The dealer position. It acts last after the flop.',
+            insight:
+              'it is the best seat and should be your most profitable. If it is not, you may be playing too few hands here or missing blind steals.',
+          },
+          SB: {
+            name: 'Small Blind',
+            meaning: 'Posts the smaller blind and, with more than two players, acts first after the flop.',
+            insight:
+              'almost everyone loses here, so the goal is to lose little. Big losses usually come from calling too much out of position.',
+          },
+          BB: {
+            name: 'Big Blind',
+            meaning: 'Posts the bigger blind and acts last before the flop.',
+            insight:
+              'losing here is normal, since you pay before seeing your cards. Always folding costs 100 BB per 100 hands in this seat; losing less than that shows your defense helps.',
+          },
+          CO: {
+            name: 'Cutoff',
+            meaning: 'The seat right before the button.',
+            insight:
+              'it is the second best seat and should be profitable. You can open more hands and try to steal the blinds.',
+          },
+          MP: {
+            name: 'Middle Position',
+            meaning: 'The middle seats, between UTG and the cutoff.',
+            insight:
+              'several players still act after you. Losing here usually means playing too many hands for the seat.',
+          },
+          UTG: {
+            name: 'Under The Gun',
+            meaning: 'The first to act before the flop, right after the big blind.',
+            insight:
+              'it calls for the strongest hands, since everyone is still to act. Losing here usually means opening hands that are too weak.',
+          },
+        },
+        metric: {
+          bigBlinds: {
+            name: 'Big Blinds',
+            meaning: 'An amount measured in big blinds, the bigger forced bet. 10 BB is ten times that amount.',
+            insight: 'it lets you compare results across stakes: winning 50 BB means the same at any table.',
+          },
+          allInEv: {
+            name: 'All-in Expected Value',
+            meaning:
+              'Your result if every all-in paid your exact chance of winning, without the luck of the cards to come. Only all-ins against one opponent are adjusted.',
+            insight:
+              'if your real result is below EV, you ran bad in all-ins; if above, you ran well. EV shows better how you played.',
+          },
+          bbPer100: {
+            name: 'Big Blinds per 100 hands',
+            meaning: 'How many big blinds you win or lose, on average, every 100 hands.',
+            insight:
+              'it measures your win rate. Positive is profit, but only trust it after tens of thousands of hands: before that, luck weighs a lot.',
+          },
+          evBbPer100: {
+            name: 'EV in Big Blinds per 100 hands',
+            meaning: 'BB/100 calculated with All-in EV, that is, without the luck of all-ins.',
+            insight:
+              'if it is above BB/100, you play better than your results show. If it is below, luck has been helping.',
+          },
+          withShowdown: {
+            name: 'Won with showdown',
+            meaning: 'What you won or lost in the hands that reached the moment of showing the cards.',
+            insight:
+              'a falling line suggests you call bets with weak hands. A rising one, that you get to the end with good hands.',
+          },
+          withoutShowdown: {
+            name: 'Won without showdown',
+            meaning: 'What you won or lost in the hands that ended with someone folding.',
+            insight: 'being negative is common. A steep fall may mean you fold too much or bluff too little.',
+          },
+          allInEquity: {
+            name: 'All-in equity',
+            meaning: 'Your chance of winning the pot when the money went in, counting half of the ties.',
+            insight:
+              'above 50%, you got it in as the favorite. Below that, the all-in can still be right if the pot was already big.',
+          },
+          roi: {
+            name: 'Return On Investment',
+            meaning:
+              'Your profit divided by the total paid in buy-ins. A 10% ROI is winning $10 for every $100 invested.',
+            insight:
+              'positive means you profit in tournaments. Over few tournaments it swings a lot: a single big prize changes everything.',
+          },
+          itm: {
+            name: 'In The Money',
+            meaning: 'Percentage of the tournaments where you finished in the prizes.',
+            insight:
+              'high with a low ROI suggests you play to survive and only win small prizes. Always read it together with ROI.',
+          },
+          dealer: {
+            name: 'Dealer button',
+            meaning: 'Marks the player on the button. It moves one seat every hand.',
+            insight:
+              'the closer you are to the button, on its right, the better your position: you act after the others.',
+          },
+        },
       },
       potType: {
         WALK: 'Walk',

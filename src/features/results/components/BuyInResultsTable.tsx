@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { cn } from '@/lib/cn';
 import { formatPercentage } from '@/lib/format';
 import { signedTextClass } from '@/lib/signedTextClass';
@@ -36,10 +37,10 @@ export function BuyInResultsTable({ rows }: BuyInResultsTableProps) {
               {t('results.tournaments.netProfit')}
             </th>
             <th scope="col" className="py-2 px-3 font-medium text-right">
-              {t('results.tournaments.roi')}
+              <PokerTerm term="metric.roi">{t('results.tournaments.roi')}</PokerTerm>
             </th>
             <th scope="col" className="py-2 px-3 font-medium text-right">
-              {t('results.tournaments.itm')}
+              <PokerTerm term="metric.itm">{t('results.tournaments.itm')}</PokerTerm>
             </th>
             <th scope="col" className="py-2 pl-3 font-medium text-right">
               {t('results.tournaments.wins')}

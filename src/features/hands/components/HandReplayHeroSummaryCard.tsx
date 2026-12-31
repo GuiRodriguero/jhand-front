@@ -1,10 +1,28 @@
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
+import type { PokerTermId } from '@/components/poker-term/pokerTerm.types';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandFigure } from '@/components/ui/figure/JHandFigure';
 import { JHandInlineStats } from '@/components/ui/inline-stats/JHandInlineStats';
 import { formatDollars, formatNumber } from '@/lib/format';
 import type { HandReplay } from '../types/handReplay.types';
-import { formatEquity, heroDecisions, heroFolded, heroNetProfit } from '../utils/handReplaySummaryUtils';
+import {
+  formatEquity,
+  heroDecisions,
+  heroFolded,
+  heroNetProfit,
+  type HeroDecision,
+} from '../utils/handReplaySummaryUtils';
+
+const DECISION_TERM: Record<HeroDecision, PokerTermId> = {
+  vpip: 'heroStats.vpip',
+  pfr: 'heroStats.pfr',
+  threeBet: 'heroStats.threeBet',
+  foldedToThreeBet: 'heroStats.foldToThreeBet',
+  stealAttempt: 'heroStats.steal',
+  foldedToSteal: 'heroStats.foldToSteal',
+  wentToShowdown: 'heroStats.wentToShowdown',
+};
 
 interface HandReplayHeroSummaryCardProps {
   readonly replay: HandReplay;
@@ -37,11 +55,11 @@ export function HandReplayHeroSummaryCard({ replay, formatAmount }: HandReplayHe
         <h2 className="text-lg font-semibold text-foreground-strong">{t('handReplay.summary.title')}</h2>
         <ul aria-label={t('handReplay.summary.tagsLabel')} className="flex flex-wrap gap-2 text-xs font-semibold">
           <li className="rounded-md border border-border-strong px-2 py-1 text-foreground-strong">
-            {t(`potType.${summary.potType}`)}
+            <PokerTerm term={`potType.${summary.potType}`}>{t(`potType.${summary.potType}`)}</PokerTerm>
           </li>
           {heroDecisions(summary).map((decision) => (
             <li key={decision} className="rounded-md bg-surface-lighter px-2 py-1 text-foreground-strong">
-              {t(`handReplay.summary.decisions.${decision}`)}
+              <PokerTerm term={DECISION_TERM[decision]}>{t(`handReplay.summary.decisions.${decision}`)}</PokerTerm>
             </li>
           ))}
         </ul>
@@ -60,9 +78,12 @@ export function HandReplayHeroSummaryCard({ replay, formatAmount }: HandReplayHe
         <JHandFigure label={t('handReplay.summary.totalInvested')} value={formatAmount(summary.totalInvested)} />
         {summary.allInEquity != null && (
           <>
-            <JHandFigure label={t('handReplay.summary.allInEquity')} value={formatEquity(summary.allInEquity)} />
             <JHandFigure
-              label={t('handReplay.summary.allInEv')}
+              label={<PokerTerm term="metric.allInEquity">{t('handReplay.summary.allInEquity')}</PokerTerm>}
+              value={formatEquity(summary.allInEquity)}
+            />
+            <JHandFigure
+              label={<PokerTerm term="metric.allInEv">{t('handReplay.summary.allInEv')}</PokerTerm>}
               value={formatAmount(summary.allInEvNetProfit, true)}
               signedValue={summary.allInEvNetProfit}
             />

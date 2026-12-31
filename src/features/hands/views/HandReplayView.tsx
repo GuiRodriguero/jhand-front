@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { PlayingCard } from '@/components/ui/playing-card/PlayingCard';
 import { parseCards } from '@/components/ui/playing-card/parseCards';
 import { JHandSegmentedControl } from '@/components/ui/segmented-control/JHandSegmentedControl';
@@ -71,7 +72,14 @@ export function HandReplayView() {
     formatReplayAmount(value, unit, replay.blindValue, replay.sessionType, signed);
 
   const unitOptions = [
-    { value: 'BIG_BLINDS', label: t('handReplay.bigBlinds') },
+    {
+      value: 'BIG_BLINDS',
+      label: (
+        <PokerTerm term="metric.bigBlinds" insideControl>
+          {t('handReplay.bigBlinds')}
+        </PokerTerm>
+      ),
+    },
     { value: 'AMOUNT', label: isCash ? t('handReplay.dollars') : t('handReplay.chips') },
   ] as const;
 
@@ -98,7 +106,13 @@ export function HandReplayView() {
     if (action && isVisibleAction(action.type)) {
       return (
         <>
-          {action.position ?? action.playerName}{' '}
+          {action.position ? (
+            <PokerTerm term={`position.${action.position}`} insideControl>
+              {action.position}
+            </PokerTerm>
+          ) : (
+            action.playerName
+          )}{' '}
           <HandReplayActionText action={{ ...action, type: action.type }} formatAmount={formatAmount} />
         </>
       );

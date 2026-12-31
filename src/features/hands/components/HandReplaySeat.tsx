@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { PlayingCard } from '@/components/ui/playing-card/PlayingCard';
 import { PlayingCardBack } from '@/components/ui/playing-card/PlayingCardBack';
 import { parseCards } from '@/components/ui/playing-card/parseCards';
@@ -58,7 +59,9 @@ export function HandReplaySeat({
           winnings != null && 'border-success',
         )}
       >
-        <span className="text-xs font-semibold text-foreground-muted">{seat.position ?? '-'}</span>
+        <span className="text-xs font-semibold text-foreground-muted">
+          {seat.position ? <PokerTerm term={`position.${seat.position}`}>{seat.position}</PokerTerm> : '-'}
+        </span>
         <span className="text-sm font-bold tabular-nums text-foreground-strong">
           {seat.dealtIn && stack != null ? formatAmount(stack) : t('handReplay.sittingOut')}
         </span>

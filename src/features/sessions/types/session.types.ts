@@ -25,4 +25,9 @@ export interface TournamentSession extends BasePokerSession {
   readonly outcome: TournamentOutcome;
 }
 
+export interface SessionStart {
+  readonly startTime: string;
+  readonly type: PokerSession['type'];
+}
+
 export type PokerSession = CashSession | TournamentSession;

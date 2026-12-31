@@ -14,6 +14,7 @@ export const queryKeys = {
   sessions: {
     all: ['sessions'] as const,
     list: <T extends object>(params: T) => ['sessions', 'list', params] as const,
+    activity: (from: string) => ['sessions', 'activity', from] as const,
     detail: (sessionId: string) => ['sessions', 'detail', sessionId] as const,
     handStats: (sessionId: string) => ['sessions', 'handStats', sessionId] as const,
   },

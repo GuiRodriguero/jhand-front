@@ -10,6 +10,10 @@ export function sessionHandsPath(type: SessionType, sessionExternalId: string) {
   return `/hand-result?${new URLSearchParams({ [SESSION_TYPE_PARAM]: type, sessionExternalId }).toString()}`;
 }
 
+export function sessionsPath(type: SessionType) {
+  return `/sessions?${new URLSearchParams({ [SESSION_TYPE_PARAM]: type }).toString()}`;
+}
+
 export function sessionDetailPath(sessionId: string) {
   return `/sessions/${encodeURIComponent(sessionId)}`;
 }
