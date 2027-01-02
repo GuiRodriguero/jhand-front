@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { cn } from '@/lib/cn';
 import { formatNumber } from '@/lib/format';
 import { signedTextClass } from '@/lib/signedTextClass';
@@ -7,7 +9,7 @@ import { formatBb } from '../utils/resultsFormat';
 
 export interface ResultsBreakdownRow extends ResultsMetrics {
   readonly key: string;
-  readonly label: string;
+  readonly label: ReactNode;
 }
 
 interface ResultsBreakdownTableProps {
@@ -51,16 +53,16 @@ export function ResultsBreakdownTable({ keyHeader, rows, total }: ResultsBreakdo
               {t('results.metrics.hands')}
             </th>
             <th scope="col" className="py-2 px-3 font-medium text-right">
-              {t('results.metrics.winLossInBb')}
+              <PokerTerm term="metric.bigBlinds">{t('results.metrics.winLossInBb')}</PokerTerm>
             </th>
             <th scope="col" className="py-2 px-3 font-medium text-right">
-              {t('results.metrics.allInEvInBb')}
+              <PokerTerm term="metric.allInEv">{t('results.metrics.allInEvInBb')}</PokerTerm>
             </th>
             <th scope="col" className="py-2 px-3 font-medium text-right">
-              {t('results.metrics.bbPer100')}
+              <PokerTerm term="metric.bbPer100">{t('results.metrics.bbPer100')}</PokerTerm>
             </th>
             <th scope="col" className="py-2 pl-3 font-medium text-right">
-              {t('results.metrics.evBbPer100')}
+              <PokerTerm term="metric.evBbPer100">{t('results.metrics.evBbPer100')}</PokerTerm>
             </th>
           </tr>
         </thead>

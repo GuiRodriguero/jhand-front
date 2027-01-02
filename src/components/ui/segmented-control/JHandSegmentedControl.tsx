@@ -1,9 +1,10 @@
 import type { LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 export interface JHandSegmentedControlOption<T extends string> {
   readonly value: T;
-  readonly label: string;
+  readonly label: ReactNode;
   readonly icon?: LucideIcon;
 }
 

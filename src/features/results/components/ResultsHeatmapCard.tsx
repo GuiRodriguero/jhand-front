@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PokerTerm } from '@/components/poker-term/PokerTerm';
 import { JHandCard } from '@/components/ui/card/JHandCard';
 import { JHandSegmentedControl } from '@/components/ui/segmented-control/JHandSegmentedControl';
 import { cn } from '@/lib/cn';
@@ -21,9 +22,30 @@ export function ResultsHeatmapCard({ cells }: ResultsHeatmapCardProps) {
   const [metric, setMetric] = useState<HeatmapMetric>('WIN_LOSS');
 
   const metricOptions = [
-    { value: 'WIN_LOSS', label: t('results.heatmap.metrics.WIN_LOSS') },
-    { value: 'ALL_IN_EV', label: t('results.heatmap.metrics.ALL_IN_EV') },
-    { value: 'BB_PER_100', label: t('results.heatmap.metrics.BB_PER_100') },
+    {
+      value: 'WIN_LOSS',
+      label: (
+        <PokerTerm term="metric.bigBlinds" insideControl>
+          {t('results.heatmap.metrics.WIN_LOSS')}
+        </PokerTerm>
+      ),
+    },
+    {
+      value: 'ALL_IN_EV',
+      label: (
+        <PokerTerm term="metric.allInEv" insideControl>
+          {t('results.heatmap.metrics.ALL_IN_EV')}
+        </PokerTerm>
+      ),
+    },
+    {
+      value: 'BB_PER_100',
+      label: (
+        <PokerTerm term="metric.bbPer100" insideControl>
+          {t('results.heatmap.metrics.BB_PER_100')}
+        </PokerTerm>
+      ),
+    },
   ] as const;
 
   const maxAbsolute = Math.max(0, ...cells.map((cell) => Math.abs(heatmapValue(cell, metric) ?? 0)));

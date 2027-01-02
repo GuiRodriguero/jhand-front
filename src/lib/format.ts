@@ -26,6 +26,18 @@ export function formatDateTime(value: string | null) {
   return new Date(value).toLocaleString(currentLocale(), { dateStyle: 'short', timeStyle: 'short' });
 }
 
+export function formatLongDate(value: Date) {
+  return value.toLocaleDateString(currentLocale(), { dateStyle: 'long' });
+}
+
+export function formatShortMonth(value: Date) {
+  return value.toLocaleDateString(currentLocale(), { month: 'short' });
+}
+
+export function formatShortWeekday(value: Date) {
+  return value.toLocaleDateString(currentLocale(), { weekday: 'short' });
+}
+
 export function formatTime(value: string) {
   return new Date(value).toLocaleTimeString(currentLocale(), { hour: '2-digit', minute: '2-digit' });
 }

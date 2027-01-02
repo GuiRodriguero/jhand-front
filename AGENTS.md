@@ -116,7 +116,9 @@ src/
 │   ├── handRank.ts         # HAND_RANKS / HandRank (backend enum names, 'HIGH_CARD'..'ROYAL_FLUSH') + isHandRank;
 │   │                       #   never shown raw: the label is t(`handRank.${rank}`)
 │   ├── potType.ts          # POT_TYPES / PotType, shared by Hands and Results; label: t(`potType.${potType}`)
-│   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session),
+│   ├── heroStats.ts        # HERO_STATS (display order) / HeroStats (hand-stats and results percentages);
+│   │                       #   label: t(`heroStats.${stat}`)
+│   ├── routes.ts           # Paths shared by features: sessionHandsPath (Hands view filtered by session), sessionsPath,
 │   │                       #   sessionDetailPath (/sessions/:sessionId), handReplayPath (/hand-result/:handId)
 │   ├── sessionType.ts      # SessionType ('CASH_GAME' | 'TOURNAMENT'), default + `?type=` URL reader
 │   ├── language.ts         # detectLanguage: first supported language of the browser (pt / en), else en
@@ -130,12 +132,20 @@ src/
 ├── components/session-type-tabs/  # SessionTypeTabs: Cash / Tournament tabs shared by Hands and Sessions
 │                           #   (shared but domain-aware, hence outside components/ui)
 │
+├── components/poker-term/  # PokerTerm: a poker acronym with a popup (full name, meaning, what it can indicate) on hover or
+│                           #   focus; texts in `glossary.*` (i18n), ids in pokerTerm.types. `insideControl` when it already
+│                           #   sits in a button/tab (hover only); PokerTermHint wraps a whole control. Every acronym shown
+│                           #   in Results and the hand replay uses it
+│
 ├── components/import-hands-link/  # ImportHandsLink: link to the import, for empty lists
+│
+├── components/hero-stats/  # HeroStatsCard: the hero percentages (VPIP ... River call won), shared by Sessions and Results
 │
 ├── components/ui/          # REUSABLE UI components (domain-agnostic)
 │   ├── button/             # JHandButton (variants: primary | ghost | outline)
 │   ├── figure/             # JHandFigure (dt/dd, inside a <dl>): label + value, size sm | md | lg; the figure that
 │   │                       #   matters most on a card is lg, the others md
+│   ├── hint/               # JHandHint: popup (title + content) in a portal, on hover or keyboard focus of its children
 │   ├── inline-stats/       # JHandInlineStats: quiet line of secondary label/value pairs
 │   ├── card/               # JHandCard  (base container)
 │   ├── card-picker/        # CardDeckPicker (52-card clickable deck, disabled = used cards)
@@ -165,14 +175,16 @@ src/
 │   ├── auth/               # LoginView (/login) + RegisterView (/register), outside MainLayout, + RequireAuth, which
 │   │                       #   wraps every other route and sends a visitor to /login, keeping the page they asked for.
 │   │                       #   Both views share AuthLayout: the form beside a decorative poker table (hidden below lg)
-│   ├── dashboard/
+│   ├── dashboard/          # Home (/): stat cards + ActivityCard, the GitHub-like calendar of sessions per day in the
+│   │                       #   last year (utils/activityCalendar); a day opens the Sessions view. Its sessions come
+│   │                       #   from useSessionActivityQuery (sessions feature)
 │   ├── hands/              # Hands list (/hand-result); a row opens HandReplayView (/hand-result/:handId): the
 │   │                       #   visual replay of one hand (oval table, step controls + arrow keys, actions by street,
 │   │                       #   result). The frames are built by utils/handReplayUtils (pure, tested)
 │   ├── pre-flop-chart/
 │   ├── results/            # Results view (/results, GTO Wizard-like): every session of one type, filtered by
 │   │                       #   position and date range (URL); BB chart (win/loss, all-in EV, with/without SD),
-│   │                       #   breakdown (position / pot type / month / buy-in), 13x13 heatmap; tournaments also
+│   │                       #   hero stats card, breakdown (position / pot type / month / stack / vs raise / buy-in), 13x13 heatmap; tournaments also
 │   │                       #   show the tournament results card (ROI, ITM; real money only)
 │   ├── sessions/           # Sessions list (one imported file = one session), filtered by session type;
 │   │                       #   a row opens SessionDetailView (/sessions/:sessionId): summary tiles, chart,
@@ -272,6 +284,7 @@ features/<feature>/
   - Poker table felt (hand replay): `bg-felt` and `--color-felt-center` for the center of the radial gradient — a
     subtle dark blue that keeps the dark theme (the rim stays `border-border`).
   - Poker chips (hand replay): `fill-chip`, `fill-chip-edge`, `fill-chip-stripe` (blue).
+  - Activity calendar: `bg-activity-0` (no session) to `bg-activity-4` (busiest days); blue, since green means gain.
   - Tournament outcome: `text-trophy-gold` (+ `fill-trophy-gold`) for a win, `text-trophy-silver` for ITM.
   - Labels are sentence case, never uppercase with tracking. Green and red only mean gain and loss (except the results chart lines).
   - Results chart lines: `--color-chart-win-loss`, `--color-chart-all-in-ev`, `--color-chart-showdown`,
@@ -358,14 +371,13 @@ features/<feature>/
     reading them. Each type has its own table component (`CashSessionTable` / `TournamentSessionTable`);
     `keepPreviousData` only applies while the type stays the same, so a tab switch shows the loading state. While a tournament is still running
     `prize`/`finishPosition` are `null` and `netProfit` is the buy-in lost (−buy-in).
+    `type` is optional: `sessionsApi.findStartedSince` omits it and walks the pages of both types back to a date (home
+    activity calendar), because the backend has no aggregate per day.
   - `sessionId` is an internal UUID: use it for keys, routes and requests, **never show it**. The session name to display is
     `externalId` (session responses) / `sessionExternalId` (hands, replay, tournament result points).
   - `GET /v1/sessions/{sessionId}` — one session, same body as a list item; unknown id → 404 (`isNotFoundError`).
   - `GET /v1/sessions/{sessionId}/hand-stats` — `SessionHandStats`: `points[]` (one per hand, by time:
-    `cumulativeNetProfit(InBb)`, `startingStack`, `stackInBb`), `vpipPercentage`, `pfrPercentage`,
-    `threeBetPercentage`, `foldToThreeBetPercentage`, `stealPercentage`, `foldToStealPercentage`,
-    `wentToShowdownPercentage`, `wonAtShowdownPercentage`, `wonWhenSawFlopPercentage` (all but VPIP/PFR are `null`
-    without opportunity → shown as `-`), `bbPer100`, `bestHand`/`worstHand` (by BB), `byPosition[]`. Its amounts are in the **hands'** unit (tournament: chips).
+    `cumulativeNetProfit(InBb)`, `startingStack`, `stackInBb`), `stats` (`HeroStats`, see below), `bbPer100`, `bestHand`/`worstHand` (by BB), `byPosition[]`. Its amounts are in the **hands'** unit (tournament: chips).
     The chart plots the cumulative result for cash and the **stack** for tournaments (`chartValues`): the cumulative
     BB result is not a stack once the blinds grow.
   - `GET /v1/hands/{handId}/replay` — `HandReplay`: `seats[]` (seat, position, starting stack, cards, `hero`,
@@ -380,9 +392,18 @@ features/<feature>/
     ISO instants — `to` exclusive, `zone` IANA id for the months). The URL keeps days (`?from=2026-11-01&to=2026-11-30`);
     `reportRequestParams` turns them into the local start of `from` and the local start of the day **after** `to`.
     Totals + `points[]` (sampled to ≤ 1000, X axis = `handNumber`), `byPosition` / `byPotType` (`PotType`: `WALK`,
-    `LIMPED`, `SINGLE_RAISED`, `THREE_BET`, `FOUR_BET_PLUS`) / `byMonth` (`"2026-11"`) and `heatmap` (always the 169
+    `LIMPED`, `SINGLE_RAISED`, `THREE_BET`, `FOUR_BET_PLUS`) / `byMonth` (`"2026-11"`) /
+    `byStackDepth` (hero starting stack in BB: `UNDER_12_BB`, `FROM_12_TO_25_BB`, `FROM_25_TO_40_BB`, `OVER_40_BB`,
+    only depths with hands), `vsRaise` (hands where the hero faced exactly one pre-flop raise, by
+    `{stackDepth, decision}` — `FOLD`, `FLAT`, `THREE_BET` —, ordered by depth then decision, only pairs with hands) and
+    `heatmap` (always the 169
     starting hands, 13×13 row-major). Every row/cell has `hands, winLossInBb, allInEvInBb, bbPer100, evBbPer100`
-    (`bbPer100`/`evBbPer100` `null` without hands).
+    (`bbPer100`/`evBbPer100` `null` without hands). `stats` = the `HeroStats` over every matching hand.
+  - `HeroStats` (`lib/heroStats.ts`, shared by `hand-stats` and `results`): `vpipPercentage`, `pfrPercentage`,
+    `threeBetPercentage`, `foldToThreeBetPercentage`, `flatCallPercentage`, `stealPercentage`, `foldToStealPercentage`,
+    `wentToShowdownPercentage`, `wonAtShowdownPercentage`, `wonWhenSawFlopPercentage`, `cbetPercentage`,
+    `foldToCbetPercentage`, `riverCallPercentage`, `riverCallWonPercentage` (pots won / river calls), each `null` without opportunity
+    (shown as `-`). `HERO_STATS` is the display order (label `t('heroStats.<stat>')`); `HeroStatsCard` shows them.
   - `GET /v1/tournament-results` — `TournamentResults` (params: `realMoney` — always `true` for now: play money is hidden —,
     `from?`/`to?` on the tournament start): totals (tournaments, buy-ins, prizes, net, `roi`, `itmPercentage`, wins,
     average), `points[]` (cumulative per tournament) and `byBuyIn[]`, in the buy-in currency. Spin & Go wins come with
